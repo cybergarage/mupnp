@@ -39,6 +39,8 @@ typedef void mUpnpControlPoint;
 }
 // Initialization can fail to allocate or start native networking.
 - (nullable instancetype)init;
+/** Keep devices whose description loaded even when some live SCPDs fail. */
+- (nullable instancetype)initWithPartialSCPDDiscovery:(BOOL)enabled;
 @property (assign, readonly) mUpnpControlPoint* cObject;
 @property (assign) id<CGUpnpControlPointDelegate> delegate;
 - (mUpnpControlPoint*)cObject;

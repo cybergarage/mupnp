@@ -115,6 +115,7 @@ typedef struct _mUpnpControlPoint {
   mUpnpCond* fetchCond;
   unsigned long discoveryEpoch;
   bool stopping;
+  bool retainDeviceOnSCPDFailure;
 } mUpnpControlPoint;
 
 typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* udn, mUpnpDeviceStatus status);
@@ -171,6 +172,15 @@ typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* 
  * @endcode
  */
 mUpnpControlPoint* mupnp_controlpoint_new(void);
+
+/**
+ * Opt in to retaining a device with a valid device description when individual
+ * live SCPDs cannot be loaded. Set before starting discovery. Failed SCPDs
+ * expose no actions or state variables; bundled SCPD fallback is not used in
+ * this mode. The default is strict discovery. No effect in optimized mode,
+ * which already defers service description retrieval.
+ */
+void mupnp_controlpoint_setretaindeviceonscpdfailure(mUpnpControlPoint* ctrlPoint, bool retain);
 
 /**
  * @brief Destroy a control point and free all associated resources
