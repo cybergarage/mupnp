@@ -64,6 +64,7 @@ var controlpoint_8h =
     [ "mupnp_controlpoint_resubscribeall", "controlpoint_8h.html#abc705a0f109cac04def51c1a14f4a4d3", null ],
     [ "mupnp_controlpoint_search", "controlpoint_8h.html#a3d38299a5e04b7c42a4715d58cd13677", null ],
     [ "mupnp_controlpoint_seteventlistener", "controlpoint_8h.html#aaec9003821c78ba7a1f408c68905afbe", null ],
+    [ "mupnp_controlpoint_setretaindeviceonscpdfailure", "controlpoint_8h.html#a0db66e08ee43e7328b689e8152fd8fc3", null ],
     [ "mupnp_controlpoint_start", "controlpoint_8h.html#a528c2288f76436f5d1ba619b45b2d357", null ],
     [ "mupnp_controlpoint_stop", "controlpoint_8h.html#a6d399f550fe9dee6a72ba9b35c9407ef", null ],
     [ "mupnp_controlpoint_subscribe", "controlpoint_8h.html#a979f3f14289782f79d890b282ddc5fa3", null ],

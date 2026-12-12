@@ -16,6 +16,7 @@ var struct__mUpnpControlPoint =
     [ "ifCache", "struct__mUpnpControlPoint.html#aa0faadfc8210157a3fc93fc25e76d75c", null ],
     [ "mutex", "struct__mUpnpControlPoint.html#abef90946076815da529387e2fb7e0f76", null ],
     [ "pendingFetches", "struct__mUpnpControlPoint.html#a87e4e0c3e6dbfa4f0d848fb32b9fa60a", null ],
+    [ "retainDeviceOnSCPDFailure", "struct__mUpnpControlPoint.html#a2bd5798a3e2aea9b74e793d342793467", null ],
     [ "ssdpListener", "struct__mUpnpControlPoint.html#a59a2bc23337ae133576b8616cc481e63", null ],
     [ "ssdpResListener", "struct__mUpnpControlPoint.html#adf2c3c0feb88766198ac98d13a9fd31b", null ],
     [ "ssdpResPort", "struct__mUpnpControlPoint.html#ac323de9ffcd7a2258edb93c2c52db440", null ],

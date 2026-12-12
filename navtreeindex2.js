@@ -1,5 +1,9 @@
 var NAVTREEINDEX2 =
 {
+"device_8c.html#a94008fd7869299b65b5596d3093a2cb2":[19,0,2,0,17,40],
+"device_8c.html#a97fcb1615ca80a40aeb751061c824ecb":[19,0,2,0,17,13],
+"device_8c.html#aa29f22524439920db536643028a799cb":[19,0,2,0,17,53],
+"device_8c.html#aa2e79f5fe75a620b849b8ed7d2df1caf":[19,0,2,0,17,10],
 "device_8c.html#aa84dbe688f21fce60b8b35cca3b82bf7":[19,0,2,0,17,30],
 "device_8c.html#aa9aa9eca8ded521c760287d5bdc50ed2":[19,0,2,0,17,57],
 "device_8c.html#aaad4db823d3c4ba10a9419e0587a2ea2":[19,0,2,0,17,25],
@@ -245,9 +249,5 @@ var NAVTREEINDEX2 =
 "dictionary_8h.html#a5d25fd57ee34ac143c3e6bc5c992f682":[19,0,1,0,8,1,8],
 "dictionary_8h.html#a5f44156987c64a893312350d3d065994":[19,0,1,0,8,1,10],
 "dictionary_8h.html#a6c0f2467f9d6599843eac32475465dce":[19,0,1,0,8,1,4],
-"dictionary_8h.html#a80e8f0318ad12fbf28692a933ffdb619":[19,0,1,0,8,1,16],
-"dictionary_8h.html#a91afe834dbaf8f11603e2406a74d7f90":[19,0,1,0,8,1,20],
-"dictionary_8h.html#a9b52bd90752497c40b3c764827ee465f":[19,0,1,0,8,1,9],
-"dictionary_8h.html#ac9f228bfb9cd7a2013e031e16ceaa06f":[19,0,1,0,8,1,5],
-"dictionary_8h.html#ad320a1ddbec02de6d74668ca6981b9af":[19,0,1,0,8,1,12]
+"dictionary_8h.html#a80e8f0318ad12fbf28692a933ffdb619":[19,0,1,0,8,1,16]
 };
