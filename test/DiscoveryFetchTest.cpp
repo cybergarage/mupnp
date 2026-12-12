@@ -25,7 +25,7 @@ struct FetchServer {
   std::atomic<bool> stopped { false };
   std::atomic<int> requests { 0 };
   std::thread worker;
-  FetchServer()
+  FetchServer(bool scpdFixture = false)
   {
     socketFd = socket(AF_INET, SOCK_STREAM, 0);
     BOOST_REQUIRE(socketFd >= 0);
@@ -37,7 +37,7 @@ struct FetchServer {
     BOOST_REQUIRE(getsockname(socketFd, reinterpret_cast<sockaddr*>(&addr), &len) == 0);
     port = ntohs(addr.sin_port);
     BOOST_REQUIRE(listen(socketFd, 8) == 0);
-    worker = std::thread([this] {
+    worker = std::thread([this, scpdFixture] {
       while (!stopped) {
         pollfd fd { socketFd, POLLIN, 0 };
         if (poll(&fd, 1, 50) <= 0)
@@ -55,8 +55,26 @@ struct FetchServer {
           cond.wait(lock, [this] { return released || stopped; });
         }
         char request[4096];
-        recv(client, request, sizeof(request), MSG_DONTWAIT);
         std::string body(description);
+        if (scpdFixture) {
+          timeval timeout { 1, 0 };
+          setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+          auto n = recv(client, request, sizeof(request), 0);
+          auto methodLine = n > 0 ? std::string(request, n) : std::string();
+          if (methodLine.find("GET /broken.xml ") == 0)
+            body = "<scpd><actionList><action><name>MustNotExpose</name></action></actionList>";
+          else if (methodLine.find("GET /working.xml ") == 0)
+            body = "<scpd xmlns=\"urn:schemas-upnp-org:service-1-0\"><specVersion><major>1</major><minor>0</minor></specVersion><actionList><action><name>GetExample</name></action></actionList><serviceStateTable/></scpd>";
+          else {
+            body.insert(body.find("<deviceList>"),
+                "<serviceList>"
+                "<service><serviceType>urn:example:test:service:Broken:1</serviceType><serviceId>urn:example:test:serviceId:Broken</serviceId><SCPDURL>/broken.xml</SCPDURL></service>"
+                "<service><serviceType>urn:example:test:service:Working:1</serviceType><serviceId>urn:example:test:serviceId:Working</serviceId><SCPDURL>/working.xml</SCPDURL></service>"
+                "</serviceList>");
+          }
+        } else {
+          recv(client, request, sizeof(request), MSG_DONTWAIT);
+        }
         std::string response = "HTTP/1.1 200 OK\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
 #ifdef MSG_NOSIGNAL
         send(client, response.data(), response.size(), MSG_NOSIGNAL);
@@ -265,5 +283,38 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchCooperativeCancellationAndRetry)
   BOOST_CHECK_EQUAL(server.requests.load(), 2);
   mupnp_controlpoint_delete(cp);
 }
+
+#ifndef MUPNP_OPTIMIZED_CP_MODE
+BOOST_AUTO_TEST_CASE(DiscoveryFetchRetainsDeviceWithOnlyVerifiedSCPDsWhenEnabled)
+{
+  FetchServer server(true);
+  server.release();
+  FetchPacket packet(server.url());
+  auto strict = mupnp_controlpoint_new();
+  mupnp_controlpoint_adddevicebyssdppacket(strict, packet.packet);
+  BOOST_CHECK_EQUAL(mupnp_controlpoint_getndevices(strict), 0);
+  BOOST_CHECK_EQUAL(server.requests.load(), 2);
+  mupnp_controlpoint_delete(strict);
+
+  auto partial = mupnp_controlpoint_new();
+  mupnp_controlpoint_setretaindeviceonscpdfailure(partial, true);
+  mupnp_controlpoint_adddevicebyssdppacket(partial, packet.packet);
+  auto device = mupnp_controlpoint_getdevicebyudn(partial, "uuid:fetch-root");
+  BOOST_REQUIRE(device);
+  auto broken = mupnp_device_getservicebytype(device, "urn:example:test:service:Broken:1");
+  auto working = mupnp_device_getservicebytype(device, "urn:example:test:service:Working:1");
+  BOOST_REQUIRE(broken);
+  BOOST_REQUIRE(working);
+  BOOST_CHECK(!mupnp_service_getscpdnode(broken));
+  BOOST_CHECK(!mupnp_service_getactionbyname(broken, "MustNotExpose"));
+  BOOST_CHECK(mupnp_service_getactionbyname(working, "GetExample"));
+  BOOST_CHECK_EQUAL(server.requests.load(), 5);
+  FetchPacket mismatch(server.url(), "uuid:wrong");
+  mupnp_controlpoint_adddevicebyssdppacket(partial, mismatch.packet);
+  BOOST_CHECK(!mupnp_controlpoint_getdevicebyudn(partial, "uuid:wrong"));
+  BOOST_CHECK_EQUAL(mupnp_controlpoint_getndevices(partial), 1);
+  mupnp_controlpoint_delete(partial);
+}
+#endif
 
 #endif

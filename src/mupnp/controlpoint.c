@@ -91,6 +91,7 @@ mUpnpControlPoint* mupnp_controlpoint_new(void)
     ctrlPoint->pendingFetches = NULL;
     ctrlPoint->fetchCond = mupnp_cond_new();
     ctrlPoint->discoveryEpoch = 0;
+    ctrlPoint->retainDeviceOnSCPDFailure = false;
     ctrlPoint->stopping = false;
     ctrlPoint->deviceRootNodeList = mupnp_xml_nodelist_new();
     ctrlPoint->deviceList = mupnp_devicelist_new();
@@ -591,8 +592,9 @@ mUpnpDevice* mupnp_controlpoint_getdevicebyudn(mUpnpControlPoint* ctrlPoint, con
  * @param service The service in question
  * @return true if successful; otherwise false
  */
-bool mupnp_controlpoint_parsescservicescpd(mUpnpService* service)
+static bool mupnp_controlpoint_readservicescpd(mUpnpService* service, bool allowBundledFallback)
 {
+  (void)allowBundledFallback;
   mUpnpNetURL* scpdURL;
   bool scpdParseSuccess;
 
@@ -611,7 +613,7 @@ bool mupnp_controlpoint_parsescservicescpd(mUpnpService* service)
     return true;
 
 #if defined(MUPNP_USE_STDDCP)
-  if (mupnp_service_hasstddcp(service)) {
+  if (allowBundledFallback && mupnp_service_hasstddcp(service)) {
     char* stdDCP = mupnp_service_getstddcp(service);
     scpdParseSuccess = mupnp_service_parsedescription(service, stdDCP, mupnp_strlen(stdDCP));
   }
@@ -626,7 +628,12 @@ bool mupnp_controlpoint_parsescservicescpd(mUpnpService* service)
  * mupnp_controlpoint_parseservicesfordevice
  ****************************************/
 
-bool mupnp_controlpoint_parseservicesfordevice(mUpnpDevice* dev, mUpnpSSDPPacket* ssdpPkt)
+bool mupnp_controlpoint_parsescservicescpd(mUpnpService* service)
+{
+  return mupnp_controlpoint_readservicescpd(service, true);
+}
+
+static bool mupnp_controlpoint_loaddevicescpds(mUpnpDevice* dev, bool retainPartial)
 {
   mUpnpService* service;
   mUpnpDevice* childDev;
@@ -634,15 +641,18 @@ bool mupnp_controlpoint_parseservicesfordevice(mUpnpDevice* dev, mUpnpSSDPPacket
   mupnp_log_debug_l4("Entering...\n");
 
   for (service = mupnp_device_getservices(dev); service != NULL; service = mupnp_service_next(service)) {
-    if (mupnp_controlpoint_parsescservicescpd(service) == false) {
-      return false;
+    if (!mupnp_controlpoint_readservicescpd(service, !retainPartial)) {
+      if (!retainPartial)
+        return false;
+      /* This is an unpublished candidate, never a shared/active service. */
+      mupnp_service_clear(service);
     }
   }
 
   /* Now only root SCPDs for root services are parsed, but also child
            devices' services have to be parsed, so parse them */
   for (childDev = mupnp_device_getdevices(dev); childDev != NULL; childDev = mupnp_device_next(childDev)) {
-    if (mupnp_controlpoint_parseservicesfordevice(childDev, ssdpPkt) == false) {
+    if (!mupnp_controlpoint_loaddevicescpds(childDev, retainPartial)) {
       return false;
     }
   }
@@ -652,8 +662,24 @@ bool mupnp_controlpoint_parseservicesfordevice(mUpnpDevice* dev, mUpnpSSDPPacket
   return true;
 }
 
-static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacket* ssdpPkt)
+bool mupnp_controlpoint_parseservicesfordevice(mUpnpDevice* dev, mUpnpSSDPPacket* ssdpPkt)
 {
+  (void)ssdpPkt;
+  return mupnp_controlpoint_loaddevicescpds(dev, false);
+}
+
+void mupnp_controlpoint_setretaindeviceonscpdfailure(mUpnpControlPoint* ctrlPoint, bool retain)
+{
+  mupnp_controlpoint_lock(ctrlPoint);
+  ctrlPoint->retainDeviceOnSCPDFailure = retain;
+  mupnp_controlpoint_unlock(ctrlPoint);
+}
+
+static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacket* ssdpPkt, bool retainPartial)
+{
+#ifdef MUPNP_OPTIMIZED_CP_MODE
+  (void)retainPartial;
+#endif
   const char* location;
   mUpnpNetURL* url;
   mUpnpDevice* dev;
@@ -683,7 +709,7 @@ static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacke
   mupnp_device_setssdppacket(dev, ssdpPkt);
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
-  if (mupnp_controlpoint_parseservicesfordevice(dev, ssdpPkt) == false) {
+  if (!mupnp_controlpoint_loaddevicescpds(dev, retainPartial)) {
     mupnp_device_delete(dev);
     return NULL;
   }
@@ -758,13 +784,14 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   if (dev != NULL)
     mupnp_string_setvalue(cachedLocation, mupnp_ssdp_packet_getlocation(mupnp_device_getssdppacket(dev)));
   epoch = ctrlPoint->discoveryEpoch;
+  bool retainPartial = ctrlPoint->retainDeviceOnSCPDFailure;
   fetch.next = ctrlPoint->pendingFetches;
   ctrlPoint->pendingFetches = &fetch;
   mupnp_controlpoint_unlock(ctrlPoint);
 
   /* Never retain a borrowed cached device across network I/O. The candidate
      owns its XML, embedded devices, services and copied SSDP data. */
-  candidate = mupnp_controlpoint_createdevicefromssdkpacket(ssdpPkt);
+  candidate = mupnp_controlpoint_createdevicefromssdkpacket(ssdpPkt, retainPartial);
   if (candidate != NULL && !mupnp_streq(mupnp_device_getudn(candidate), fetch.udn)
       && mupnp_device_getdevicebyudn(candidate, fetch.udn) == NULL) {
     mupnp_device_delete(candidate);

@@ -35,6 +35,11 @@ void (*cg_upnp_test_controlpoint_delete)(mUpnpControlPoint*) = NULL;
 
 - (id)init
 {
+  return [self initWithPartialSCPDDiscovery:NO];
+}
+
+- (id)initWithPartialSCPDDiscovery:(BOOL)enabled
+{
   if ((self = [super init]) == nil)
     return nil;
   cObject = CG_UPNP_CONTROLPOINT_NEW();
@@ -44,6 +49,7 @@ void (*cg_upnp_test_controlpoint_delete)(mUpnpControlPoint*) = NULL;
   }
   mupnp_controlpoint_setdevicelistener(cObject, cg_upnp_control_point_device_listener);
   mupnp_controlpoint_setuserdata(cObject, self);
+  mupnp_controlpoint_setretaindeviceonscpdfailure(cObject, enabled);
   if (![self start]) {
     /* -dealloc stops and deletes the native control point exactly once. */
     [self release];
