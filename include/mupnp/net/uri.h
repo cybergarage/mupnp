@@ -72,6 +72,8 @@ mUpnpNetURI* mupnp_net_uri_new(void);
 void mupnp_net_uri_delete(mUpnpNetURI* uri);
 void mupnp_net_uri_clear(mUpnpNetURI* uri);
 void mupnp_net_uri_setvalue(mUpnpNetURI* uri, const char* value);
+/* Resolves a hierarchical URL reference; the caller owns the result. */
+mUpnpNetURI* mupnp_net_uri_resolvereference(const char* reference, const char* base);
 void mupnp_net_uri_rebuild(mUpnpNetURI* uri);
 const char* mupnp_net_uri_getvalue(mUpnpNetURI* uri);
 

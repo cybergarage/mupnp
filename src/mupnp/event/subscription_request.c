@@ -73,6 +73,14 @@ static void mupnp_event_subscription_request_setservice(mUpnpSubscriptionRequest
   mupnp_log_debug_l4("Entering...\n");
 
   eventSubURL = mupnp_service_geteventsuburl(service);
+  /* This request path uses the plain HTTP transport. Never downgrade
+     a different resolved scheme or reuse an earlier destination. */
+  if (!eventSubURL || !mupnp_net_url_ishttpprotocol(eventSubURL)) {
+    if (eventSubURL)
+      mupnp_net_url_delete(eventSubURL);
+    mupnp_net_url_clear(subReq->postURL);
+    return;
+  }
   mupnp_http_request_seturi(subReq, mupnp_net_url_getrequest(eventSubURL));
 
   mupnp_net_url_delete(subReq->postURL);

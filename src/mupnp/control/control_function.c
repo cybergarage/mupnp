@@ -198,6 +198,14 @@ void mupnp_control_request_sethostfromservice(mUpnpSoapRequest* soapReq, mUpnpSe
   httpReq = mupnp_soap_request_gethttprequest(soapReq);
 
   ctrlURL = mupnp_service_getcontrolurl(service);
+  /* This request path uses the plain HTTP transport. Never downgrade
+     a different resolved scheme or reuse an earlier destination. */
+  if (!ctrlURL || !mupnp_net_url_ishttpprotocol(ctrlURL)) {
+    if (ctrlURL)
+      mupnp_net_url_delete(ctrlURL);
+    mupnp_net_url_clear(httpReq->postURL);
+    return;
+  }
 
   mupnp_log_debug_s("Ctrl URL: %s - %d -%s",
       mupnp_net_url_gethost(ctrlURL),

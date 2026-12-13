@@ -276,6 +276,8 @@ static mUpnpHttpResponse* mupnp_http_request_post_main_status(mUpnpHttpRequest* 
   if (received)
     *received = false;
   mupnp_http_response_clear(httpReq->httpRes);
+  if (!ipaddr || !*ipaddr)
+    return httpReq->httpRes;
 
   mupnp_log_debug_s("(HTTP) Posting:\n");
   mupnp_http_request_print(httpReq);
@@ -558,6 +560,10 @@ static mUpnpHttpResponse* mupnp_http_request_post_curl(mUpnpHttpRequest* httpReq
   if (received)
     *received = false;
   httpRes = httpReq->httpRes;
+  if (!ipaddr || !*ipaddr) {
+    mupnp_http_response_clear(httpRes);
+    return httpRes;
+  }
 
   /* Clear the response data because new data will not
    * overwrite it, but it is appended to the end */

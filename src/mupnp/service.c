@@ -22,6 +22,7 @@
 #include <mupnp/upnp_function.h>
 #include <mupnp/util/log.h>
 #include <mupnp/util/string.h>
+#include <string.h>
 
 #ifdef MUPNP_OPTIMIZED_CP_MODE
 #include <mupnp/controlpoint.h>
@@ -251,7 +252,7 @@ bool mupnp_service_parsedescriptionurl(mUpnpService* service, mUpnpNetURL* url)
 
   mupnp_log_debug_l4("Entering...\n");
 
-  if (mupnp_net_url_ishttpprotocol(url) == false)
+  if (!url || mupnp_net_url_ishttpprotocol(url) == false)
     return false;
 
   host = mupnp_net_url_gethost(url);
@@ -1098,92 +1099,24 @@ mUpnpSubscriber* mupnp_service_getsubscriberbysid(mUpnpService* service, const c
 
 mUpnpNetURL* mupnp_service_mangleabsoluteurl(const char* serviceURLStr, const char* baseURLStr, const char* locationURLStr)
 {
-  mUpnpNetURL* absServiceURL;
-  mUpnpNetURL* serviceURL;
-  char* basePath;
-
-  if (mupnp_strlen(serviceURLStr) <= 0)
+  if (!serviceURLStr || !*serviceURLStr)
     return NULL;
 
-  absServiceURL = mupnp_net_url_new();
-
-  mupnp_net_url_set(absServiceURL, serviceURLStr);
-
-  /* Absolute URL case */
-  if (mupnp_net_url_isabsolute(absServiceURL) == true) {
-    mupnp_log_debug_s("Mangled URL: %s\n", mupnp_net_url_getrequest(absServiceURL));
-    return absServiceURL;
-  }
-
-  /* URL base + absolute/relative path */
-  if (0 < mupnp_strlen(baseURLStr)) {
-    serviceURL = mupnp_net_url_new();
-    mupnp_net_url_set(serviceURL, serviceURLStr);
-
-    mupnp_net_url_set(absServiceURL, baseURLStr);
-
-    if (mupnp_net_url_isabsolutepath(serviceURLStr)) {
-      mupnp_net_url_setpath(absServiceURL, mupnp_net_url_getpath(serviceURL));
-      mupnp_net_url_setquery(absServiceURL, mupnp_net_url_getquery(serviceURL));
+  /* UDA 2.0: resolve against an explicit URLBase, or the actual
+     description LOCATION. RFC 3986 handles directory and query inheritance. */
+  const char* base = baseURLStr && *baseURLStr ? baseURLStr : locationURLStr;
+  mUpnpNetURL* url = mupnp_net_uri_resolvereference(serviceURLStr, base);
+  if (!url && (!base || !*base) && strncmp(serviceURLStr, "//", 2) != 0) {
+    /* A hosted service can be looked up by its local path before the device
+       has a description URL. It cannot be used as a remote endpoint. */
+    const char* delimiter = strpbrk(serviceURLStr, ":/?#");
+    if (!delimiter || *delimiter != ':') {
+      url = mupnp_net_url_new();
+      if (url)
+        mupnp_net_url_set(url, serviceURLStr);
     }
-    else {
-      mupnp_net_url_addpath(absServiceURL, mupnp_net_url_getpath(serviceURL));
-      mupnp_net_url_setquery(absServiceURL, mupnp_net_url_getquery(serviceURL));
-      mupnp_net_url_rebuild(absServiceURL);
-    }
-
-    mupnp_net_url_delete(serviceURL);
-
-    mupnp_log_debug_s("Mangled URL: %s\n", mupnp_net_url_getrequest(absServiceURL));
-    return absServiceURL;
   }
-
-  /* URL base from location + absolute/relative path */
-  mupnp_log_debug_s("Location from SSDP packet: %s\n", locationURLStr);
-
-  if (mupnp_strlen(locationURLStr) <= 0) {
-    mupnp_log_debug_s("Could not get location string from SSDP packet!\n");
-    return absServiceURL;
-  }
-
-  mupnp_net_url_set(absServiceURL, locationURLStr);
-
-  mupnp_log_debug_s("URL from location: %s - %d -%s",
-      mupnp_net_url_gethost(absServiceURL),
-      mupnp_net_url_getport(absServiceURL),
-      mupnp_net_url_getpath(absServiceURL));
-  /* UPnP spec says that path in location URL with last part removed should be
-   * considered as base path when getting service descriptions, if relative
-   * paths are used in description XML.
-   *
-   * So we convert location http://192.168.1.1/base/path/description
-   * into http://192.168.1.1/base/path/
-   */
-
-  basePath = mupnp_net_url_getupnpbasepath(absServiceURL);
-  if (basePath) {
-    mupnp_net_url_setpath(absServiceURL, basePath);
-    free(basePath);
-    locationURLStr = NULL;
-  }
-
-  serviceURL = mupnp_net_url_new();
-  mupnp_net_url_set(serviceURL, serviceURLStr);
-
-  if (mupnp_net_url_isabsolutepath(serviceURLStr)) {
-    mupnp_net_url_setpath(absServiceURL, mupnp_net_url_getpath(serviceURL));
-    mupnp_net_url_setquery(absServiceURL, mupnp_net_url_getquery(serviceURL));
-  }
-  else {
-    mupnp_net_url_addpath(absServiceURL, mupnp_net_url_getpath(serviceURL));
-    mupnp_net_url_setquery(absServiceURL, mupnp_net_url_getquery(serviceURL));
-  }
-
-  mupnp_net_url_delete(serviceURL);
-
-  mupnp_log_debug_s("Mangled URL: %s\n", mupnp_net_url_getrequest(absServiceURL));
-
-  return absServiceURL;
+  return url;
 }
 
 static mUpnpNetURL* mupnp_service_mangleurl(mUpnpService* service, char* type)
