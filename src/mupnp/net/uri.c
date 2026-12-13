@@ -361,28 +361,15 @@ static bool mupnp_net_uri_setspan(mUpnpString* dest, MupnpUriSpan span)
   return mupnp_string_getvalue(dest) != NULL;
 }
 
-static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
+static bool mupnp_net_uri_splithostport(const char* host, const char* end, MupnpUriSpan* hostSpan, MupnpUriSpan* portSpan, bool* bracketed)
 {
-  const char* host = authority.data;
-  const char* end = host + authority.length;
-  const char* delimiter = memchr(host, '@', authority.length);
-  if (delimiter) {
-    const char* colon = memchr(host, ':', (size_t)(delimiter - host));
-    if (!mupnp_net_uri_setspan(uri->user, (MupnpUriSpan) { host, (size_t)((colon ? colon : delimiter) - host) }))
-      return false;
-    if (colon && !mupnp_net_uri_setspan(uri->password, (MupnpUriSpan) { colon + 1, (size_t)(delimiter - colon - 1) }))
-      return false;
-    host = delimiter + 1;
-    if (memchr(host, '@', (size_t)(end - host)))
-      return false;
-  }
   if (host == end)
     return false;
 
   const char* port = NULL;
   const char* hostEnd;
-  bool bracketed = *host == '[';
-  if (bracketed) {
+  *bracketed = *host == '[';
+  if (*bracketed) {
     host++;
     hostEnd = memchr(host, ']', (size_t)(end - host));
     if (!hostEnd || hostEnd == host || (hostEnd + 1 < end && hostEnd[1] != ':'))
@@ -401,7 +388,45 @@ static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
   }
   if (port && (port == end || memchr(port, ':', (size_t)(end - port))))
     return false;
-  if (!mupnp_net_uri_setspan(uri->host, (MupnpUriSpan) { host, (size_t)(hostEnd - host) }))
+  *hostSpan = (MupnpUriSpan) { host, (size_t)(hostEnd - host) };
+  *portSpan = (MupnpUriSpan) { port, port ? (size_t)(end - port) : 0 };
+  return true;
+}
+
+static bool mupnp_net_uri_parseport(MupnpUriSpan port, int* result)
+{
+  int number = 0;
+  for (size_t i = 0; i < port.length; i++) {
+    char digit = port.data[i];
+    if (digit < '0' || digit > '9' || number > (65535 - (digit - '0')) / 10)
+      return false;
+    number = number * 10 + (digit - '0');
+  }
+  if (number == 0)
+    return false;
+  *result = number;
+  return true;
+}
+
+static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
+{
+  const char* host = authority.data;
+  const char* end = host + authority.length;
+  const char* delimiter = memchr(host, '@', authority.length);
+  if (delimiter) {
+    const char* colon = memchr(host, ':', (size_t)(delimiter - host));
+    if (!mupnp_net_uri_setspan(uri->user, (MupnpUriSpan) { host, (size_t)((colon ? colon : delimiter) - host) }))
+      return false;
+    if (colon && !mupnp_net_uri_setspan(uri->password, (MupnpUriSpan) { colon + 1, (size_t)(delimiter - colon - 1) }))
+      return false;
+    host = delimiter + 1;
+    if (memchr(host, '@', (size_t)(end - host)))
+      return false;
+  }
+  MupnpUriSpan hostSpan, port;
+  bool bracketed;
+  if (!mupnp_net_uri_splithostport(host, end, &hostSpan, &port, &bracketed)
+      || !mupnp_net_uri_setspan(uri->host, hostSpan))
     return false;
   if (bracketed) {
     /* Keep the URI encoding for recomposition, but use the decoded scope
@@ -413,18 +438,9 @@ static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
       uri->host->valueSize -= 2;
   }
 
-  if (port) {
-    int number = 0;
-    for (const char* p = port; p < end; p++) {
-      if (*p < '0' || *p > '9' || number > (65535 - (*p - '0')) / 10)
-        return false;
-      number = number * 10 + (*p - '0');
-    }
-    if (number == 0)
-      return false;
-    uri->port = number;
-  }
-  else if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "http"))
+  if (port.data)
+    return mupnp_net_uri_parseport(port, &uri->port);
+  if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "http"))
     uri->port = MUPNP_NET_URI_DEFAULT_HTTP_PORT;
   else if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "https"))
     uri->port = 443;
@@ -435,32 +451,25 @@ static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
   return true;
 }
 
-mUpnpNetURI* mupnp_net_uri_resolvereference(const char* reference, const char* base)
+static char* mupnp_net_uri_resolvepath(const MupnpUriReference* ref,
+    const MupnpUriReference* inherited,
+    size_t* mergedLength,
+    MupnpUriSpan* query)
 {
-  MupnpUriReference ref, inherited = { 0 };
-  if (!mupnp_net_uri_splitreference(reference, &ref))
-    return NULL;
-  if (!ref.scheme.data && (!mupnp_net_uri_splitreference(base, &inherited) || !inherited.scheme.data || !inherited.authority.data))
-    return NULL;
-
-  MupnpUriSpan scheme = ref.scheme.data ? ref.scheme : inherited.scheme;
-  MupnpUriSpan authority = ref.authority.data || ref.scheme.data ? ref.authority : inherited.authority;
-  if (!authority.data || authority.length == 0)
-    return NULL;
-
   MupnpUriSpan prefix = { 0 };
-  MupnpUriSpan path = ref.path, query = ref.query;
+  MupnpUriSpan path = ref->path;
+  *query = ref->query;
   bool removeDots = true;
   /* RFC 3986 §5.2.2/3: merge relative paths, not whole URIs. */
-  if (!ref.scheme.data && !ref.authority.data) {
-    if (ref.path.length == 0) {
-      path = inherited.path;
-      if (!query.data)
-        query = inherited.query;
+  if (!ref->scheme.data && !ref->authority.data) {
+    if (ref->path.length == 0) {
+      path = inherited->path;
+      if (!query->data)
+        *query = inherited->query;
       removeDots = false;
     }
-    else if (ref.path.data[0] != '/') {
-      prefix = inherited.path;
+    else if (ref->path.data[0] != '/') {
+      prefix = inherited->path;
       if (prefix.length == 0)
         prefix = (MupnpUriSpan) { "/", 1 };
       else {
@@ -482,6 +491,29 @@ mUpnpNetURI* mupnp_net_uri_resolvereference(const char* reference, const char* b
   merged[length] = '\0';
   if (removeDots)
     length = mupnp_net_uri_removedotsegments(merged, length);
+
+  *mergedLength = length;
+  return merged;
+}
+
+mUpnpNetURI* mupnp_net_uri_resolvereference(const char* reference, const char* base)
+{
+  MupnpUriReference ref, inherited = { 0 };
+  if (!mupnp_net_uri_splitreference(reference, &ref))
+    return NULL;
+  if (!ref.scheme.data && (!mupnp_net_uri_splitreference(base, &inherited) || !inherited.scheme.data || !inherited.authority.data))
+    return NULL;
+
+  MupnpUriSpan scheme = ref.scheme.data ? ref.scheme : inherited.scheme;
+  MupnpUriSpan authority = ref.authority.data || ref.scheme.data ? ref.authority : inherited.authority;
+  if (!authority.data || authority.length == 0)
+    return NULL;
+
+  size_t length;
+  MupnpUriSpan query;
+  char* merged = mupnp_net_uri_resolvepath(&ref, &inherited, &length, &query);
+  if (!merged)
+    return NULL;
 
   mUpnpNetURI* uri = mupnp_net_uri_new();
   if (!uri) {
