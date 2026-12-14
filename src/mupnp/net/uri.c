@@ -309,45 +309,71 @@ static bool mupnp_net_uri_splitreference(const char* text, MupnpUriReference* re
   return true;
 }
 
-/* RFC 3986 §5.2.4. Only literal dot segments are removed, never percent
-   escapes. Both input and output retain repeated slashes. */
+/* Drop the last output segment, including its preceding slash, if any. */
+static size_t mupnp_net_uri_popsegment(const char* path, size_t output)
+{
+  while (output > 0 && path[output - 1] != '/')
+    output--;
+  return output > 0 ? output - 1 : 0;
+}
+
+/* Find the end of a segment, including one leading slash in the segment. */
+static size_t mupnp_net_uri_segmentend(const char* path, size_t input, size_t length)
+{
+  size_t end = input + (path[input] == '/' ? 1 : 0);
+  while (end < length && path[end] != '/')
+    end++;
+  return end;
+}
+
+/* RFC 3986 §5.2.4. Remove only literal dot segments. Other segments, including
+   empty segments between repeated slashes and percent escapes, remain intact. */
 static size_t mupnp_net_uri_removedotsegments(char* path, size_t length)
 {
   size_t input = 0, output = 0;
   while (input < length) {
     const char* p = path + input;
     size_t n = length - input;
-    if (n >= 3 && memcmp(p, "../", 3) == 0)
+
+    /* A: Strip a leading "./" or "../". */
+    if (n >= 2 && memcmp(p, "./", 2) == 0) {
+      input += 2;
+      continue;
+    }
+    if (n >= 3 && memcmp(p, "../", 3) == 0) {
       input += 3;
-    else if (n >= 2 && memcmp(p, "./", 2) == 0)
+      continue;
+    }
+
+    /* B and C: Replace "/." or "/.." with "/"; for "/.." also pop. */
+    if (n >= 3 && memcmp(p, "/./", 3) == 0) {
       input += 2;
-    else if (n >= 3 && memcmp(p, "/./", 3) == 0)
-      input += 2;
-    else if (n == 2 && memcmp(p, "/.", 2) == 0) {
+      continue;
+    }
+    if (n >= 4 && memcmp(p, "/../", 4) == 0) {
+      output = mupnp_net_uri_popsegment(path, output);
+      input += 3;
+      continue;
+    }
+    if (n == 3 && memcmp(p, "/..", 3) == 0) {
+      output = mupnp_net_uri_popsegment(path, output);
       path[output++] = '/';
       break;
     }
-    else if ((n >= 4 && memcmp(p, "/../", 4) == 0) || (n == 3 && memcmp(p, "/..", 3) == 0)) {
-      while (output > 0 && path[output - 1] != '/')
-        output--;
-      if (output > 0)
-        output--;
-      if (n == 3) {
-        path[output++] = '/';
-        break;
-      }
-      input += 3;
-    }
-    else if ((n == 1 && p[0] == '.') || (n == 2 && memcmp(p, "..", 2) == 0))
+    if (n == 2 && memcmp(p, "/.", 2) == 0) {
+      path[output++] = '/';
       break;
-    else {
-      size_t end = input + (p[0] == '/' ? 1 : 0);
-      while (end < length && path[end] != '/')
-        end++;
-      memmove(path + output, p, end - input);
-      output += end - input;
-      input = end;
     }
+
+    /* D: Drop a remaining "." or "..". */
+    if ((n == 1 && p[0] == '.') || (n == 2 && memcmp(p, "..", 2) == 0))
+      break;
+
+    /* E: Move the next segment to the output. */
+    size_t end = mupnp_net_uri_segmentend(path, input, length);
+    memmove(path + output, p, end - input);
+    output += end - input;
+    input = end;
   }
   path[output] = '\0';
   return output;

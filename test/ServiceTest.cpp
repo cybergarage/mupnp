@@ -220,6 +220,8 @@ BOOST_AUTO_TEST_CASE(ServiceReferencePreservesURIParts)
     { "/./g", "/g", nullptr },
     { "/../g", "/g", nullptr },
     { "/a//b/../g", "/a//g", nullptr },
+    { "/a//b/..", "/a//", nullptr },
+    { "/a//.././b/.?q=../x", "/a/b/?q=../x", nullptr },
     { "/%2e/%2E%2E/x%2Fy", "/%2e/%2E%2E/x%2Fy", nullptr },
     { "/a%40b/@x?q=someone@example.example", "/a%40b/@x?q=someone@example.example", nullptr },
     { "http://a:80", "/", nullptr },
