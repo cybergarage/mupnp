@@ -781,7 +781,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((<a class="code hl_function" href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a>(service, name) != NULL) ? <a class="code hl_define" href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a> : <span class="keyword">false</span>)</div>
-<div class="ttc" id="aservice_8h_html_a2aa9af9ec1e07dda0a7f45fb9d16fa56"><div class="ttname"><a href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a></div><div class="ttdeci">mUpnpAction * mupnp_service_getactionbyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:843</div></div>
+<div class="ttc" id="aservice_8h_html_a2aa9af9ec1e07dda0a7f45fb9d16fa56"><div class="ttname"><a href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a></div><div class="ttdeci">mUpnpAction * mupnp_service_getactionbyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:844</div></div>
 <div class="ttc" id="atypedef_8h_html_a41f9c5fb8b08eb5dc3edce4dcb37fee7"><div class="ttname"><a href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a></div><div class="ttdeci">#define true</div><div class="ttdef"><b>Definition</b> typedef.h:66</div></div>
 </div><!-- fragment --><p>Check, whether a service has an action by the given name</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -813,7 +813,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((<a class="code hl_function" href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a>(service, name) != NULL) ? <a class="code hl_define" href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a> : <span class="keyword">false</span>)</div>
-<div class="ttc" id="aservice_8h_html_a728b71049400b7a1bf1aad00f6f93003"><div class="ttname"><a href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a></div><div class="ttdeci">mUpnpStateVariable * mupnp_service_getstatevariablebyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:915</div></div>
+<div class="ttc" id="aservice_8h_html_a728b71049400b7a1bf1aad00f6f93003"><div class="ttname"><a href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a></div><div class="ttdeci">mUpnpStateVariable * mupnp_service_getstatevariablebyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:916</div></div>
 </div><!-- fragment --><p>Check, whether the service has the given state variable</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1481,7 +1481,7 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="list_8c.html#a579e25386f2e6d3a763a0943b7745b36">mupnp_list_clear</a>((<a class="code hl_struct" href="struct__mUpnpList.html">mUpnpList</a>*)serviceList, (<a class="code hl_typedef" href="list_8h.html#a067b9d8a69c3d6a30dc960dfcc6fc95e">MUPNP_LIST_DESTRUCTORFUNC</a>)<a class="code hl_function" href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a>)</div>
 <div class="ttc" id="alist_8c_html_a579e25386f2e6d3a763a0943b7745b36"><div class="ttname"><a href="list_8c.html#a579e25386f2e6d3a763a0943b7745b36">mupnp_list_clear</a></div><div class="ttdeci">void mupnp_list_clear(mUpnpList *headList, MUPNP_LIST_DESTRUCTORFUNC destructorFunc)</div><div class="ttdef"><b>Definition</b> list.c:257</div></div>
 <div class="ttc" id="alist_8h_html_a067b9d8a69c3d6a30dc960dfcc6fc95e"><div class="ttname"><a href="list_8h.html#a067b9d8a69c3d6a30dc960dfcc6fc95e">MUPNP_LIST_DESTRUCTORFUNC</a></div><div class="ttdeci">void(* MUPNP_LIST_DESTRUCTORFUNC)(void *)</div><div class="ttdef"><b>Definition</b> list.h:29</div></div>
-<div class="ttc" id="aservice_8h_html_ad840d7e080c322fb09ffa418dfbcd724"><div class="ttname"><a href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a></div><div class="ttdeci">void mupnp_service_delete(mUpnpService *service)</div><div class="ttdoc">Destroy a UPnP service and free all associated resources.</div><div class="ttdef"><b>Definition</b> service.c:87</div></div>
+<div class="ttc" id="aservice_8h_html_ad840d7e080c322fb09ffa418dfbcd724"><div class="ttname"><a href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a></div><div class="ttdeci">void mupnp_service_delete(mUpnpService *service)</div><div class="ttdoc">Destroy a UPnP service and free all associated resources.</div><div class="ttdef"><b>Definition</b> service.c:88</div></div>
 </div><!-- fragment --><p>Clear the contents of a list of services</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">

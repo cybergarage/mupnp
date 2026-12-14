@@ -69,6 +69,7 @@ var uri_8h =
     [ "mupnp_net_uri_isunreservedchar", "uri_8h.html#a184470f0bf0cb9bff7a257e37547b572", null ],
     [ "mupnp_net_uri_new", "uri_8h.html#a76a72d472ba6b4e335581dedbadbf138", null ],
     [ "mupnp_net_uri_rebuild", "uri_8h.html#af5a4e3f74768434ea09a9bf2a5522e8f", null ],
+    [ "mupnp_net_uri_resolvereference", "uri_8h.html#a51293cf550cb0b5ebea4a227da8ccf8c", null ],
     [ "mupnp_net_uri_setvalue", "uri_8h.html#acf3c69a2909c02335d1b8ee4ee97af8d", null ],
     [ "mupnp_net_uri_unescapestring", "uri_8h.html#a256b92b00effb75a4e571fea2e6860bd", null ]
 ];

@@ -48,6 +48,8 @@ var hierarchy =
     [ "CGUpnpActionResult()", "categoryCGUpnpActionResult_07_08.html", null ],
     [ "CgUpnpAvRenderer", "structCgUpnpAvRenderer.html", null ],
     [ "FdList", "structFdList.html", null ],
+    [ "MupnpUriReference", "structMupnpUriReference.html", null ],
+    [ "MupnpUriSpan", "structMupnpUriSpan.html", null ],
     [ "NSObject", null, [
       [ "CGUpnpAction", "interfaceCGUpnpAction.html", null ],
       [ "CGUpnpActionResult", "interfaceCGUpnpActionResult.html", null ],

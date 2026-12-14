@@ -205,6 +205,8 @@ Functions</h2></td></tr>
 <tr class="separator:ac24d6cd5061b36919f1b04f00dd4431f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf3c69a2909c02335d1b8ee4ee97af8d" id="r_acf3c69a2909c02335d1b8ee4ee97af8d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf3c69a2909c02335d1b8ee4ee97af8d">mupnp_net_uri_setvalue</a> (<a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> *uri, const char *value)</td></tr>
 <tr class="separator:acf3c69a2909c02335d1b8ee4ee97af8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51293cf550cb0b5ebea4a227da8ccf8c" id="r_a51293cf550cb0b5ebea4a227da8ccf8c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51293cf550cb0b5ebea4a227da8ccf8c">mupnp_net_uri_resolvereference</a> (const char *reference, const char *base)</td></tr>
+<tr class="separator:a51293cf550cb0b5ebea4a227da8ccf8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af5a4e3f74768434ea09a9bf2a5522e8f" id="r_af5a4e3f74768434ea09a9bf2a5522e8f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5a4e3f74768434ea09a9bf2a5522e8f">mupnp_net_uri_rebuild</a> (<a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> *uri)</td></tr>
 <tr class="separator:af5a4e3f74768434ea09a9bf2a5522e8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43dd3648dffec43c0a23137fc97c0b3d" id="r_a43dd3648dffec43c0a23137fc97c0b3d"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43dd3648dffec43c0a23137fc97c0b3d">mupnp_net_uri_getvalue</a> (<a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> *uri)</td></tr>
@@ -674,7 +676,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ac3736f49a1a05363af380b32afac9f75">mupnp_net_uri_haspath</a>(urip)</div>
-<div class="ttc" id="auri_8h_html_ac3736f49a1a05363af380b32afac9f75"><div class="ttname"><a href="#ac3736f49a1a05363af380b32afac9f75">mupnp_net_uri_haspath</a></div><div class="ttdeci">#define mupnp_net_uri_haspath(urip)</div><div class="ttdef"><b>Definition</b> uri.h:110</div></div>
+<div class="ttc" id="auri_8h_html_ac3736f49a1a05363af380b32afac9f75"><div class="ttname"><a href="#ac3736f49a1a05363af380b32afac9f75">mupnp_net_uri_haspath</a></div><div class="ttdeci">#define mupnp_net_uri_haspath(urip)</div><div class="ttdef"><b>Definition</b> uri.h:112</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -729,7 +731,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#af8e539e378c4fec8b4b171efe0cbec67">mupnp_net_uri_hasprotocol</a>(urip)</div>
-<div class="ttc" id="auri_8h_html_af8e539e378c4fec8b4b171efe0cbec67"><div class="ttname"><a href="#af8e539e378c4fec8b4b171efe0cbec67">mupnp_net_uri_hasprotocol</a></div><div class="ttdeci">#define mupnp_net_uri_hasprotocol(urip)</div><div class="ttdef"><b>Definition</b> uri.h:105</div></div>
+<div class="ttc" id="auri_8h_html_af8e539e378c4fec8b4b171efe0cbec67"><div class="ttname"><a href="#af8e539e378c4fec8b4b171efe0cbec67">mupnp_net_uri_hasprotocol</a></div><div class="ttdeci">#define mupnp_net_uri_hasprotocol(urip)</div><div class="ttdef"><b>Definition</b> uri.h:107</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1434,6 +1436,27 @@ Functions</h2></td></tr>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> *</td>          <td class="paramname"><span class="paramname"><em>uri</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51293cf550cb0b5ebea4a227da8ccf8c" name="a51293cf550cb0b5ebea4a227da8ccf8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51293cf550cb0b5ebea4a227da8ccf8c">&#9670;&#160;</a></span>mupnp_net_uri_resolvereference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9eba1def2837f8f2cc58696f79e5ce64">mUpnpNetURI</a> * mupnp_net_uri_resolvereference </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>reference</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>base</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

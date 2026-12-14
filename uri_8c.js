@@ -1,5 +1,7 @@
 var uri_8c =
 [
+    [ "MupnpUriSpan", "structMupnpUriSpan.html", "structMupnpUriSpan" ],
+    [ "MupnpUriReference", "structMupnpUriReference.html", "structMupnpUriReference" ],
     [ "mupnp_net_uri_clear", "uri_8c.html#ac24d6cd5061b36919f1b04f00dd4431f", null ],
     [ "mupnp_net_uri_delete", "uri_8c.html#a0b87887766a8b8a72ff41672fcc2e149", null ],
     [ "mupnp_net_uri_escapestring", "uri_8c.html#a3c109d6d63ed9688bdba759880cdff51", null ],
@@ -12,9 +14,20 @@ var uri_8c =
     [ "mupnp_net_uri_isescapechar", "uri_8c.html#a5f9cd1443bda17116089004bfe4e4576", null ],
     [ "mupnp_net_uri_isescapedstring", "uri_8c.html#a04a209dcbf72bfa01aab993612b084d2", null ],
     [ "mupnp_net_uri_isreservedchar", "uri_8c.html#afd0ed1beea3ba81b7792e353afa7c440", null ],
+    [ "mupnp_net_uri_isschemechar", "uri_8c.html#a009de230e7f420050db1b55098f4e9ab", null ],
     [ "mupnp_net_uri_isunreservedchar", "uri_8c.html#a184470f0bf0cb9bff7a257e37547b572", null ],
     [ "mupnp_net_uri_new", "uri_8c.html#a76a72d472ba6b4e335581dedbadbf138", null ],
+    [ "mupnp_net_uri_parseport", "uri_8c.html#ac8e6f9dd714c6b290717c95d9b08a404", null ],
+    [ "mupnp_net_uri_popsegment", "uri_8c.html#a26ee60f3589979424454b091645047ef", null ],
     [ "mupnp_net_uri_rebuild", "uri_8c.html#af5a4e3f74768434ea09a9bf2a5522e8f", null ],
+    [ "mupnp_net_uri_removedotsegments", "uri_8c.html#a089dc1a66ca585b7d455a669465a8404", null ],
+    [ "mupnp_net_uri_resolvepath", "uri_8c.html#aeb37e782bdd10708103a9780a42173f4", null ],
+    [ "mupnp_net_uri_resolvereference", "uri_8c.html#a51293cf550cb0b5ebea4a227da8ccf8c", null ],
+    [ "mupnp_net_uri_segmentend", "uri_8c.html#a5dece605badd083139b485535bf56680", null ],
+    [ "mupnp_net_uri_setauthority", "uri_8c.html#a0d58cbf9c26ca11b3c096c1f23a1998e", null ],
+    [ "mupnp_net_uri_setspan", "uri_8c.html#a6a1c1de3b11bed1dac518beed1dbf15e", null ],
     [ "mupnp_net_uri_setvalue", "uri_8c.html#acf3c69a2909c02335d1b8ee4ee97af8d", null ],
+    [ "mupnp_net_uri_splithostport", "uri_8c.html#af0508b4f0d0b43679094f8ad99e3fb0b", null ],
+    [ "mupnp_net_uri_splitreference", "uri_8c.html#a203aa9531c7b3d7521e0fa553b2e6de2", null ],
     [ "mupnp_net_uri_unescapestring", "uri_8c.html#a256b92b00effb75a4e571fea2e6860bd", null ]
 ];
