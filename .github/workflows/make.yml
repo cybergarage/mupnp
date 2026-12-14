@@ -20,6 +20,11 @@ jobs:
     - name: bootstrap
       run: ./bootstrap
     - name: configure
+      # Autoconf's default -O2 follows Automake's coverage flags and overrides -O0.
+      # The test suite runs threads concurrently; update gcov counters atomically.
+      env:
+        CFLAGS: '-g -O0 -fprofile-update=atomic'
+        CXXFLAGS: '-g -O0 -fprofile-update=atomic'
       run: |
         ./configure --enable-test --enable-code-coverage --enable-examples
     - name: make

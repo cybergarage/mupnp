@@ -73,7 +73,7 @@ bool mupnp_net_isipv6address(const char* addr)
 
   if (addr == NULL)
     return false;
-  if (0 < mupnp_strchr(addr, ":", 1))
+  if (0 <= mupnp_strchr(addr, ":", 1))
     return true;
   return false;
 

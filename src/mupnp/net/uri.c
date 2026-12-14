@@ -247,6 +247,325 @@ void mupnp_net_uri_setvalue(mUpnpNetURI* uri, const char* value)
   mupnp_log_debug_l4("Leaving...\n");
 }
 
+/* A missing (NULL) component is distinct from a present empty one. */
+typedef struct {
+  const char* data;
+  size_t length;
+} MupnpUriSpan;
+
+typedef struct {
+  MupnpUriSpan scheme, authority, path, query, fragment;
+} MupnpUriReference;
+
+static bool mupnp_net_uri_isschemechar(char c, bool first)
+{
+  return ('A' <= c && c <= 'Z') || ('a' <= c && c <= 'z')
+      || (!first && (('0' <= c && c <= '9') || c == '+' || c == '-' || c == '.'));
+}
+
+/* RFC 3986 §3/Appendix B. Split before interpreting or copying components. */
+static bool mupnp_net_uri_splitreference(const char* text, MupnpUriReference* ref)
+{
+  if (!text)
+    return false;
+  memset(ref, 0, sizeof(*ref));
+  for (const unsigned char* p = (const unsigned char*)text; *p; p++) {
+    if (*p <= ' ' || *p == 0x7F || *p == '\\')
+      return false;
+  }
+
+  const char* fragment = strchr(text, '#');
+  const char* end = fragment ? fragment : text + strlen(text);
+  if (fragment)
+    ref->fragment = (MupnpUriSpan) { fragment + 1, strlen(fragment + 1) };
+  const char* query = memchr(text, '?', (size_t)(end - text));
+  if (query) {
+    ref->query = (MupnpUriSpan) { query + 1, (size_t)(end - query - 1) };
+    end = query;
+  }
+
+  const char* p = text;
+  for (; p < end && *p != '/' && *p != ':'; p++)
+    ;
+  if (p < end && *p == ':') {
+    if (p == text)
+      return false;
+    for (const char* q = text; q < p; q++) {
+      if (!mupnp_net_uri_isschemechar(*q, q == text))
+        return false;
+    }
+    ref->scheme = (MupnpUriSpan) { text, (size_t)(p - text) };
+    text = p + 1;
+  }
+  if (end - text >= 2 && text[0] == '/' && text[1] == '/') {
+    text += 2;
+    p = memchr(text, '/', (size_t)(end - text));
+    if (!p)
+      p = end;
+    ref->authority = (MupnpUriSpan) { text, (size_t)(p - text) };
+    text = p;
+  }
+  ref->path = (MupnpUriSpan) { text, (size_t)(end - text) };
+  return true;
+}
+
+/* Drop the last output segment, including its preceding slash, if any. */
+static size_t mupnp_net_uri_popsegment(const char* path, size_t output)
+{
+  while (output > 0 && path[output - 1] != '/')
+    output--;
+  return output > 0 ? output - 1 : 0;
+}
+
+/* Find the end of a segment, including one leading slash in the segment. */
+static size_t mupnp_net_uri_segmentend(const char* path, size_t input, size_t length)
+{
+  size_t end = input + (path[input] == '/' ? 1 : 0);
+  while (end < length && path[end] != '/')
+    end++;
+  return end;
+}
+
+/* RFC 3986 §5.2.4. Remove only literal dot segments. Other segments, including
+   empty segments between repeated slashes and percent escapes, remain intact. */
+static size_t mupnp_net_uri_removedotsegments(char* path, size_t length)
+{
+  size_t input = 0, output = 0;
+  while (input < length) {
+    const char* p = path + input;
+    size_t n = length - input;
+
+    /* A: Strip a leading "./" or "../". */
+    if (n >= 2 && memcmp(p, "./", 2) == 0) {
+      input += 2;
+      continue;
+    }
+    if (n >= 3 && memcmp(p, "../", 3) == 0) {
+      input += 3;
+      continue;
+    }
+
+    /* B and C: Replace "/." or "/.." with "/"; for "/.." also pop. */
+    if (n >= 3 && memcmp(p, "/./", 3) == 0) {
+      input += 2;
+      continue;
+    }
+    if (n >= 4 && memcmp(p, "/../", 4) == 0) {
+      output = mupnp_net_uri_popsegment(path, output);
+      input += 3;
+      continue;
+    }
+    if (n == 3 && memcmp(p, "/..", 3) == 0) {
+      output = mupnp_net_uri_popsegment(path, output);
+      path[output++] = '/';
+      break;
+    }
+    if (n == 2 && memcmp(p, "/.", 2) == 0) {
+      path[output++] = '/';
+      break;
+    }
+
+    /* D: Drop a remaining "." or "..". */
+    if ((n == 1 && p[0] == '.') || (n == 2 && memcmp(p, "..", 2) == 0))
+      break;
+
+    /* E: Move the next segment to the output. */
+    size_t end = mupnp_net_uri_segmentend(path, input, length);
+    memmove(path + output, p, end - input);
+    output += end - input;
+    input = end;
+  }
+  path[output] = '\0';
+  return output;
+}
+
+static bool mupnp_net_uri_setspan(mUpnpString* dest, MupnpUriSpan span)
+{
+  if (!span.data)
+    return true;
+  mupnp_string_setnvalue(dest, span.data, span.length);
+  return mupnp_string_getvalue(dest) != NULL;
+}
+
+static bool mupnp_net_uri_splithostport(const char* host, const char* end, MupnpUriSpan* hostSpan, MupnpUriSpan* portSpan, bool* bracketed)
+{
+  if (host == end)
+    return false;
+
+  const char* port = NULL;
+  const char* hostEnd;
+  *bracketed = *host == '[';
+  if (*bracketed) {
+    host++;
+    hostEnd = memchr(host, ']', (size_t)(end - host));
+    if (!hostEnd || hostEnd == host || (hostEnd + 1 < end && hostEnd[1] != ':'))
+      return false;
+    if (hostEnd + 1 < end)
+      port = hostEnd + 2;
+  }
+  else {
+    hostEnd = memchr(host, ':', (size_t)(end - host));
+    if (hostEnd)
+      port = hostEnd + 1;
+    else
+      hostEnd = end;
+    if (hostEnd == host)
+      return false;
+  }
+  if (port && (port == end || memchr(port, ':', (size_t)(end - port))))
+    return false;
+  *hostSpan = (MupnpUriSpan) { host, (size_t)(hostEnd - host) };
+  *portSpan = (MupnpUriSpan) { port, port ? (size_t)(end - port) : 0 };
+  return true;
+}
+
+static bool mupnp_net_uri_parseport(MupnpUriSpan port, int* result)
+{
+  int number = 0;
+  for (size_t i = 0; i < port.length; i++) {
+    char digit = port.data[i];
+    if (digit < '0' || digit > '9' || number > (65535 - (digit - '0')) / 10)
+      return false;
+    number = number * 10 + (digit - '0');
+  }
+  if (number == 0)
+    return false;
+  *result = number;
+  return true;
+}
+
+static bool mupnp_net_uri_setauthority(mUpnpNetURI* uri, MupnpUriSpan authority)
+{
+  const char* host = authority.data;
+  const char* end = host + authority.length;
+  const char* delimiter = memchr(host, '@', authority.length);
+  if (delimiter) {
+    const char* colon = memchr(host, ':', (size_t)(delimiter - host));
+    if (!mupnp_net_uri_setspan(uri->user, (MupnpUriSpan) { host, (size_t)((colon ? colon : delimiter) - host) }))
+      return false;
+    if (colon && !mupnp_net_uri_setspan(uri->password, (MupnpUriSpan) { colon + 1, (size_t)(delimiter - colon - 1) }))
+      return false;
+    host = delimiter + 1;
+    if (memchr(host, '@', (size_t)(end - host)))
+      return false;
+  }
+  MupnpUriSpan hostSpan, port;
+  bool bracketed;
+  if (!mupnp_net_uri_splithostport(host, end, &hostSpan, &port, &bracketed)
+      || !mupnp_net_uri_setspan(uri->host, hostSpan))
+    return false;
+  if (bracketed) {
+    /* Keep the URI encoding for recomposition, but use the decoded scope
+       syntax expected by the socket layer. Do not decode path or query. */
+    char* zone = strstr(mupnp_net_uri_gethost(uri), "%25");
+    if (zone)
+      memmove(zone + 1, zone + 3, strlen(zone + 3) + 1);
+    if (zone)
+      uri->host->valueSize -= 2;
+  }
+
+  if (port.data)
+    return mupnp_net_uri_parseport(port, &uri->port);
+  if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "http"))
+    uri->port = MUPNP_NET_URI_DEFAULT_HTTP_PORT;
+  else if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "https"))
+    uri->port = 443;
+  else if (mupnp_streq(mupnp_net_uri_getprotocol(uri), "ftp"))
+    uri->port = MUPNP_NET_URI_DEFAULT_FTP_PORT;
+  else
+    uri->port = MUPNP_NET_URI_KNKOWN_PORT;
+  return true;
+}
+
+static char* mupnp_net_uri_resolvepath(const MupnpUriReference* ref,
+    const MupnpUriReference* inherited,
+    size_t* mergedLength,
+    MupnpUriSpan* query)
+{
+  MupnpUriSpan prefix = { 0 };
+  MupnpUriSpan path = ref->path;
+  *query = ref->query;
+  bool removeDots = true;
+  /* RFC 3986 §5.2.2/3: merge relative paths, not whole URIs. */
+  if (!ref->scheme.data && !ref->authority.data) {
+    if (ref->path.length == 0) {
+      path = inherited->path;
+      if (!query->data)
+        *query = inherited->query;
+      removeDots = false;
+    }
+    else if (ref->path.data[0] != '/') {
+      prefix = inherited->path;
+      if (prefix.length == 0)
+        prefix = (MupnpUriSpan) { "/", 1 };
+      else {
+        while (prefix.length > 0 && prefix.data[prefix.length - 1] != '/')
+          prefix.length--;
+      }
+    }
+  }
+
+  if (path.length > (size_t)-1 - prefix.length - 1)
+    return NULL;
+  size_t length = prefix.length + path.length;
+  char* merged = malloc(length + 1);
+  if (!merged)
+    return NULL;
+  if (prefix.length > 0)
+    memcpy(merged, prefix.data, prefix.length);
+  memcpy(merged + prefix.length, path.data, path.length);
+  merged[length] = '\0';
+  if (removeDots)
+    length = mupnp_net_uri_removedotsegments(merged, length);
+
+  *mergedLength = length;
+  return merged;
+}
+
+mUpnpNetURI* mupnp_net_uri_resolvereference(const char* reference, const char* base)
+{
+  MupnpUriReference ref, inherited = { 0 };
+  if (!mupnp_net_uri_splitreference(reference, &ref))
+    return NULL;
+  if (!ref.scheme.data && (!mupnp_net_uri_splitreference(base, &inherited) || !inherited.scheme.data || !inherited.authority.data))
+    return NULL;
+
+  MupnpUriSpan scheme = ref.scheme.data ? ref.scheme : inherited.scheme;
+  MupnpUriSpan authority = ref.authority.data || ref.scheme.data ? ref.authority : inherited.authority;
+  if (!authority.data || authority.length == 0)
+    return NULL;
+
+  size_t length;
+  MupnpUriSpan query;
+  char* merged = mupnp_net_uri_resolvepath(&ref, &inherited, &length, &query);
+  if (!merged)
+    return NULL;
+
+  mUpnpNetURI* uri = mupnp_net_uri_new();
+  if (!uri) {
+    free(merged);
+    return NULL;
+  }
+  bool ok = mupnp_net_uri_setspan(uri->protocol, scheme);
+  if (ok) {
+    for (char* p = mupnp_net_uri_getprotocol(uri); *p; p++) {
+      if ('A' <= *p && *p <= 'Z')
+        *p += 'a' - 'A';
+    }
+  }
+  ok = ok && mupnp_net_uri_setauthority(uri, authority)
+      && mupnp_net_uri_setspan(uri->path, (MupnpUriSpan) { merged, length })
+      && mupnp_net_uri_setspan(uri->query, query)
+      && mupnp_net_uri_setspan(uri->fragment, ref.fragment);
+  free(merged);
+  if (!ok) {
+    mupnp_net_uri_delete(uri);
+    return NULL;
+  }
+  mupnp_net_uri_rebuild(uri);
+  return uri;
+}
+
 /****************************************
  * mupnp_net_uri_rebuild
  ****************************************/
@@ -254,27 +573,54 @@ void mupnp_net_uri_setvalue(mUpnpNetURI* uri, const char* value)
 void mupnp_net_uri_rebuild(mUpnpNetURI* uri)
 {
   char portStr[32];
-  char* path;
+  const char* path = mupnp_net_uri_getpath(uri);
+  const char* host = mupnp_net_uri_gethost(uri);
+  bool absolute = mupnp_net_uri_hasprotocol(uri);
+  mupnp_string_setvalue(uri->uri, "");
 
-  mupnp_log_debug_l4("Entering...\n");
-
-  mupnp_string_setvalue(uri->uri, mupnp_net_uri_getprotocol(uri));
-  mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_PROTOCOL_DELIM);
-  mupnp_string_addvalue(uri->uri, mupnp_net_uri_gethost(uri));
-  mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_COLON_DELIM);
-  mupnp_string_addvalue(uri->uri, mupnp_int2str(mupnp_net_uri_getport(uri), portStr, sizeof(portStr)));
-  if (0 < mupnp_strlen(mupnp_net_uri_getpath(uri))) {
-    path = mupnp_net_uri_getpath(uri);
-    if (path[0] != '/')
-      mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_SLASH_DELIM);
-    mupnp_string_addvalue(uri->uri, mupnp_net_uri_getpath(uri));
-    if (mupnp_strchr(mupnp_net_uri_getpath(uri), "?", 1) == -1 && 0 < mupnp_strlen(mupnp_net_uri_getquery(uri))) {
-      mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_QUESTION_DELIM);
-      mupnp_string_addvalue(uri->uri, mupnp_net_uri_getquery(uri));
+  if (absolute) {
+    mupnp_string_addvalue(uri->uri, mupnp_net_uri_getprotocol(uri));
+    mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_PROTOCOL_DELIM);
+    if (mupnp_net_uri_getuser(uri)) {
+      mupnp_string_addvalue(uri->uri, mupnp_net_uri_getuser(uri));
+      if (mupnp_net_uri_getpassword(uri)) {
+        mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_COLON_DELIM);
+        mupnp_string_addvalue(uri->uri, mupnp_net_uri_getpassword(uri));
+      }
+      mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_USER_DELIM);
+    }
+    if (host && host[0] != '[' && mupnp_net_isipv6address(host)) {
+      const char* zone = strchr(host, '%');
+      mupnp_string_addvalue(uri->uri, "[");
+      if (zone) {
+        mupnp_string_naddvalue(uri->uri, host, (size_t)(zone - host));
+        mupnp_string_addvalue(uri->uri, "%25");
+        mupnp_string_addvalue(uri->uri, zone + 1);
+      }
+      else
+        mupnp_string_addvalue(uri->uri, host);
+      mupnp_string_addvalue(uri->uri, "]");
+    }
+    else
+      mupnp_string_addvalue(uri->uri, host);
+    if (uri->port > 0) {
+      mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_COLON_DELIM);
+      mupnp_string_addvalue(uri->uri, mupnp_int2str(uri->port, portStr, sizeof(portStr)));
     }
   }
-
-  mupnp_log_debug_l4("Leaving...\n");
+  if (path && *path) {
+    if (absolute && path[0] != '/')
+      mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_SLASH_DELIM);
+    mupnp_string_addvalue(uri->uri, path);
+  }
+  if (mupnp_net_uri_getquery(uri) && (!path || !strchr(path, '?'))) {
+    mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_QUESTION_DELIM);
+    mupnp_string_addvalue(uri->uri, mupnp_net_uri_getquery(uri));
+  }
+  if (mupnp_net_uri_getfragment(uri)) {
+    mupnp_string_addvalue(uri->uri, MUPNP_NET_URI_SHARP_DELIM);
+    mupnp_string_addvalue(uri->uri, mupnp_net_uri_getfragment(uri));
+  }
 }
 
 /****************************************
@@ -293,21 +639,22 @@ const char* mupnp_net_uri_getvalue(mUpnpNetURI* uri)
 
 char* mupnp_net_uri_getrequest(mUpnpNetURI* uri)
 {
-  mupnp_log_debug_l4("Entering...\n");
+  if (!uri)
+    return NULL;
+  char* path = mupnp_net_uri_getpath(uri);
+  char* query = mupnp_net_uri_getquery(uri);
+  if (path && *path && !query)
+    return path;
 
-  if (mupnp_net_uri_hasquery(uri) == false) {
-    return mupnp_net_uri_getpath(uri);
-  }
-
-  if (uri->request == NULL)
+  if (!uri->request)
     uri->request = mupnp_string_new();
-
-  mupnp_string_setvalue(uri->request, mupnp_net_uri_getpath(uri));
-  mupnp_string_addvalue(uri->request, MUPNP_NET_URI_QUESTION_DELIM);
-  mupnp_string_addvalue(uri->request, mupnp_net_uri_getquery(uri));
-
-  mupnp_log_debug_l4("Leaving...\n");
-
+  if (!uri->request)
+    return NULL;
+  mupnp_string_setvalue(uri->request, path && *path ? path : "/");
+  if (query) {
+    mupnp_string_addvalue(uri->request, MUPNP_NET_URI_QUESTION_DELIM);
+    mupnp_string_addvalue(uri->request, query);
+  }
   return mupnp_string_getvalue(uri->request);
 }
 

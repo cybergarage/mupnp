@@ -24,6 +24,7 @@ struct FetchServer {
   bool released = false;
   std::atomic<bool> stopped { false };
   std::atomic<int> requests { 0 };
+  std::atomic<int> resolvedServiceGets { 0 };
   std::thread worker;
   FetchServer(bool scpdFixture = false)
   {
@@ -63,13 +64,18 @@ struct FetchServer {
           auto methodLine = n > 0 ? std::string(request, n) : std::string();
           if (methodLine.find("GET /broken.xml ") == 0)
             body = "<scpd><actionList><action><name>MustNotExpose</name></action></actionList>";
-          else if (methodLine.find("GET /working.xml ") == 0)
+          else if (methodLine.find("GET /device/services/working.xml?v=x%2Fy ") == 0) {
+            resolvedServiceGets++;
             body = "<scpd xmlns=\"urn:schemas-upnp-org:service-1-0\"><specVersion><major>1</major><minor>0</minor></specVersion><actionList><action><name>GetExample</name></action></actionList><serviceStateTable/></scpd>";
+          }
           else {
             body.insert(body.find("<deviceList>"),
                 "<serviceList>"
                 "<service><serviceType>urn:example:test:service:Broken:1</serviceType><serviceId>urn:example:test:serviceId:Broken</serviceId><SCPDURL>/broken.xml</SCPDURL></service>"
-                "<service><serviceType>urn:example:test:service:Working:1</serviceType><serviceId>urn:example:test:serviceId:Working</serviceId><SCPDURL>/working.xml</SCPDURL></service>"
+                "<service><serviceType>urn:example:test:service:Working:1</serviceType><serviceId>urn:example:test:serviceId:Working</serviceId>"
+                "<SCPDURL>../services/./working.xml?v=x%2Fy</SCPDURL>"
+                "<controlURL>/control/./allowed?arg=a%2Fb</controlURL>"
+                "<eventSubURL>?subscribe=1</eventSubURL></service>"
                 "</serviceList>");
           }
         } else {
@@ -98,7 +104,7 @@ struct FetchServer {
     worker.join();
     close(socketFd);
   }
-  std::string url() { return "http://127.0.0.1:" + std::to_string(port) + "/description.xml"; }
+  std::string url(const char* path = "/description.xml") { return "http://127.0.0.1:" + std::to_string(port) + path; }
 };
 struct FetchPacket {
   mUpnpSSDPPacket* packet = mupnp_ssdp_packet_new();
@@ -289,7 +295,7 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchRetainsDeviceWithOnlyVerifiedSCPDsWhenEnabled
 {
   FetchServer server(true);
   server.release();
-  FetchPacket packet(server.url());
+  FetchPacket packet(server.url("/device/root/description.xml?old=1"));
   auto strict = mupnp_controlpoint_new();
   mupnp_controlpoint_adddevicebyssdppacket(strict, packet.packet);
   BOOST_CHECK_EQUAL(mupnp_controlpoint_getndevices(strict), 0);
@@ -309,7 +315,17 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchRetainsDeviceWithOnlyVerifiedSCPDsWhenEnabled
   BOOST_CHECK(!mupnp_service_getactionbyname(broken, "MustNotExpose"));
   BOOST_CHECK(mupnp_service_getactionbyname(working, "GetExample"));
   BOOST_CHECK_EQUAL(server.requests.load(), 5);
-  FetchPacket mismatch(server.url(), "uuid:wrong");
+  BOOST_CHECK_EQUAL(server.resolvedServiceGets.load(), 1);
+  // Inspect resolved control/event targets without sending either kind of request.
+  mUpnpNetURL* control = mupnp_service_getcontrolurl(working);
+  BOOST_REQUIRE(control);
+  BOOST_CHECK(mupnp_streq(mupnp_net_url_getrequest(control), "/control/allowed?arg=a%2Fb"));
+  mupnp_net_url_delete(control);
+  mUpnpNetURL* event = mupnp_service_geteventsuburl(working);
+  BOOST_REQUIRE(event);
+  BOOST_CHECK(mupnp_streq(mupnp_net_url_getrequest(event), "/device/root/description.xml?subscribe=1"));
+  mupnp_net_url_delete(event);
+  FetchPacket mismatch(server.url("/device/root/description.xml?old=1"), "uuid:wrong");
   mupnp_controlpoint_adddevicebyssdppacket(partial, mismatch.packet);
   BOOST_CHECK(!mupnp_controlpoint_getdevicebyudn(partial, "uuid:wrong"));
   BOOST_CHECK_EQUAL(mupnp_controlpoint_getndevices(partial), 1);
