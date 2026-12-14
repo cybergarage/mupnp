@@ -20,6 +20,10 @@ jobs:
     - name: bootstrap
       run: ./bootstrap
     - name: configure
+      # Autoconf's default -O2 follows Automake's coverage flags and overrides -O0.
+      env:
+        CFLAGS: '-g -O0'
+        CXXFLAGS: '-g -O0'
       run: |
         ./configure --enable-test --enable-code-coverage --enable-examples
     - name: make
