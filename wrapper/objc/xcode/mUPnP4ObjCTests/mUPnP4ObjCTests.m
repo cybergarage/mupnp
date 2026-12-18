@@ -17,6 +17,7 @@
 #import "CGUpnpDevice.h"
 #import "CGUpnpService.h"
 #import "CGUpnpStateVariable.h"
+#import "CGUpnpStandard.h"
 
 static NSString* const kServiceType = @"urn:schemas-upnp-org:service:SwitchPower:1";
 
@@ -162,6 +163,30 @@ static NSString* ServiceDescription(NSString* allowedValue)
   }
   XCTAssertEqualObjects([action name], @"SetTarget");
   XCTAssertEqualObjects([variable name], @"Target");
+}
+
+- (void)testStandardVocabularyWithOfflineContentDirectorySCPD
+{
+  XCTAssertEqualObjects(CGUpnpStandard.searchAll, @"ssdp:all");
+  XCTAssertEqualObjects(CGUpnpStandard.rootDevice, @"upnp:rootdevice");
+  XCTAssertEqualObjects(CGUpnpStandard.contentDirectoryV1, @"urn:schemas-upnp-org:service:ContentDirectory:1");
+  XCTAssertEqualObjects(CGUpnpStandard.internetGatewayDeviceV2, @"urn:schemas-upnp-org:device:InternetGatewayDevice:2");
+  XCTAssertEqualObjects(CGUpnpStandard.getTotalPacketsReceived, @"GetTotalPacketsReceived");
+  XCTAssertEqualObjects(CGUpnpStandard.browseDirectChildren, @"BrowseDirectChildren");
+  XCTAssertEqualObjects(CGUpnpStandard.didlNamespace, @"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/");
+  XCTAssertEqual(CGUpnpStandard.noSuchObject, (NSInteger)701);
+  XCTAssertEqual(CGUpnpStandard.unsupportedOrInvalidSortCriteria, (NSInteger)709);
+
+  CGUpnpDevice* owner = nil;
+  CGUpnpService* service = [self serviceWithAllowedValue:@"0" device:&owner];
+  NSString* scpd = @"<scpd><actionList><action><name>Browse</name><argumentList><argument><name>ObjectID</name><direction>in</direction><relatedStateVariable>A_ARG_TYPE_ObjectID</relatedStateVariable></argument><argument><name>Result</name><direction>out</direction><relatedStateVariable>A_ARG_TYPE_Result</relatedStateVariable></argument></argumentList></action></actionList></scpd>";
+  XCTAssertTrue([service parseXMLDescription:scpd]);
+  CGUpnpAction* browse = [service getActionForName:CGUpnpStandard.browse];
+  XCTAssertEqualObjects(browse.name, CGUpnpStandard.browse);
+  NSDictionary* arguments = [browse arguments];
+  XCTAssertTrue([[arguments allKeys] containsObject:CGUpnpStandard.objectID]);
+  XCTAssertTrue([[arguments allKeys] containsObject:CGUpnpStandard.result]);
+  XCTAssertNil([service getActionForName:CGUpnpStandard.getVolume]);
 }
 
 - (void)testOwnedArgumentAndRangeMetadataWithoutNetwork
