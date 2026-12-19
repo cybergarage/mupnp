@@ -15,6 +15,8 @@
 #include <mupnp/upnp_limit.h>
 #include <mupnp/util/log.h>
 
+#include "ssdp/diagnostics_internal.h"
+
 /****************************************
  * MUPNP_NOUSE_CONTROLPOINT (Begin)
  ****************************************/
@@ -93,6 +95,14 @@ mUpnpControlPoint* mupnp_controlpoint_new(void)
     ctrlPoint->discoveryEpoch = 0;
     ctrlPoint->diagnosticScope = mupnp_log_next_diagnostic_id();
     ctrlPoint->diagnosticScan = 0;
+    ctrlPoint->diagnosticListenerWorkers = 0;
+    ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_NOT_STARTED;
+    ctrlPoint->diagnosticSearchCalls = 0;
+    ctrlPoint->diagnosticSearchesInFlight = 0;
+    ctrlPoint->diagnosticSendsAttempted = 0;
+    ctrlPoint->diagnosticSendsSucceeded = 0;
+    ctrlPoint->diagnosticSendsFailed = 0;
+    ctrlPoint->diagnosticResponsesObserved = 0;
     ctrlPoint->retainDeviceOnSCPDFailure = false;
     ctrlPoint->stopping = false;
     ctrlPoint->deviceRootNodeList = mupnp_xml_nodelist_new();
@@ -177,7 +187,28 @@ void mupnp_controlpoint_delete(mUpnpControlPoint* ctrlPoint)
  * @return true if successful; otherwise false
  *
  */
-bool mupnp_controlpoint_start(mUpnpControlPoint* ctrlPoint)
+static void mupnp_controlpoint_observe_ssdp(void* context, int event)
+{
+  mUpnpControlPoint* ctrlPoint = context;
+  if (!ctrlPoint)
+    return;
+  mupnp_controlpoint_lock(ctrlPoint);
+  if (event == MUPNP_SSDP_DIAGNOSTIC_READY && !ctrlPoint->stopping) {
+    ++ctrlPoint->diagnosticListenerWorkers;
+  } else if (event == MUPNP_SSDP_DIAGNOSTIC_EXIT && ctrlPoint->diagnosticListenerWorkers) {
+    --ctrlPoint->diagnosticListenerWorkers;
+    if (!ctrlPoint->diagnosticListenerWorkers && !ctrlPoint->stopping)
+      ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_FAILED;
+  } else if (event == MUPNP_SSDP_DIAGNOSTIC_START_FAILURE && !ctrlPoint->stopping
+      && !ctrlPoint->diagnosticListenerWorkers) {
+    ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_FAILED;
+  } else if (event == MUPNP_SSDP_DIAGNOSTIC_DATAGRAM && ctrlPoint->diagnosticScan && !ctrlPoint->stopping) {
+    mupnp_ssdp_diagnostic_add(&ctrlPoint->diagnosticResponsesObserved, 1);
+  }
+  mupnp_controlpoint_unlock(ctrlPoint);
+}
+
+static bool mupnp_controlpoint_start_core(mUpnpControlPoint* ctrlPoint)
 {
   mUpnpHttpServerList* httpServerList;
   MUPNP_HTTP_LISTENER httpListener;
@@ -195,6 +226,7 @@ bool mupnp_controlpoint_start(mUpnpControlPoint* ctrlPoint)
   mupnp_controlpoint_stop(ctrlPoint);
   mupnp_controlpoint_lock(ctrlPoint);
   ctrlPoint->stopping = false;
+  ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_UNKNOWN;
   mupnp_controlpoint_unlock(ctrlPoint);
 
   /* Expiration handling */
@@ -270,7 +302,17 @@ bool mupnp_controlpoint_start(mUpnpControlPoint* ctrlPoint)
 #endif
   mupnp_ssdpresponse_serverlist_setlistener(ssdpResServerList, mupnp_controlpoint_ssdpresponselistner);
   mupnp_ssdpresponse_serverlist_setuserdata(ssdpResServerList, ctrlPoint);
-  if (mupnp_ssdpresponse_serverlist_start(ssdpResServerList) == false)
+  for (mUpnpSSDPResponseServer* server = mupnp_ssdpresponse_serverlist_gets(ssdpResServerList);
+       server; server = mupnp_ssdpresponse_server_next(server))
+    server->diagnosticObserver = mupnp_controlpoint_observe_ssdp;
+  unsigned launched = 0;
+  bool started = mupnp_ssdpresponse_serverlist_start_observed(ssdpResServerList, &launched);
+  if (!launched) {
+    mupnp_controlpoint_lock(ctrlPoint);
+    ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_FAILED;
+    mupnp_controlpoint_unlock(ctrlPoint);
+  }
+  if (!started)
 #if defined(ESP_PLATFORM)
     goto startup_failed;
 #else
@@ -295,6 +337,17 @@ startup_failed:
  * @return true if successful; otherwise false
  *
  */
+bool mupnp_controlpoint_start(mUpnpControlPoint* ctrlPoint)
+{
+  bool started = mupnp_controlpoint_start_core(ctrlPoint);
+  if (!started) {
+    mupnp_controlpoint_lock(ctrlPoint);
+    ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_FAILED;
+    mupnp_controlpoint_unlock(ctrlPoint);
+  }
+  return started;
+}
+
 bool mupnp_controlpoint_stop(mUpnpControlPoint* ctrlPoint)
 {
   mUpnpDevice* dev = NULL;
@@ -310,6 +363,8 @@ bool mupnp_controlpoint_stop(mUpnpControlPoint* ctrlPoint)
      the SSDP workers. Their existing cooperative stop cancels socket waits. */
   mupnp_controlpoint_lock(ctrlPoint);
   ctrlPoint->stopping = true;
+  ctrlPoint->diagnosticListenerState = MUPNP_SSDP_LISTENER_NOT_STARTED;
+  ctrlPoint->diagnosticListenerWorkers = 0;
   ctrlPoint->discoveryEpoch++;
   mupnp_controlpoint_unlock(ctrlPoint);
 
@@ -689,6 +744,12 @@ uint64_t mupnp_controlpoint_begindiagnosticscan(mUpnpControlPoint* ctrlPoint)
   uint64_t scan = mupnp_log_next_diagnostic_id();
   mupnp_controlpoint_lock(ctrlPoint);
   ctrlPoint->diagnosticScan = scan;
+  ctrlPoint->diagnosticSearchCalls = 0;
+  ctrlPoint->diagnosticSearchesInFlight = 0;
+  ctrlPoint->diagnosticSendsAttempted = 0;
+  ctrlPoint->diagnosticSendsSucceeded = 0;
+  ctrlPoint->diagnosticSendsFailed = 0;
+  ctrlPoint->diagnosticResponsesObserved = 0;
   mupnp_controlpoint_unlock(ctrlPoint);
   return scan;
 }
@@ -698,9 +759,25 @@ void mupnp_controlpoint_enddiagnosticscan(mUpnpControlPoint* ctrlPoint, uint64_t
   if (!ctrlPoint || !scan)
     return;
   mupnp_controlpoint_lock(ctrlPoint);
-  if (ctrlPoint->diagnosticScan == scan)
+  mUpnpLogSsdpTransportSummary summary = { 0 };
+  if (ctrlPoint->diagnosticScan == scan) {
     ctrlPoint->diagnosticScan = 0;
+    summary.scope = ctrlPoint->diagnosticScope;
+    summary.scan = scan;
+    summary.searchCalls = ctrlPoint->diagnosticSearchCalls;
+    summary.sendAttempted = ctrlPoint->diagnosticSendsAttempted;
+    summary.sendSucceeded = ctrlPoint->diagnosticSendsSucceeded;
+    summary.sendFailed = ctrlPoint->diagnosticSendsFailed;
+    summary.responsesObserved = ctrlPoint->diagnosticResponsesObserved;
+    summary.listenerState = ctrlPoint->diagnosticListenerWorkers ? MUPNP_SSDP_LISTENER_READY :
+        (mUpnpLogSsdpListenerState)ctrlPoint->diagnosticListenerState;
+#if !defined(BTRON) && !defined(ITRON) && !defined(TENGINE)
+    summary.sendAvailable = ctrlPoint->diagnosticSearchesInFlight == 0
+        && summary.sendAttempted < MUPNP_SSDP_DIAGNOSTIC_LIMIT;
+#endif
+  }
   mupnp_controlpoint_unlock(ctrlPoint);
+  mupnp_log_ssdp_transport_summary(&summary);
 }
 
 typedef struct {
@@ -1033,7 +1110,34 @@ void mupnp_controlpoint_removedevicebyssdppacket(mUpnpControlPoint* ctrlPoint, m
  * @param ctrlPoint The control point in question
  * @param target The Search Target parameter (ex. "ssdp:all")
  */
-bool mupnp_controlpoint_search(mUpnpControlPoint* ctrlPoint, const char* target)
+static uint64_t mupnp_controlpoint_begin_ssdp_search(mUpnpControlPoint* ctrlPoint)
+{
+  mupnp_controlpoint_lock(ctrlPoint);
+  uint64_t scan = ctrlPoint->diagnosticScan;
+  if (scan) {
+    mupnp_ssdp_diagnostic_add(&ctrlPoint->diagnosticSearchCalls, 1);
+    ++ctrlPoint->diagnosticSearchesInFlight;
+  }
+  mupnp_controlpoint_unlock(ctrlPoint);
+  return scan;
+}
+
+static void mupnp_controlpoint_finish_ssdp_search(mUpnpControlPoint* ctrlPoint,
+    uint64_t scan, const mUpnpSsdpSendCounters* counters)
+{
+  if (!scan)
+    return;
+  mupnp_controlpoint_lock(ctrlPoint);
+  if (ctrlPoint->diagnosticScan == scan) {
+    --ctrlPoint->diagnosticSearchesInFlight;
+    mupnp_ssdp_diagnostic_add(&ctrlPoint->diagnosticSendsAttempted, counters->attempted);
+    mupnp_ssdp_diagnostic_add(&ctrlPoint->diagnosticSendsSucceeded, counters->succeeded);
+    mupnp_ssdp_diagnostic_add(&ctrlPoint->diagnosticSendsFailed, counters->failed);
+  }
+  mupnp_controlpoint_unlock(ctrlPoint);
+}
+
+static bool mupnp_controlpoint_search_core(mUpnpControlPoint* ctrlPoint, const char* target, bool reportSearch)
 {
   mUpnpSSDPRequest* ssdpReq;
   mUpnpSSDPResponseServerList* ssdpResServerList;
@@ -1042,6 +1146,8 @@ bool mupnp_controlpoint_search(mUpnpControlPoint* ctrlPoint, const char* target)
 
   mupnp_log_debug_l4("Entering...\n");
 
+  uint64_t scan = reportSearch ? mupnp_controlpoint_begin_ssdp_search(ctrlPoint) : 0;
+  mUpnpSsdpSendCounters counters = { 0 };
   ssdpReq = mupnp_ssdprequest_new();
   mupnp_ssdprequest_setmethod(ssdpReq, MUPNP_HTTP_MSEARCH);
   mupnp_ssdprequest_setst(ssdpReq, target);
@@ -1053,15 +1159,21 @@ bool mupnp_controlpoint_search(mUpnpControlPoint* ctrlPoint, const char* target)
 
   for (i = 0; i < mupnp_ssdp_getannouncecount(); i++) {
     ssdpResServerList = mupnp_controlpoint_getssdpresponseserverlist(ctrlPoint);
-    retval = (mupnp_ssdpresponse_serverlist_post(ssdpResServerList, ssdpReq) || retval);
+    retval = (mupnp_ssdpresponse_serverlist_post_observed(ssdpResServerList, ssdpReq, scan ? &counters : NULL) || retval);
     mupnp_wait(MUPNP_CONTROLPOINT_SSDP_MIN_DELAY);
   }
 
   mupnp_ssdprequest_delete(ssdpReq);
+  mupnp_controlpoint_finish_ssdp_search(ctrlPoint, scan, &counters);
 
   mupnp_log_debug_l4("Leaving...\n");
 
   return retval;
+}
+
+bool mupnp_controlpoint_search(mUpnpControlPoint* ctrlPoint, const char* target)
+{
+  return mupnp_controlpoint_search_core(ctrlPoint, target, true);
 }
 
 /****************************************
@@ -1124,7 +1236,7 @@ bool mupnp_controlpoint_ipchanged(mUpnpControlPoint* ctrlPoint)
   }
 
   /* Launch new M-SEARCH */
-  mupnp_controlpoint_search(ctrlPoint, MUPNP_ST_ROOT_DEVICE);
+  mupnp_controlpoint_search_core(ctrlPoint, MUPNP_ST_ROOT_DEVICE, false);
 
   /**** Cache current interfaces ****/
   mupnp_net_gethostinterfaces(ctrlPoint->ifCache);

@@ -89,6 +89,27 @@ typedef struct {
 } mUpnpLogDiscoveryEvent;
 void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event);
 
+/* End-of-scan transport counters, independent of candidate logging. */
+typedef enum {
+  MUPNP_SSDP_LISTENER_NOT_STARTED,
+  MUPNP_SSDP_LISTENER_UNKNOWN,
+  MUPNP_SSDP_LISTENER_FAILED,
+  MUPNP_SSDP_LISTENER_READY
+} mUpnpLogSsdpListenerState;
+
+typedef struct {
+  uint64_t scope;
+  uint64_t scan;
+  unsigned searchCalls;
+  unsigned sendAttempted;
+  unsigned sendSucceeded;
+  unsigned sendFailed;
+  unsigned responsesObserved;
+  int sendAvailable;
+  mUpnpLogSsdpListenerState listenerState;
+} mUpnpLogSsdpTransportSummary;
+void mupnp_log_ssdp_transport_summary(const mUpnpLogSsdpTransportSummary* summary);
+
 
 /* The macro checks the runtime target mask before evaluating message
  * arguments. This works in both C and C++ without source-location support. */

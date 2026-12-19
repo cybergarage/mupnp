@@ -13,6 +13,8 @@
 #include <mupnp/ssdp/ssdp_server.h>
 #include <mupnp/util/log.h>
 
+#include "diagnostics_internal.h"
+
 /****************************************
  * MUPNP_NOUSE_CONTROLPOINT (Begin)
  ****************************************/
@@ -125,17 +127,24 @@ bool mupnp_ssdpresponse_serverlist_close(mUpnpSSDPResponseServerList* ssdpServer
 
 bool mupnp_ssdpresponse_serverlist_start(mUpnpSSDPResponseServerList* ssdpServerList)
 {
+  return mupnp_ssdpresponse_serverlist_start_observed(ssdpServerList, NULL);
+}
+
+bool mupnp_ssdpresponse_serverlist_start_observed(mUpnpSSDPResponseServerList* ssdpServerList, unsigned* launched)
+{
   mUpnpSSDPResponseServer* ssdpServer;
 
   mupnp_log_debug_l4("Entering...\n");
 
-  for (ssdpServer = mupnp_ssdpresponse_serverlist_gets(ssdpServerList); ssdpServer != NULL; ssdpServer = mupnp_ssdpresponse_server_next(ssdpServer))
+  for (ssdpServer = mupnp_ssdpresponse_serverlist_gets(ssdpServerList); ssdpServer != NULL; ssdpServer = mupnp_ssdpresponse_server_next(ssdpServer)) {
+    bool started = mupnp_ssdpresponse_server_start(ssdpServer);
+    if (launched && started)
+      ++*launched;
 #if defined(ESP_PLATFORM)
-    if (!mupnp_ssdpresponse_server_start(ssdpServer))
+    if (!started)
       return false;
-#else
-    mupnp_ssdpresponse_server_start(ssdpServer);
 #endif
+  }
 
   return true;
 
@@ -198,13 +207,19 @@ void mupnp_ssdpresponse_serverlist_setuserdata(mUpnpSSDPResponseServerList* ssdp
 
 bool mupnp_ssdpresponse_serverlist_post(mUpnpSSDPResponseServerList* ssdpServerList, mUpnpSSDPRequest* ssdpReq)
 {
+  return mupnp_ssdpresponse_serverlist_post_observed(ssdpServerList, ssdpReq, NULL);
+}
+
+bool mupnp_ssdpresponse_serverlist_post_observed(mUpnpSSDPResponseServerList* ssdpServerList,
+    mUpnpSSDPRequest* ssdpReq, mUpnpSsdpSendCounters* counters)
+{
   mUpnpSSDPResponseServer* ssdpServer;
   bool success = true;
 
   mupnp_log_debug_l4("Entering...\n");
 
   for (ssdpServer = mupnp_ssdpresponse_serverlist_gets(ssdpServerList); ssdpServer != NULL; ssdpServer = mupnp_ssdpresponse_server_next(ssdpServer))
-    success &= mupnp_ssdpresponse_server_post(ssdpServer, ssdpReq);
+    success &= mupnp_ssdpresponse_server_post_observed(ssdpServer, ssdpReq, counters);
 
   return success;
 

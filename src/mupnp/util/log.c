@@ -471,6 +471,37 @@ void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event
   mupnp_log_emit_line(severity, 1, json);
 }
 
+static const char* mupnp_log_ssdp_listener_state(mUpnpLogSsdpListenerState state)
+{
+  switch (state) {
+  case MUPNP_SSDP_LISTENER_NOT_STARTED: return "not_started";
+  case MUPNP_SSDP_LISTENER_FAILED: return "failed";
+  case MUPNP_SSDP_LISTENER_READY: return "ready";
+  default: return "unknown";
+  }
+}
+
+void mupnp_log_ssdp_transport_summary(const mUpnpLogSsdpTransportSummary* summary)
+{
+  if (!summary || !summary->scope || !summary->scan || !mupnp_log_discovery_enabled())
+    return;
+
+  char timestamp[21];
+  char json[384];
+  char sends[112] = "";
+  if (summary->sendAvailable)
+    snprintf(sends, sizeof(sends), ",\"send_attempted\":%u,\"send_succeeded\":%u,\"send_failed\":%u",
+        summary->sendAttempted, summary->sendSucceeded, summary->sendFailed);
+  mupnp_log_utc_timestamp(timestamp);
+  snprintf(json, sizeof(json),
+      "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"scope\":%llu,\"scan\":%llu,"
+      "\"candidate\":0,\"event\":\"ssdp_transport_summary\",\"listener_state\":\"%s\","
+      "\"search_calls\":%u,\"responses_observed\":%u%s}\n",
+      timestamp, SEV_INFO, (unsigned long long)summary->scope, (unsigned long long)summary->scan,
+      mupnp_log_ssdp_listener_state(summary->listenerState), summary->searchCalls, summary->responsesObserved, sends);
+  mupnp_log_emit_line(SEV_INFO, 1, json);
+}
+
 #if defined(WIN32) || defined(WINCE)
 static void mupnp_log_legacy_vprint(int severity, const char* format, va_list args)
 {
