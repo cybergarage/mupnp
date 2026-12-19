@@ -16,6 +16,8 @@
 #include <mupnp/util/mutex.h>
 #include <mupnp/util/time.h>
 
+#include "../util/list_internal.h"
+
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -96,11 +98,12 @@ mUpnpHttpPersistentConnection* mupnp_http_persistentconnection_new(void)
   newNode = (mUpnpHttpPersistentConnection*)malloc(sizeof(mUpnpHttpPersistentConnection));
 
   if (NULL != newNode) {
-    newNode->headFlag = false;
-    newNode->next = NULL;
-    newNode->prev = NULL;
-
+    mupnp_list_node_init((mUpnpList*)newNode);
     newNode->host = mupnp_string_new();
+    if (!newNode->host) {
+      free(newNode);
+      return NULL;
+    }
     newNode->port = 0;
     newNode->cacheData = NULL;
 
@@ -116,19 +119,23 @@ mUpnpHttpPersistentConnection* mupnp_http_persistentconnection_new(void)
  * mupnp_http_persistentconnection_delete
  ****************************************/
 
+static void mupnp_http_persistentconnection_delete_data(void* data)
+{
+  if (!data)
+    return;
+#if !defined(MUPNP_HTTP_CURL)
+  mupnp_socket_delete((mUpnpSocket*)data);
+#else
+  curl_easy_cleanup((CURL*)data);
+#endif
+}
+
 void mupnp_http_persistentconnection_delete(mUpnpHttpPersistentConnection* node)
 {
   mupnp_log_debug_l4("Entering...\n");
 
   mupnp_string_delete(node->host);
-
-/* Terminate and delete connection according libcurl usage */
-#if !defined(MUPNP_HTTP_CURL)
-  mupnp_socket_close((mUpnpSocket*)node->cacheData);
-  mupnp_socket_delete((mUpnpSocket*)node->cacheData);
-#else
-  curl_easy_cleanup((CURL*)node->cacheData);
-#endif
+  mupnp_http_persistentconnection_delete_data(node->cacheData);
   free(node);
 
   mupnp_log_debug_l4("Leaving...\n");
@@ -207,10 +214,12 @@ bool mupnp_http_persistentconnection_put(char* host, int port, void* data)
   mupnp_log_debug_l4("Entering...\n");
 
   /* If we dont have cache, then just exit */
-  if (cache == NULL) {
-    mupnp_log_debug("(put) No cache! Persistent connections not initialized?\n");
+  if (!mupnp_list_header_is_ready((mUpnpList*)cache)) {
+    mupnp_log_debug("(put) No initialized persistent connection cache.\n");
     return false;
   }
+  if (!host || !*host)
+    return false;
 
   /* Check if we already have this one cached */
   for (node = (mUpnpHttpPersistentConnection*)mupnp_list_gets((mUpnpList*)cache);
@@ -251,6 +260,10 @@ bool mupnp_http_persistentconnection_put(char* host, int port, void* data)
       newNode = mupnp_http_persistentconnection_new();
       if (newNode == NULL)
         return false;
+      if (!mupnp_string_addvalue(newNode->host, host)) {
+        mupnp_http_persistentconnection_delete(newNode);
+        return false;
+      }
 
       mupnp_log_debug_s("Adding persistent HTTP Connection %s:%d to cache\n", host, port);
       mupnp_log_debug_s("Persistent connections: %d\n", mupnp_list_size((mUpnpList*)cache));
@@ -258,13 +271,16 @@ bool mupnp_http_persistentconnection_put(char* host, int port, void* data)
   }
 
   if (data != NULL) {
-    /* Set appropriate values for the node */
-    mupnp_string_setvalue(newNode->host, host);
     newNode->port = port;
-    newNode->cacheData = data;
     newNode->timestamp = mupnp_getcurrentsystemtime();
-
-    mupnp_list_add((mUpnpList*)cache, (mUpnpList*)newNode);
+    if (!mupnp_list_append_detached((mUpnpList*)cache, (mUpnpList*)newNode)) {
+      mupnp_http_persistentconnection_delete(newNode);
+      return false;
+    }
+    /* The caller retains data on failure; the cache owns it from here. */
+    void* oldData = newNode->cacheData;
+    newNode->cacheData = data;
+    mupnp_http_persistentconnection_delete_data(oldData);
   }
   else {
     /* remove and delete node */

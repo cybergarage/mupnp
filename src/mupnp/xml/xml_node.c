@@ -10,6 +10,8 @@
  ******************************************************************/
 
 #include <mupnp/util/log.h>
+
+#include "../util/list_internal.h"
 #include <mupnp/xml/xml.h>
 
 /****************************************
@@ -306,9 +308,17 @@ void mupnp_xml_node_copy(mUpnpXmlNode* dstNode, mUpnpXmlNode* srcNode)
     mupnp_xml_node_setattribute(dstNode, mupnp_xml_attribute_getname(attr), mupnp_xml_attribute_getvalue(attr));
 
   for (srcChildNode = mupnp_xml_node_getchildnodes(srcNode); srcChildNode != NULL; srcChildNode = mupnp_xml_node_next(srcChildNode)) {
+    if (!mupnp_list_header_is_ready((mUpnpList*)dstNode->nodeList))
+      break;
     dstChildNode = mupnp_xml_node_new();
+    if (!dstChildNode)
+      break;
     mupnp_xml_node_copy(dstChildNode, srcChildNode);
-    mupnp_xml_node_addchildnode(dstNode, dstChildNode);
+    if (!mupnp_list_append_detached((mUpnpList*)dstNode->nodeList, (mUpnpList*)dstChildNode)) {
+      mupnp_xml_node_delete(dstChildNode);
+      break;
+    }
+    mupnp_xml_node_setparentnode(dstChildNode, dstNode);
   }
 
   mupnp_log_debug_l4("Leaving...\n");

@@ -693,7 +693,8 @@ static mUpnpHttpResponse* mupnp_http_request_post_curl(mUpnpHttpRequest* httpReq
     curl_easy_cleanup(curl);
   else if (newCurl) {
     mupnp_log_debug_s("Putting new connection into cache: %s %d\n", ipaddr, port);
-    mupnp_http_persistentconnection_put(ipaddr, port, curl);
+    if (!mupnp_http_persistentconnection_put(ipaddr, port, curl))
+      curl_easy_cleanup(curl);
   }
 #else
   curl_easy_cleanup(curl);
