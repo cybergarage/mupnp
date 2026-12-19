@@ -127,7 +127,7 @@
  * @see http://cybergarage.github.io/mupnp/ for documentation
  * @see https://github.com/cybergarage/mupnp for source code
  *
- * @version 3.2.0
+ * @version 3.2.1
  */
 
 #ifndef _MUPNP_UPNP_H_
