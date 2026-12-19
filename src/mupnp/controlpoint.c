@@ -90,6 +90,7 @@ typedef struct _mUpnpDiscoveryWork {
   bool superseded;
   bool ready;
   bool detached;
+  bool refreshOnly;
 } mUpnpDiscoveryWork;
 
 /* These backends already support cooperative cancellation of native socket
@@ -989,6 +990,13 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
       listener(ctrlPoint, fetch.udn, status);
     return;
   }
+  if (work && work->refreshOnly) {
+    /* A cached-location refresh admitted before a move cannot move the
+       registry back once the new description has published. */
+    mupnp_controlpoint_unlock(ctrlPoint);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "superseded", 0);
+    return;
+  }
   mupnp_strncpy(fetch.rootUdn, dev != NULL ? mupnp_device_getudn(dev) : fetch.udn, sizeof(fetch.rootUdn));
   fetch.rootUdn[sizeof(fetch.rootUdn) - 1] = '\0';
   fetch.superseded = false;
@@ -1318,10 +1326,16 @@ static bool mupnp_controlpoint_queue_discovery(mUpnpControlPoint* ctrlPoint,
       mUpnpDevice* root = found ? mupnp_device_getrootdevice(found) : NULL;
       mupnp_strncpy(work->rootUdn, root ? mupnp_device_getudn(root) : work->udn, sizeof(work->rootUdn));
       work->rootUdn[sizeof(work->rootUdn) - 1] = '\0';
-      mupnp_controlpoint_invalidate_discovery(ctrlPoint, work->udn, work->rootUdn, NULL);
       if (queue->count >= MUPNP_DISCOVERY_QUEUE_LIMIT) {
         reason = "queue_full";
       } else {
+        /* Repeated advertisements for the currently registered location
+           refresh expiry, but do not supersede an alternate in flight. */
+        work->refreshOnly = root
+            && mupnp_streq(mupnp_ssdp_packet_getlocation(mupnp_device_getssdppacket(root)),
+                mupnp_ssdp_packet_getlocation(work->packet));
+        if (!work->refreshOnly)
+          mupnp_controlpoint_invalidate_discovery(ctrlPoint, work->udn, work->rootUdn, NULL);
         work->epoch = ctrlPoint->discoveryEpoch;
         mUpnpDiscoveryWork** end = &queue->first;
         while (*end)

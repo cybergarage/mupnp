@@ -334,6 +334,39 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersKeepNewestEndpointAfterSlowOldLocation
   BOOST_CHECK_EQUAL(location, newEndpoint.url());
 }
 
+BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersCachedRefreshDoesNotUndoAlternate)
+{
+  FetchServer cachedEndpoint;
+  FetchServer alternate;
+  cachedEndpoint.release();
+  std::unique_ptr<mUpnpControlPoint, decltype(&mupnp_controlpoint_delete)> cp(mupnp_controlpoint_new(), mupnp_controlpoint_delete);
+  BOOST_REQUIRE(cp);
+  FetchPacket cachedPacket(cachedEndpoint.url());
+  mupnp_controlpoint_adddevicebyssdppacket(cp.get(), cachedPacket.packet);
+  BOOST_REQUIRE_EQUAL(cachedEndpoint.requests.load(), 1);
+  BOOST_REQUIRE(waitForDiscoveryDevice(cp.get(), "uuid:fetch-root"));
+  BOOST_REQUIRE(mupnp_controlpoint_startdiscoveryworkers(cp.get()));
+  FetchPacket alternatePacket(alternate.url());
+  mupnp_controlpoint_acceptssdp(cp.get(), alternatePacket.packet, true);
+  waitForRequest(alternate);
+  mupnp_controlpoint_acceptssdp(cp.get(), cachedPacket.packet, false);
+  alternate.release();
+
+  std::string location;
+  for (int n = 0; n < 200; ++n) {
+    mupnp_controlpoint_lock(cp.get());
+    auto* device = mupnp_controlpoint_getdevicebyudn(cp.get(), "uuid:fetch-root");
+    if (device)
+      location = mupnp_ssdp_packet_getlocation(mupnp_device_getssdppacket(device));
+    mupnp_controlpoint_unlock(cp.get());
+    if (location == alternate.url())
+      break;
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  BOOST_CHECK_EQUAL(location, alternate.url());
+  BOOST_CHECK_EQUAL(cachedEndpoint.requests.load(), 1);
+}
+
 BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersCancelWhileSocketReadStalls)
 {
   FetchServer slow;
