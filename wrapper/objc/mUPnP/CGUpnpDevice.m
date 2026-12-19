@@ -43,6 +43,7 @@ static BOOL cg_upnp_copy_discovery_details(mUpnpDevice* dst, mUpnpDevice* src)
   mUpnpService* sourceService = mupnp_device_getservices(src);
   mUpnpService* targetService = mupnp_device_getservices(dst);
   while (sourceService && targetService) {
+    mupnp_service_setscpdfetchresult(targetService, mupnp_service_getscpdfetchresult(sourceService));
     mUpnpXmlNode* scpd = mupnp_service_getscpdnode(sourceService);
     if (scpd) {
       mUpnpString* xml = mupnp_string_new();

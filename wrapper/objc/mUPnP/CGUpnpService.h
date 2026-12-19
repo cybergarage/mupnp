@@ -15,6 +15,15 @@
 typedef void mUpnpService;
 #endif
 
+typedef NS_ENUM(NSInteger, CGUpnpSCPDFetchOutcome) {
+  CGUpnpSCPDFetchOutcomeNotAttempted = 0,
+  CGUpnpSCPDFetchOutcomeUnavailableURL,
+  CGUpnpSCPDFetchOutcomeTransportFailure,
+  CGUpnpSCPDFetchOutcomeHttpFailure,
+  CGUpnpSCPDFetchOutcomeParseFailure,
+  CGUpnpSCPDFetchOutcomeParsed,
+};
+
 @class CGUpnpAction;
 @class CGUpnpStateVariable;
 
@@ -26,6 +35,10 @@ typedef void mUpnpService;
 /* Retains the native object's owning wrapper, including discovery snapshots. */
 @property (retain) NSObject* cObjectOwner;
 @property (assign, readonly) mUpnpService* cObject;
+/// Passive outcome of the last remote SCPD fetch, with no added traffic.
+@property (readonly) CGUpnpSCPDFetchOutcome scpdFetchOutcome;
+/// Complete HTTP response status, or zero when unavailable.
+@property (readonly) int scpdHTTPStatus;
 /**
  * Create a new UPnP service with the C instance.
  *
