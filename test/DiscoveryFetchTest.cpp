@@ -14,8 +14,8 @@
 #include <future>
 #include <cerrno>
 #include <cstdlib>
+#include <cstring>
 #include <fcntl.h>
-#include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <system_error>
@@ -23,6 +23,7 @@
 #include <poll.h>
 #include <string>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <thread>
 #include <utility>
 #include <unistd.h>
@@ -359,13 +360,11 @@ namespace {
 class LogFixtureFile {
 public:
   LogFixtureFile()
-      : directory((std::filesystem::temp_directory_path() / "mupnp-jsonl-XXXXXX").string())
-      , filename(directory + "/capture.jsonl")
   {
     // mkdtemp atomically creates a private (0700) directory.
-    if (!mkdtemp(directory.data()))
+    if (!mkdtemp(&directory.front()))
       throw std::system_error(errno, std::generic_category(), "create private JSONL fixture directory");
-    std::copy(directory.begin(), directory.end(), filename.begin());
+    std::memcpy(&filename.front(), directory.data(), directory.size());
   }
 
   ~LogFixtureFile()
@@ -377,14 +376,30 @@ public:
   LogFixtureFile(const LogFixtureFile&) = delete;
   LogFixtureFile& operator=(const LogFixtureFile&) = delete;
 
-  char* path() { return filename.data(); }
+  char* path() { return &filename.front(); }
 
 private:
-  std::string directory;
-  std::string filename;
+  static std::string directoryTemplate()
+  {
+    // Use this test's working directory only after checking that other
+    // users cannot replace the per-run directory being created in it.
+    struct stat info {};
+    if (stat(".", &info) != 0 || !S_ISDIR(info.st_mode) || info.st_uid != geteuid()
+        || (info.st_mode & (S_IWGRP | S_IWOTH)) != 0)
+      throw std::system_error(std::make_error_code(std::errc::permission_denied),
+          "JSONL fixture requires a user-owned, non-publicly-writable working directory");
+    return "mupnp-jsonl-XXXXXX";
+  }
+
+  std::string directory = directoryTemplate();
+  std::string filename = directory + "/capture.jsonl";
 };
 
 struct LogRegistrationCleanup {
+  LogRegistrationCleanup() = default;
+  LogRegistrationCleanup(const LogRegistrationCleanup&) = delete;
+  LogRegistrationCleanup& operator=(const LogRegistrationCleanup&) = delete;
+
   ~LogRegistrationCleanup()
   {
     mupnp_log_clear_targets();
