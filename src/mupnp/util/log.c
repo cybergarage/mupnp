@@ -17,7 +17,6 @@
 
 #include <mupnp/util/log.h>
 #include <mupnp/util/mutex.h>
-#include <mupnp/util/string.h>
 
 #if defined(WIN32)
 #define snprintf _snprintf
@@ -160,11 +159,13 @@ int mupnp_log_add_target(char* name, int mask)
   struct Handler* target = calloc(1, sizeof(*target));
   if (!target)
     return -1;
-  target->fileName = mupnp_strdup(name);
+  size_t nameSize = strlen(name) + 1;
+  target->fileName = malloc(nameSize);
   if (!target->fileName) {
     free(target);
     return -1;
   }
+  memcpy(target->fileName, name, nameSize);
   LOG_LOCK();
   for (struct Handler* old = targets; old; old = old->next) {
     if (old->fileName && strcmp(name, old->fileName) == 0) {
