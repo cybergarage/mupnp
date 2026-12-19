@@ -122,16 +122,26 @@ void mupnp_xml_node_setchildnode(mUpnpXmlNode* node, const char* name, const cha
 
   mupnp_log_debug_l4("Entering...\n");
 
+  if (!node || !mupnp_list_header_is_ready((mUpnpList*)node->nodeList))
+    return;
+
   childNode = mupnp_xml_node_getchildnode(node, name);
   if (childNode != NULL) {
     mupnp_xml_node_setvalue(childNode, value);
     return;
   }
   childNode = mupnp_xml_node_new();
+  if (!childNode)
+    return;
+
   mupnp_xml_node_setname(childNode, name);
   mupnp_xml_node_setvalue(childNode, value);
 
-  mupnp_xml_node_addchildnode(node, childNode);
+  if (!mupnp_list_append_detached((mUpnpList*)node->nodeList, (mUpnpList*)childNode)) {
+    mupnp_xml_node_delete(childNode);
+    return;
+  }
+  mupnp_xml_node_setparentnode(childNode, node);
 
   mupnp_log_debug_l4("Leaving...\n");
 }
