@@ -1,4 +1,10 @@
 2026-12-20 Satoshi Konno <skonno@cybergarage.org>
+	* 3.2.1
+	* Coverage validation and offline URI fixtures (PR #75)
+	  - Read LCOV through standard input and resolve repository source paths from the validator's checkout. Keep coverage validation and CI upload unchanged.
+	  - Use HTTPS and a password-free example in non-network URI parsing fixtures. Actual UPnP HTTP paths and network behavior are unchanged.
+
+2026-12-20 Satoshi Konno <skonno@cybergarage.org>
 	* 3.2.0
 	* Discovery (PRs #66, #68, #70 and #73)
 	  - Native POSIX control points separate SSDP receipt from description/SCPD HTTP work, with up to two workers and a bounded queue. Duplicate advertisements coalesce; obsolete fetches cannot publish after byebye, a newer LOCATION, or stop. Cached announcements can refresh a current LOCATION without canceling an alternate already being fetched.
