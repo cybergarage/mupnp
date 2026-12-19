@@ -110,6 +110,10 @@ Functions</h2></td></tr>
 <tr class="memitem:ac2fcc1c19ac553adcf4c05ed0df8d0da" id="r_ac2fcc1c19ac553adcf4c05ed0df8d0da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2fcc1c19ac553adcf4c05ed0df8d0da">mupnp_service_parsedescription</a> (<a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service, const char *desciption, size_t descriptionLen)</td></tr>
 <tr class="memdesc:ac2fcc1c19ac553adcf4c05ed0df8d0da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and populate a service from an SCPD XML document.  <br /></td></tr>
 <tr class="separator:ac2fcc1c19ac553adcf4c05ed0df8d0da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc83189358b70463affdaac1cc5758a4" id="r_adc83189358b70463affdaac1cc5758a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc83189358b70463affdaac1cc5758a4">mupnp_service_getscpdfetchresult</a> (<a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service)</td></tr>
+<tr class="separator:adc83189358b70463affdaac1cc5758a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ee75c9175edb57c0309df2629006a30" id="r_a0ee75c9175edb57c0309df2629006a30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ee75c9175edb57c0309df2629006a30">mupnp_service_setscpdfetchresult</a> (<a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service, <a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a> result)</td></tr>
+<tr class="separator:a0ee75c9175edb57c0309df2629006a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1cdeccc96fc219fa8b63d0b22f5604e2" id="r_a1cdeccc96fc219fa8b63d0b22f5604e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cdeccc96fc219fa8b63d0b22f5604e2">mupnp_service_parsedescriptionurl</a> (<a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service, <a class="el" href="url_8h.html#ac243f25fce6502c373159c84eef61b37">mUpnpNetURL</a> *url)</td></tr>
 <tr class="separator:a1cdeccc96fc219fa8b63d0b22f5604e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36ac15f6fae6cee6dc97b9f45bf6dde1" id="r_a36ac15f6fae6cee6dc97b9f45bf6dde1"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36ac15f6fae6cee6dc97b9f45bf6dde1">mupnp_service_getdescription</a> (<a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service, <a class="el" href="string_8h.html#a9e33fc9f8bbbbb98274975569b3dae59">mUpnpString</a> *descStr)</td></tr>
@@ -511,6 +515,23 @@ Active event subscriptions are not automatically cancelled on the control point 
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>bufSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc83189358b70463affdaac1cc5758a4" name="adc83189358b70463affdaac1cc5758a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc83189358b70463affdaac1cc5758a4">&#9670;&#160;</a></span>mupnp_service_getscpdfetchresult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a> mupnp_service_getscpdfetchresult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *</td>          <td class="paramname"><span class="paramname"><em>service</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1045,6 +1066,27 @@ The service's parsed flag is set to true on successful parsing.</dd></dl>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0ee75c9175edb57c0309df2629006a30" name="a0ee75c9175edb57c0309df2629006a30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ee75c9175edb57c0309df2629006a30">&#9670;&#160;</a></span>mupnp_service_setscpdfetchresult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_service_setscpdfetchresult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *</td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a></td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

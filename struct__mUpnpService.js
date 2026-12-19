@@ -5,6 +5,7 @@ var struct__mUpnpService =
     [ "mutex", "struct__mUpnpService.html#ae61ac800e0e38a9f1b27cb3448580cc5", null ],
     [ "parentDevice", "struct__mUpnpService.html#a5d42aad829ee4436458ba8f7c10fc169", null ],
     [ "parsed", "struct__mUpnpService.html#a26ac0aeff41b95f0ffe05056b3cfdf52", null ],
+    [ "scpdFetchResult", "struct__mUpnpService.html#aa1c35f8e6e450cb66431c4876cc1cda5", null ],
     [ "scpdNodeList", "struct__mUpnpService.html#a8c833fd7ed576df5eb79c841b7019ab5", null ],
     [ "serviceNode", "struct__mUpnpService.html#a86d8ca500ee115db36b20ffdc8397908", null ],
     [ "serviceStateTable", "struct__mUpnpService.html#aed264eddaea7a371344be378357cd1b1", null ],

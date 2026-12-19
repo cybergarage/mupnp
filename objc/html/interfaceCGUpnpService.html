@@ -112,6 +112,12 @@ Properties</h2></td></tr>
 <tr class="separator:abd757ae628465b42e0d067a6a558a391"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a840aa4913ebcd4adae1b52c9d50e3bc0" id="r_a840aa4913ebcd4adae1b52c9d50e3bc0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="CGUpnpService_8h.html#a0f27e6b529d82140b3498de31710bc66">mUpnpService</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a840aa4913ebcd4adae1b52c9d50e3bc0">cObject</a></td></tr>
 <tr class="separator:a840aa4913ebcd4adae1b52c9d50e3bc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24aa8e5aee1cbd31f18d167622870eed" id="r_a24aa8e5aee1cbd31f18d167622870eed"><td class="memItemLeft" align="right" valign="top">CGUpnpSCPDFetchOutcome&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24aa8e5aee1cbd31f18d167622870eed">scpdFetchOutcome</a></td></tr>
+<tr class="memdesc:a24aa8e5aee1cbd31f18d167622870eed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Passive outcome of the last remote SCPD fetch, with no added traffic.  <br /></td></tr>
+<tr class="separator:a24aa8e5aee1cbd31f18d167622870eed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73555f62c1744ba0110ca9153519b7d5" id="r_a73555f62c1744ba0110ca9153519b7d5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73555f62c1744ba0110ca9153519b7d5">scpdHTTPStatus</a></td></tr>
+<tr class="memdesc:a73555f62c1744ba0110ca9153519b7d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complete HTTP response status, or zero when unavailable.  <br /></td></tr>
+<tr class="separator:a73555f62c1744ba0110ca9153519b7d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The <a class="el" href="interfaceCGUpnpService.html">CGUpnpService</a> class is a wrapper class for mUpnpService of mUPnP for C. </p>
@@ -389,6 +395,54 @@ Properties</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a24aa8e5aee1cbd31f18d167622870eed" name="a24aa8e5aee1cbd31f18d167622870eed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24aa8e5aee1cbd31f18d167622870eed">&#9670;&#160;</a></span>scpdFetchOutcome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (CGUpnpSCPDFetchOutcome) scpdFetchOutcome</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">read</span><span class="mlabel">atomic</span><span class="mlabel">assign</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Passive outcome of the last remote SCPD fetch, with no added traffic. </p>
+
+</div>
+</div>
+<a id="a73555f62c1744ba0110ca9153519b7d5" name="a73555f62c1744ba0110ca9153519b7d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73555f62c1744ba0110ca9153519b7d5">&#9670;&#160;</a></span>scpdHTTPStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (int) scpdHTTPStatus</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">read</span><span class="mlabel">atomic</span><span class="mlabel">assign</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Complete HTTP response status, or zero when unavailable. </p>
 
 </div>
 </div>

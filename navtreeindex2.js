@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"device_8c.html#a88f24a3a64fba832b19f0bace0e942ae":[19,0,2,0,17,9],
 "device_8c.html#a94008fd7869299b65b5596d3093a2cb2":[19,0,2,0,17,40],
 "device_8c.html#a97fcb1615ca80a40aeb751061c824ecb":[19,0,2,0,17,13],
 "device_8c.html#aa29f22524439920db536643028a799cb":[19,0,2,0,17,53],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "dictionary_8h.html#a5c1da8446a33c960e302db5d3865f300":[19,0,1,0,8,1,2],
 "dictionary_8h.html#a5d25fd57ee34ac143c3e6bc5c992f682":[19,0,1,0,8,1,8],
 "dictionary_8h.html#a5f44156987c64a893312350d3d065994":[19,0,1,0,8,1,10],
-"dictionary_8h.html#a6c0f2467f9d6599843eac32475465dce":[19,0,1,0,8,1,4],
-"dictionary_8h.html#a80e8f0318ad12fbf28692a933ffdb619":[19,0,1,0,8,1,16]
+"dictionary_8h.html#a6c0f2467f9d6599843eac32475465dce":[19,0,1,0,8,1,4]
 };

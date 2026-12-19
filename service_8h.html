@@ -70,6 +70,7 @@ $(function(){initNavTree('service_8h.html',''); initResizable(true); });
 <a href="#nested-classes">Data Structures</a> &#124;
 <a href="#define-members">Macros</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">service.h File Reference</div></div>
 </div><!--header-->
@@ -88,6 +89,8 @@ $(function(){initNavTree('service_8h.html',''); initResizable(true); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__mUpnpService.html">_mUpnpService</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -201,8 +204,26 @@ Typedefs</h2></td></tr>
 <tr class="memitem:ab15757745f92a7c9c6ee5cbf51e99edc" id="r_ab15757745f92a7c9c6ee5cbf51e99edc"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__mUpnpService.html">_mUpnpService</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab15757745f92a7c9c6ee5cbf51e99edc">mUpnpServiceList</a></td></tr>
 <tr class="separator:ab15757745f92a7c9c6ee5cbf51e99edc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:adbfdf2ee792494c64d2709845e98899c" id="r_adbfdf2ee792494c64d2709845e98899c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbfdf2ee792494c64d2709845e98899c">mUpnpScpdFetchOutcome</a> { <br />
+&#160;&#160;<a class="el" href="#adbfdf2ee792494c64d2709845e98899cab608a333fada0f6f5d2815293d64c81b">MUPNP_SCPD_FETCH_NOT_ATTEMPTED</a> = 0
+, <a class="el" href="#adbfdf2ee792494c64d2709845e98899cabcdea160c68fecb55f188d25fcf35812">MUPNP_SCPD_FETCH_UNAVAILABLE_URL</a>
+, <a class="el" href="#adbfdf2ee792494c64d2709845e98899cacbf3793a29ffb4123f18d26edd7acc8b">MUPNP_SCPD_FETCH_TRANSPORT_FAILURE</a>
+, <a class="el" href="#adbfdf2ee792494c64d2709845e98899ca5381d8795b31cb1a0bf9bbfce437fe1e">MUPNP_SCPD_FETCH_HTTP_FAILURE</a>
+, <br />
+&#160;&#160;<a class="el" href="#adbfdf2ee792494c64d2709845e98899ca3ab0b6eef15e8d852d31fb7de2f622a8">MUPNP_SCPD_FETCH_PARSE_FAILURE</a>
+, <a class="el" href="#adbfdf2ee792494c64d2709845e98899cac703839dab4b08bb8cbe43ea5a2b7076">MUPNP_SCPD_FETCH_PARSED</a>
+<br />
+ }</td></tr>
+<tr class="separator:adbfdf2ee792494c64d2709845e98899c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:adc83189358b70463affdaac1cc5758a4" id="r_adc83189358b70463affdaac1cc5758a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc83189358b70463affdaac1cc5758a4">mupnp_service_getscpdfetchresult</a> (<a class="el" href="#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service)</td></tr>
+<tr class="separator:adc83189358b70463affdaac1cc5758a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ee75c9175edb57c0309df2629006a30" id="r_a0ee75c9175edb57c0309df2629006a30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ee75c9175edb57c0309df2629006a30">mupnp_service_setscpdfetchresult</a> (<a class="el" href="#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *service, <a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a> result)</td></tr>
+<tr class="separator:a0ee75c9175edb57c0309df2629006a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac44d59e62aa43cf4438bdcb91a6b4128" id="r_ac44d59e62aa43cf4438bdcb91a6b4128"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac44d59e62aa43cf4438bdcb91a6b4128">mupnp_service_new</a> (void)</td></tr>
 <tr class="memdesc:ac44d59e62aa43cf4438bdcb91a6b4128"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new UPnP service instance.  <br /></td></tr>
 <tr class="separator:ac44d59e62aa43cf4438bdcb91a6b4128"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -539,7 +560,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="xml__node_8c.html#a6f202591df140c494e7a48abae79ea99">mupnp_xml_node_getchildnodevalue</a>(<a class="code hl_define" href="#af06c3a59204d9ba3d029af2021dff8f8">mupnp_service_getservicenode</a>(service), <a class="code hl_define" href="#ab9fa941ca3cbab6115eca335b24d5db0">MUPNP_SERVICE_ID</a>)</div>
 <div class="ttc" id="aservice_8h_html_ab9fa941ca3cbab6115eca335b24d5db0"><div class="ttname"><a href="#ab9fa941ca3cbab6115eca335b24d5db0">MUPNP_SERVICE_ID</a></div><div class="ttdeci">#define MUPNP_SERVICE_ID</div><div class="ttdef"><b>Definition</b> service.h:40</div></div>
-<div class="ttc" id="aservice_8h_html_af06c3a59204d9ba3d029af2021dff8f8"><div class="ttname"><a href="#af06c3a59204d9ba3d029af2021dff8f8">mupnp_service_getservicenode</a></div><div class="ttdeci">#define mupnp_service_getservicenode(service)</div><div class="ttdef"><b>Definition</b> service.h:176</div></div>
+<div class="ttc" id="aservice_8h_html_af06c3a59204d9ba3d029af2021dff8f8"><div class="ttname"><a href="#af06c3a59204d9ba3d029af2021dff8f8">mupnp_service_getservicenode</a></div><div class="ttdeci">#define mupnp_service_getservicenode(service)</div><div class="ttdef"><b>Definition</b> service.h:196</div></div>
 <div class="ttc" id="axml__node_8c_html_a6f202591df140c494e7a48abae79ea99"><div class="ttname"><a href="xml__node_8c.html#a6f202591df140c494e7a48abae79ea99">mupnp_xml_node_getchildnodevalue</a></div><div class="ttdeci">const char * mupnp_xml_node_getchildnodevalue(mUpnpXmlNode *node, const char *name)</div><div class="ttdef"><b>Definition</b> xml_node.c:252</div></div>
 </div><!-- fragment --><p>Get the service's service ID</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -781,7 +802,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((<a class="code hl_function" href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a>(service, name) != NULL) ? <a class="code hl_define" href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a> : <span class="keyword">false</span>)</div>
-<div class="ttc" id="aservice_8h_html_a2aa9af9ec1e07dda0a7f45fb9d16fa56"><div class="ttname"><a href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a></div><div class="ttdeci">mUpnpAction * mupnp_service_getactionbyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:844</div></div>
+<div class="ttc" id="aservice_8h_html_a2aa9af9ec1e07dda0a7f45fb9d16fa56"><div class="ttname"><a href="#a2aa9af9ec1e07dda0a7f45fb9d16fa56">mupnp_service_getactionbyname</a></div><div class="ttdeci">mUpnpAction * mupnp_service_getactionbyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:876</div></div>
 <div class="ttc" id="atypedef_8h_html_a41f9c5fb8b08eb5dc3edce4dcb37fee7"><div class="ttname"><a href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a></div><div class="ttdeci">#define true</div><div class="ttdef"><b>Definition</b> typedef.h:66</div></div>
 </div><!-- fragment --><p>Check, whether a service has an action by the given name</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -813,7 +834,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((<a class="code hl_function" href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a>(service, name) != NULL) ? <a class="code hl_define" href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a> : <span class="keyword">false</span>)</div>
-<div class="ttc" id="aservice_8h_html_a728b71049400b7a1bf1aad00f6f93003"><div class="ttname"><a href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a></div><div class="ttdeci">mUpnpStateVariable * mupnp_service_getstatevariablebyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:916</div></div>
+<div class="ttc" id="aservice_8h_html_a728b71049400b7a1bf1aad00f6f93003"><div class="ttname"><a href="#a728b71049400b7a1bf1aad00f6f93003">mupnp_service_getstatevariablebyname</a></div><div class="ttdeci">mUpnpStateVariable * mupnp_service_getstatevariablebyname(mUpnpService *service, const char *name)</div><div class="ttdef"><b>Definition</b> service.c:948</div></div>
 </div><!-- fragment --><p>Check, whether the service has the given state variable</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -963,7 +984,7 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_struct" href="struct__mUpnpService.html">mUpnpService</a>*)<a class="code hl_function" href="list_8c.html#a2a9efe9bcae6cdc8ee0783bc4b883cc3">mupnp_list_next</a>((<a class="code hl_struct" href="struct__mUpnpList.html">mUpnpList</a>*)service)</div>
 <div class="ttc" id="alist_8c_html_a2a9efe9bcae6cdc8ee0783bc4b883cc3"><div class="ttname"><a href="list_8c.html#a2a9efe9bcae6cdc8ee0783bc4b883cc3">mupnp_list_next</a></div><div class="ttdeci">mUpnpList * mupnp_list_next(mUpnpList *list)</div><div class="ttdef"><b>Definition</b> list.c:234</div></div>
 <div class="ttc" id="astruct__mUpnpList_html"><div class="ttname"><a href="struct__mUpnpList.html">_mUpnpList</a></div><div class="ttdoc">The generic list interface in mUPnP.</div><div class="ttdef"><b>Definition</b> list.h:56</div></div>
-<div class="ttc" id="astruct__mUpnpService_html"><div class="ttname"><a href="struct__mUpnpService.html">_mUpnpService</a></div><div class="ttdef"><b>Definition</b> service.h:51</div></div>
+<div class="ttc" id="astruct__mUpnpService_html"><div class="ttname"><a href="struct__mUpnpService.html">_mUpnpService</a></div><div class="ttdef"><b>Definition</b> service.h:65</div></div>
 </div><!-- fragment --><p>Get the next service in a service list. Use as an iterator.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1481,7 +1502,7 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="list_8c.html#a579e25386f2e6d3a763a0943b7745b36">mupnp_list_clear</a>((<a class="code hl_struct" href="struct__mUpnpList.html">mUpnpList</a>*)serviceList, (<a class="code hl_typedef" href="list_8h.html#a067b9d8a69c3d6a30dc960dfcc6fc95e">MUPNP_LIST_DESTRUCTORFUNC</a>)<a class="code hl_function" href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a>)</div>
 <div class="ttc" id="alist_8c_html_a579e25386f2e6d3a763a0943b7745b36"><div class="ttname"><a href="list_8c.html#a579e25386f2e6d3a763a0943b7745b36">mupnp_list_clear</a></div><div class="ttdeci">void mupnp_list_clear(mUpnpList *headList, MUPNP_LIST_DESTRUCTORFUNC destructorFunc)</div><div class="ttdef"><b>Definition</b> list.c:257</div></div>
 <div class="ttc" id="alist_8h_html_a067b9d8a69c3d6a30dc960dfcc6fc95e"><div class="ttname"><a href="list_8h.html#a067b9d8a69c3d6a30dc960dfcc6fc95e">MUPNP_LIST_DESTRUCTORFUNC</a></div><div class="ttdeci">void(* MUPNP_LIST_DESTRUCTORFUNC)(void *)</div><div class="ttdef"><b>Definition</b> list.h:29</div></div>
-<div class="ttc" id="aservice_8h_html_ad840d7e080c322fb09ffa418dfbcd724"><div class="ttname"><a href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a></div><div class="ttdeci">void mupnp_service_delete(mUpnpService *service)</div><div class="ttdoc">Destroy a UPnP service and free all associated resources.</div><div class="ttdef"><b>Definition</b> service.c:88</div></div>
+<div class="ttc" id="aservice_8h_html_ad840d7e080c322fb09ffa418dfbcd724"><div class="ttname"><a href="#ad840d7e080c322fb09ffa418dfbcd724">mupnp_service_delete</a></div><div class="ttdeci">void mupnp_service_delete(mUpnpService *service)</div><div class="ttdoc">Destroy a UPnP service and free all associated resources.</div><div class="ttdef"><b>Definition</b> service.c:89</div></div>
 </div><!-- fragment --><p>Clear the contents of a list of services</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1584,6 +1605,29 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="adbfdf2ee792494c64d2709845e98899c" name="adbfdf2ee792494c64d2709845e98899c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbfdf2ee792494c64d2709845e98899c">&#9670;&#160;</a></span>mUpnpScpdFetchOutcome</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#adbfdf2ee792494c64d2709845e98899c">mUpnpScpdFetchOutcome</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899cab608a333fada0f6f5d2815293d64c81b" name="adbfdf2ee792494c64d2709845e98899cab608a333fada0f6f5d2815293d64c81b"></a>MUPNP_SCPD_FETCH_NOT_ATTEMPTED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899cabcdea160c68fecb55f188d25fcf35812" name="adbfdf2ee792494c64d2709845e98899cabcdea160c68fecb55f188d25fcf35812"></a>MUPNP_SCPD_FETCH_UNAVAILABLE_URL&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899cacbf3793a29ffb4123f18d26edd7acc8b" name="adbfdf2ee792494c64d2709845e98899cacbf3793a29ffb4123f18d26edd7acc8b"></a>MUPNP_SCPD_FETCH_TRANSPORT_FAILURE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899ca5381d8795b31cb1a0bf9bbfce437fe1e" name="adbfdf2ee792494c64d2709845e98899ca5381d8795b31cb1a0bf9bbfce437fe1e"></a>MUPNP_SCPD_FETCH_HTTP_FAILURE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899ca3ab0b6eef15e8d852d31fb7de2f622a8" name="adbfdf2ee792494c64d2709845e98899ca3ab0b6eef15e8d852d31fb7de2f622a8"></a>MUPNP_SCPD_FETCH_PARSE_FAILURE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adbfdf2ee792494c64d2709845e98899cac703839dab4b08bb8cbe43ea5a2b7076" name="adbfdf2ee792494c64d2709845e98899cac703839dab4b08bb8cbe43ea5a2b7076"></a>MUPNP_SCPD_FETCH_PARSED&#160;</td><td class="fielddoc"></td></tr>
+</table>
 
 </div>
 </div>
@@ -1985,6 +2029,23 @@ Active event subscriptions are not automatically cancelled on the control point 
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>bufSize</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc83189358b70463affdaac1cc5758a4" name="adc83189358b70463affdaac1cc5758a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc83189358b70463affdaac1cc5758a4">&#9670;&#160;</a></span>mupnp_service_getscpdfetchresult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a> mupnp_service_getscpdfetchresult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *</td>          <td class="paramname"><span class="paramname"><em>service</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -2446,6 +2507,27 @@ The service's parsed flag is set to true on successful parsing.</dd></dl>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0ee75c9175edb57c0309df2629006a30" name="a0ee75c9175edb57c0309df2629006a30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ee75c9175edb57c0309df2629006a30">&#9670;&#160;</a></span>mupnp_service_setscpdfetchresult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_service_setscpdfetchresult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a15174b12895b5407976e6e537d5c89fc">mUpnpService</a> *</td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmUpnpScpdFetchResult.html">mUpnpScpdFetchResult</a></td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

@@ -59,6 +59,7 @@ var annotated_dup =
     [ "CGUpnpStateVariable", "interfaceCGUpnpStateVariable.html", "interfaceCGUpnpStateVariable" ],
     [ "FdList", "structFdList.html", "structFdList" ],
     [ "mUPnP4ObjCTests", "interfacemUPnP4ObjCTests.html", null ],
+    [ "mUpnpScpdFetchResult", "structmUpnpScpdFetchResult.html", "structmUpnpScpdFetchResult" ],
     [ "MupnpUriReference", "structMupnpUriReference.html", "structMupnpUriReference" ],
     [ "MupnpUriSpan", "structMupnpUriSpan.html", "structMupnpUriSpan" ],
     [ "tm", "structtm.html", "structtm" ]

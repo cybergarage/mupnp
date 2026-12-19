@@ -1,5 +1,6 @@
 var service_8h =
 [
+    [ "mUpnpScpdFetchResult", "structmUpnpScpdFetchResult.html", "structmUpnpScpdFetchResult" ],
     [ "_mUpnpService", "struct__mUpnpService.html", "struct__mUpnpService" ],
     [ "mupnp_service_clearsubscriptionsid", "service_8h.html#aa2b22ff35d429f77500b1a746699b98c", null ],
     [ "MUPNP_SERVICE_CONTROL_URL", "service_8h.html#a14079a0a99dd0982e5e3dec1f3c30ed6", null ],
@@ -53,6 +54,14 @@ var service_8h =
     [ "mupnp_servicelist_size", "service_8h.html#aaa7dd457bc2bbef819feb04b2db95e0d", null ],
     [ "mUpnpService", "service_8h.html#a15174b12895b5407976e6e537d5c89fc", null ],
     [ "mUpnpServiceList", "service_8h.html#ab15757745f92a7c9c6ee5cbf51e99edc", null ],
+    [ "mUpnpScpdFetchOutcome", "service_8h.html#adbfdf2ee792494c64d2709845e98899c", [
+      [ "MUPNP_SCPD_FETCH_NOT_ATTEMPTED", "service_8h.html#adbfdf2ee792494c64d2709845e98899cab608a333fada0f6f5d2815293d64c81b", null ],
+      [ "MUPNP_SCPD_FETCH_UNAVAILABLE_URL", "service_8h.html#adbfdf2ee792494c64d2709845e98899cabcdea160c68fecb55f188d25fcf35812", null ],
+      [ "MUPNP_SCPD_FETCH_TRANSPORT_FAILURE", "service_8h.html#adbfdf2ee792494c64d2709845e98899cacbf3793a29ffb4123f18d26edd7acc8b", null ],
+      [ "MUPNP_SCPD_FETCH_HTTP_FAILURE", "service_8h.html#adbfdf2ee792494c64d2709845e98899ca5381d8795b31cb1a0bf9bbfce437fe1e", null ],
+      [ "MUPNP_SCPD_FETCH_PARSE_FAILURE", "service_8h.html#adbfdf2ee792494c64d2709845e98899ca3ab0b6eef15e8d852d31fb7de2f622a8", null ],
+      [ "MUPNP_SCPD_FETCH_PARSED", "service_8h.html#adbfdf2ee792494c64d2709845e98899cac703839dab4b08bb8cbe43ea5a2b7076", null ]
+    ] ],
     [ "mupnp_service_addsubscriber", "service_8h.html#a2046accb5b3e1faa9870f5794e93e99e", null ],
     [ "mupnp_service_announcefrom", "service_8h.html#a693be306ce8ddbacc3661f63a04a98f4", null ],
     [ "mupnp_service_byebyefrom", "service_8h.html#a2db8d5719b48316cb827f756577c7604", null ],
@@ -67,6 +76,7 @@ var service_8h =
     [ "mupnp_service_geteventsuburl", "service_8h.html#a69c9d8d368606188591de67763e289b0", null ],
     [ "mupnp_service_getnotifyservicetypent", "service_8h.html#a7803569100e4d23aaddbb32d8edcd81c", null ],
     [ "mupnp_service_getnotifyservicetypeusn", "service_8h.html#a781e099f09fab3a6986707ccbab47d13", null ],
+    [ "mupnp_service_getscpdfetchresult", "service_8h.html#adc83189358b70463affdaac1cc5758a4", null ],
     [ "mupnp_service_getscpdurl", "service_8h.html#ace2c7512e897468aba866bf4ff738b4b", null ],
     [ "mupnp_service_getservicestatetable", "service_8h.html#ab134ea4afb89ee1c0a6f25c12c631742", null ],
     [ "mupnp_service_getstatevariablebyname", "service_8h.html#a728b71049400b7a1bf1aad00f6f93003", null ],
@@ -81,6 +91,7 @@ var service_8h =
     [ "mupnp_service_removesubscriber", "service_8h.html#a74bb4e9d30e04484cc0ac483ecf1d464", null ],
     [ "mupnp_service_setactionlistener", "service_8h.html#a0582be5c379a70ed5d0a925b8e3ea4c6", null ],
     [ "mupnp_service_setquerylistener", "service_8h.html#ad645add71b5f42ba6e263e7721b41747", null ],
+    [ "mupnp_service_setscpdfetchresult", "service_8h.html#a0ee75c9175edb57c0309df2629006a30", null ],
     [ "mupnp_service_ssdpmessagereceived", "service_8h.html#a53d91a974686bfa81f5c7e91be1fb343", null ],
     [ "mupnp_servicelist_delete", "service_8h.html#a944017b0798cb1462dc53c19ebaeb918", null ],
     [ "mupnp_servicelist_new", "service_8h.html#aa4af9be9acb93d77918dd954ce6a551f", null ],
