@@ -21,6 +21,7 @@
 #include <iterator>
 #include <system_error>
 #include <mutex>
+#include <memory>
 #include <poll.h>
 #include <string>
 #include <sys/socket.h>
@@ -41,7 +42,7 @@ struct FetchServer {
   std::atomic<int> requests { 0 };
   std::atomic<int> resolvedServiceGets { 0 };
   std::thread worker;
-  FetchServer(bool scpdFixture = false)
+  FetchServer(bool scpdFixture = false, const std::string& rootUdn = "uuid:fetch-root")
   {
     socketFd = socket(AF_INET, SOCK_STREAM, 0);
     BOOST_REQUIRE(socketFd >= 0);
@@ -53,7 +54,7 @@ struct FetchServer {
     BOOST_REQUIRE(getsockname(socketFd, reinterpret_cast<sockaddr*>(&addr), &len) == 0);
     port = ntohs(addr.sin_port);
     BOOST_REQUIRE(listen(socketFd, 8) == 0);
-    worker = std::thread([this, scpdFixture] {
+    worker = std::thread([this, scpdFixture, rootUdn] {
       while (!stopped) {
         pollfd fd { socketFd, POLLIN, 0 };
         if (poll(&fd, 1, 50) <= 0)
@@ -65,19 +66,35 @@ struct FetchServer {
         const int noSignal = 1;
         setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, sizeof(noSignal));
 #endif
+        // Read the request before releasing the response. Closing a TCP
+        // connection with unread request bytes can reset the client and
+        // discard its response, notably when this fixture is already released.
+        timeval timeout { 1, 0 };
+        setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        std::array<char, 4096> request {};
+        std::string headers;
+        while (headers.size() < request.size() && headers.find("\r\n\r\n") == std::string::npos) {
+          auto n = recv(client, request.data(), request.size() - headers.size(), 0);
+          if (n <= 0)
+            break;
+          headers.append(request.data(), static_cast<std::size_t>(n));
+        }
+        if (headers.find("\r\n\r\n") == std::string::npos) {
+          close(client);
+          continue;
+        }
         requests++;
         {
           std::unique_lock<std::mutex> lock(mutex);
           cond.wait(lock, [this] { return released || stopped; });
         }
-        std::array<char, 4096> request {};
         std::string body(description);
+        body.replace(body.find("uuid:fetch-root"), std::strlen("uuid:fetch-root"), rootUdn);
+        if (rootUdn != "uuid:fetch-root")
+          body.replace(body.find("uuid:fetch-child"), std::strlen("uuid:fetch-child"), rootUdn + "-child");
         std::string status = "200 OK";
         if (scpdFixture) {
-          timeval timeout { 1, 0 };
-          setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-          auto n = recv(client, request.data(), request.size(), 0);
-          auto methodLine = n > 0 ? std::string(request.data(), static_cast<std::size_t>(n)) : std::string();
+          const auto methodLine = headers.substr(0, headers.find("\r\n"));
           if (methodLine.find("GET /incomplete-scpd.xml ") == 0) {
             close(client);
             continue;
@@ -104,8 +121,6 @@ struct FetchServer {
                 "<eventSubURL>?subscribe=1</eventSubURL></service>"
                 "</serviceList>");
           }
-        } else {
-          recv(client, request.data(), request.size(), MSG_DONTWAIT);
         }
         std::string response = "HTTP/1.1 " + status + "\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
 #ifdef MSG_NOSIGNAL
@@ -190,6 +205,187 @@ void waitForRequest(FetchServer& server)
   BOOST_CHECK_EQUAL(server.requests.load(), 1);
 }
 }
+#if !defined(MUPNP_HTTP_CURL) && !defined(ESP_PLATFORM)
+extern "C" bool mupnp_controlpoint_startdiscoveryworkers(mUpnpControlPoint*);
+extern "C" void mupnp_controlpoint_acceptssdp(mUpnpControlPoint*, mUpnpSSDPPacket*, bool);
+
+namespace {
+bool waitForDiscoveryDevice(mUpnpControlPoint* cp, const char* udn)
+{
+  for (int n = 0; n < 200; ++n) {
+    mupnp_controlpoint_lock(cp);
+    const bool present = mupnp_controlpoint_getdevicebyudn(cp, udn) != nullptr;
+    mupnp_controlpoint_unlock(cp);
+    if (present)
+      return true;
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  return false;
+}
+
+struct AsyncDiscoveryTraceCapture {
+  std::mutex mutex;
+  std::vector<std::string> lines;
+  static void append(const char* data, std::size_t size, void* context)
+  {
+    auto* self = static_cast<AsyncDiscoveryTraceCapture*>(context);
+    std::lock_guard<std::mutex> lock(self->mutex);
+    self->lines.emplace_back(data, size);
+  }
+  bool contains(const std::string& fragment)
+  {
+    std::lock_guard<std::mutex> lock(mutex);
+    for (const auto& row : lines)
+      if (row.find(fragment) != std::string::npos)
+        return true;
+    return false;
+  }
+  ~AsyncDiscoveryTraceCapture() { mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0); }
+};
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersAllowFastDeviceWhileSlowPeerWaits)
+{
+  FetchServer slow;
+  FetchServer fast(false, "uuid:fast-root");
+  fast.release();
+  AsyncDiscoveryTraceCapture log;
+  std::unique_ptr<mUpnpControlPoint, decltype(&mupnp_controlpoint_delete)> cp(mupnp_controlpoint_new(), mupnp_controlpoint_delete);
+  BOOST_REQUIRE(cp);
+  BOOST_REQUIRE(mupnp_controlpoint_startdiscoveryworkers(cp.get()));
+  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(AsyncDiscoveryTraceCapture::append, &log, nullptr, SEV_INFO, 1), 1);
+  const auto scan = mupnp_controlpoint_begindiagnosticscan(cp.get());
+
+  {
+    FetchPacket first(slow.url());
+    mupnp_controlpoint_acceptssdp(cp.get(), first.packet, true);
+  } // Borrowed receive packet is gone while the HTTP job is still outstanding.
+  waitForRequest(slow);
+  FetchPacket duplicate(slow.url(), "uuid:fetch-child");
+  mupnp_controlpoint_acceptssdp(cp.get(), duplicate.packet, false);
+  {
+    FetchPacket second(fast.url(), "uuid:fast-root");
+    mupnp_controlpoint_acceptssdp(cp.get(), second.packet, false);
+  }
+  BOOST_CHECK(waitForDiscoveryDevice(cp.get(), "uuid:fast-root"));
+  BOOST_CHECK_EQUAL(fast.requests.load(), 1);
+  BOOST_CHECK_EQUAL(slow.requests.load(), 1);
+
+  FetchPacket removal(slow.url());
+  mupnp_controlpoint_removedevicebyssdppacket(cp.get(), removal.packet);
+  // The response is released only after byebye; it must not publish.
+  slow.release();
+  for (int n = 0; n < 200 && !log.contains(R"("reason":"superseded")"); ++n)
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  BOOST_CHECK(log.contains(R"("reason":"superseded")"));
+  mupnp_controlpoint_lock(cp.get());
+  BOOST_CHECK(mupnp_controlpoint_getdevicebyudn(cp.get(), "uuid:fetch-root") == nullptr);
+  mupnp_controlpoint_unlock(cp.get());
+  mupnp_controlpoint_enddiagnosticscan(cp.get(), scan);
+  BOOST_CHECK(mupnp_controlpoint_stop(cp.get()));
+  BOOST_CHECK_EQUAL(slow.requests.load(), 1);
+  bool sawNotify = false;
+  bool sawReply = false;
+  bool sawDuplicate = false;
+  bool sawRegistration = false;
+  for (const auto& row : log.lines) {
+    sawNotify |= row.find(R"("origin":"notify")") != std::string::npos;
+    sawReply |= row.find(R"("origin":"search_response")") != std::string::npos;
+    sawDuplicate |= row.find("duplicate_pending") != std::string::npos;
+    if (row.find(R"("outcome":"registered")") != std::string::npos) {
+      BOOST_CHECK(!sawRegistration);
+      sawRegistration = true;
+    }
+    BOOST_CHECK(row.find("127.0.0.1") == std::string::npos);
+    BOOST_CHECK(row.find("uuid:") == std::string::npos);
+  }
+  BOOST_CHECK(sawNotify);
+  BOOST_CHECK(sawReply);
+  BOOST_CHECK(sawDuplicate);
+  BOOST_CHECK(sawRegistration); // Exactly the fast device registered.
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersKeepNewestEndpointAfterSlowOldLocation)
+{
+  FetchServer oldEndpoint;
+  FetchServer newEndpoint;
+  FetchServer unrelated(false, "uuid:unrelated-root");
+  newEndpoint.release();
+  unrelated.release();
+  std::unique_ptr<mUpnpControlPoint, decltype(&mupnp_controlpoint_delete)> cp(mupnp_controlpoint_new(), mupnp_controlpoint_delete);
+  BOOST_REQUIRE(cp);
+  BOOST_REQUIRE(mupnp_controlpoint_startdiscoveryworkers(cp.get()));
+  FetchPacket oldPacket(oldEndpoint.url());
+  mupnp_controlpoint_acceptssdp(cp.get(), oldPacket.packet, true);
+  waitForRequest(oldEndpoint);
+  FetchPacket newPacket(newEndpoint.url());
+  mupnp_controlpoint_acceptssdp(cp.get(), newPacket.packet, true);
+  FetchPacket unrelatedPacket(unrelated.url(), "uuid:unrelated-root");
+  mupnp_controlpoint_acceptssdp(cp.get(), unrelatedPacket.packet, false);
+  BOOST_CHECK(waitForDiscoveryDevice(cp.get(), "uuid:unrelated-root"));
+  BOOST_CHECK_EQUAL(newEndpoint.requests.load(), 0);
+  oldEndpoint.release();
+  waitForRequest(newEndpoint);
+  BOOST_CHECK(waitForDiscoveryDevice(cp.get(), "uuid:fetch-root"));
+  mupnp_controlpoint_lock(cp.get());
+  auto* retained = mupnp_controlpoint_getdevicebyudn(cp.get(), "uuid:fetch-root");
+  std::string location = retained ? mupnp_ssdp_packet_getlocation(mupnp_device_getssdppacket(retained)) : "";
+  mupnp_controlpoint_unlock(cp.get());
+  BOOST_CHECK_EQUAL(location, newEndpoint.url());
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersCachedRefreshDoesNotUndoAlternate)
+{
+  FetchServer cachedEndpoint;
+  FetchServer alternate;
+  cachedEndpoint.release();
+  std::unique_ptr<mUpnpControlPoint, decltype(&mupnp_controlpoint_delete)> cp(mupnp_controlpoint_new(), mupnp_controlpoint_delete);
+  BOOST_REQUIRE(cp);
+  FetchPacket cachedPacket(cachedEndpoint.url());
+  mupnp_controlpoint_adddevicebyssdppacket(cp.get(), cachedPacket.packet);
+  BOOST_REQUIRE_EQUAL(cachedEndpoint.requests.load(), 1);
+  BOOST_REQUIRE(waitForDiscoveryDevice(cp.get(), "uuid:fetch-root"));
+  BOOST_REQUIRE(mupnp_controlpoint_startdiscoveryworkers(cp.get()));
+  FetchPacket alternatePacket(alternate.url());
+  mupnp_controlpoint_acceptssdp(cp.get(), alternatePacket.packet, true);
+  waitForRequest(alternate);
+  mupnp_controlpoint_acceptssdp(cp.get(), cachedPacket.packet, false);
+  alternate.release();
+
+  std::string location;
+  for (int n = 0; n < 200; ++n) {
+    mupnp_controlpoint_lock(cp.get());
+    auto* device = mupnp_controlpoint_getdevicebyudn(cp.get(), "uuid:fetch-root");
+    if (device)
+      location = mupnp_ssdp_packet_getlocation(mupnp_device_getssdppacket(device));
+    mupnp_controlpoint_unlock(cp.get());
+    if (location == alternate.url())
+      break;
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  BOOST_CHECK_EQUAL(location, alternate.url());
+  BOOST_CHECK_EQUAL(cachedEndpoint.requests.load(), 1);
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryFetchWorkersCancelWhileSocketReadStalls)
+{
+  FetchServer slow;
+  std::unique_ptr<mUpnpControlPoint, decltype(&mupnp_controlpoint_delete)> cp(mupnp_controlpoint_new(), mupnp_controlpoint_delete);
+  BOOST_REQUIRE(cp);
+  BOOST_REQUIRE(mupnp_controlpoint_startdiscoveryworkers(cp.get()));
+  FetchPacket packet(slow.url());
+  mupnp_controlpoint_acceptssdp(cp.get(), packet.packet, true);
+  waitForRequest(slow);
+  FetchTask<bool> stop(slow, [&cp] { return mupnp_controlpoint_stop(cp.get()); });
+  const auto completed = stop.wait_for(std::chrono::seconds(2));
+  BOOST_CHECK(completed == std::future_status::ready);
+  if (completed != std::future_status::ready)
+    slow.release();
+  BOOST_CHECK(stop.get());
+  BOOST_CHECK_EQUAL(mupnp_controlpoint_getndevices(cp.get()), 0);
+}
+#endif
+
 BOOST_AUTO_TEST_CASE(DiscoveryFetchDoesNotLockCacheAndDeduplicates)
 {
   FetchServer server;

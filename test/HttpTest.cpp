@@ -49,13 +49,42 @@ void clink_testcase_http_request_recieved(mUpnpHttpRequest* httpReq)
   mupnp_http_response_delete(httpRes);
 }
 
+// Use a kernel-selected loopback port for the restart stress fixture. The
+// public server API requires a concrete port, so retry boundedly if another
+// connection takes it between releasing the reservation and opening the server.
+static bool open_restart_fixture_server(mUpnpHttpServer* server, int& port)
+{
+#if defined(WIN32)
+  return mupnp_http_server_open(server, port, MUPNP_TESTCASE_HTTP_ADDR);
+#else
+  for (int attempt = 0; attempt < 8; ++attempt) {
+    int reservation = socket(AF_INET, SOCK_STREAM, 0);
+    if (reservation < 0)
+      return false;
+    sockaddr_in address {};
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    socklen_t size = sizeof(address);
+    const bool reserved = bind(reservation, reinterpret_cast<sockaddr*>(&address), size) == 0
+        && getsockname(reservation, reinterpret_cast<sockaddr*>(&address), &size) == 0;
+    close(reservation);
+    if (!reserved)
+      return false;
+    port = ntohs(address.sin_port);
+    if (mupnp_http_server_open(server, port, MUPNP_TESTCASE_HTTP_ADDR))
+      return true;
+  }
+  return false;
+#endif
+}
+
 BOOST_AUTO_TEST_CASE(HttpServer)
 {
   /**** HTTP Server ****/
   int port = MUPNP_TESTCASE_HTTP_PORT;
   mUpnpHttpServer* httpServer = mupnp_http_server_new();
   BOOST_REQUIRE(httpServer);
-  BOOST_REQUIRE(mupnp_http_server_open(httpServer, port, MUPNP_TESTCASE_HTTP_ADDR));
+  BOOST_REQUIRE(open_restart_fixture_server(httpServer, port));
   mupnp_http_server_setlistener(httpServer, clink_testcase_http_request_recieved);
   BOOST_REQUIRE(mupnp_http_server_start(httpServer));
 
@@ -76,8 +105,11 @@ BOOST_AUTO_TEST_CASE(HttpServer)
       /* Stop while the just-served client may still be completing cleanup. */
       mupnp_http_server_delete(httpServer);
       httpServer = mupnp_http_server_new();
+      BOOST_REQUIRE(httpServer);
+#if defined(WIN32)
       ++port;
-      BOOST_REQUIRE(mupnp_http_server_open(httpServer, port, MUPNP_TESTCASE_HTTP_ADDR));
+#endif
+      BOOST_REQUIRE(open_restart_fixture_server(httpServer, port));
       mupnp_http_server_setlistener(httpServer, clink_testcase_http_request_recieved);
       BOOST_REQUIRE(mupnp_http_server_start(httpServer));
     }

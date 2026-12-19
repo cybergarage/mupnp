@@ -444,6 +444,11 @@ static int mupnp_log_is_allowed_literal(const char* value, const char* const* al
 
 void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event)
 {
+  mupnp_log_discovery_event_with_origin(severity, event, NULL);
+}
+
+void mupnp_log_discovery_event_with_origin(int severity, const mUpnpLogDiscoveryEvent* event, const char* origin)
+{
   if (!event)
     return;
   char timestamp[21];
@@ -453,11 +458,15 @@ void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event
   static const char* const outcomes[] = { "received", "unavailable_url", "transport_failure", "http_failure", "parse_failure", "parsed",
     "registered", "updated", "existing", "skipped", NULL };
   static const char* const reasons[] = { "incomplete_advertisement", "stopping", "duplicate_pending", "allocation_failed",
-    "description_failed", "scpd_failed", "identity_mismatch", "superseded", "duplicate_root", NULL };
+    "description_failed", "scpd_failed", "identity_mismatch", "superseded", "duplicate_root", "queue_full", NULL };
+  static const char* const origins[] = { "notify", "search_response", "injected", NULL };
   if (!mupnp_log_is_allowed_literal(event->event, events)
       || !mupnp_log_is_allowed_literal(event->outcome, outcomes)
       || (event->reason && !mupnp_log_is_allowed_literal(event->reason, reasons)))
     return;
+  if (origin && strcmp(event->event, "ssdp_ingress") == 0
+      && mupnp_log_is_allowed_literal(origin, origins))
+    snprintf(detail, sizeof(detail), ",\"origin\":\"%s\"", origin);
   mupnp_log_utc_timestamp(timestamp);
   if (event->httpStatus >= 100 && event->httpStatus <= 599)
     snprintf(detail, sizeof(detail), ",\"http_status\":%d", event->httpStatus);

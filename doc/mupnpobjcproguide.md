@@ -187,3 +187,23 @@ or confirmed replies to a particular search. `listener_state` reports
 `ready` when at least one worker entered receive, or `failed`,
 `not_started`, or `unknown`. If no controller exists or the summary is
 missing, transport evidence is unavailable, not zero.
+
+On POSIX with the native HTTP backend, SSDP receive workers enqueue owned
+descriptions rather than waiting on HTTP. A control point runs up to two
+background hydration jobs for different devices, with up to 32 queued
+candidates. It coalesces duplicates and invalidates obsolete queued/running
+work on departure, endpoint replacement, or stop. Device listeners run
+after registry changes, on a hydration worker. Raw SSDP listeners remain
+on their receive path and should return promptly; they do not imply that
+the device has finished hydration. Synchronous C packet injection retains
+its prior blocking contract. libcurl and historical non-POSIX/ESP-IDF
+builds retain their synchronous path. Shutdown cancels cooperative native
+socket waits; operating-system hostname resolution can still delay it.
+
+The existing redacted `ssdp_ingress` row has an optional `origin`:
+`notify` for the actual multicast advertisement listener, `search_response`
+for the reply-socket listener, and `injected` for the synchronous C API.
+This records which listener admitted the packet, not request causality.
+The following stages retain that ingress scope/scan, even if queued work
+finishes after the diagnostic window closes. Queue saturation is reported
+as a skipped candidate with `queue_full`, never as a received device.
