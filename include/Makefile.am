@@ -8,6 +8,7 @@
 
 mupnp_headers = \
 	./mupnp/std/av/cmediarenderer.h \
+	./mupnp/std/av/vocabulary.h \
 	./mupnp/event/notify.h \
 	./mupnp/event/property.h \
 	./mupnp/event/subscription.h \

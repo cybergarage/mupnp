@@ -1,4 +1,5 @@
 /* Modern implementation of the cg_upnpav_dmr_* C API. BSD-style; see COPYING. */
+#include <mupnp/std/av/vocabulary.h>
 #include "renderer_internal.h"
 #include <stdlib.h>
 #include <string.h>
@@ -16,19 +17,19 @@
 #define SCPD(actions, variables) "<scpd xmlns=\"urn:schemas-upnp-org:service-1-0\">"                               \
                                  "<specVersion><major>1</major><minor>0</minor></specVersion><actionList>" actions \
                                  "</actionList><serviceStateTable>" variables "</serviceStateTable></scpd>"
-#define INSTANCE ARG("InstanceID", "in", "A_ARG_TYPE_InstanceID")
+#define INSTANCE ARG(MUPNP_AV_INSTANCE_ID, "in", "A_ARG_TYPE_InstanceID")
 #define INSTANCE_VAR VAR("A_ARG_TYPE_InstanceID", "ui4", "no")
 #define LAST_CHANGE VAR("LastChange", "string", "no")
 
 static const char DEVICE_DESCRIPTION[] = "<root xmlns=\"urn:schemas-upnp-org:device-1-0\">"
                                          "<specVersion><major>1</major><minor>0</minor></specVersion><device>"
-                                         "<deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType>"
+                                         "<deviceType>" MUPNP_AV_MEDIA_RENDERER_V1 "</deviceType>"
                                          "<friendlyName>mUPnP MediaRenderer (no playback)</friendlyName>"
                                          "<manufacturer>Cyber Garage</manufacturer><modelName>Service-only MediaRenderer</modelName>"
                                          "<UDN>uuid:00000000-0000-0000-0000-000000000064</UDN><serviceList>" SERVICE("ConnectionManager") SERVICE("AVTransport") SERVICE("RenderingControl") "</serviceList></device></root>";
 
 static const char* const SERVICE_TYPES[] = {
-  SERVICE_TYPE("ConnectionManager"), SERVICE_TYPE("AVTransport"), SERVICE_TYPE("RenderingControl")
+  SERVICE_TYPE("ConnectionManager"), MUPNP_AV_AV_TRANSPORT_V1, MUPNP_AV_RENDERING_CONTROL_V1
 };
 
 /* Service-only profile: playback is explicitly rejected. No formats,
@@ -36,15 +37,15 @@ static const char* const SERVICE_TYPES[] = {
 static const char* const SERVICE_DESCRIPTIONS[] = {
   SCPD(ACTION("GetProtocolInfo", ARG("Source", "out", "SourceProtocolInfo") ARG("Sink", "out", "SinkProtocolInfo")),
       VAR("SourceProtocolInfo", "string", "no") VAR("SinkProtocolInfo", "string", "no")),
-  SCPD(ACTION("GetTransportInfo", INSTANCE ARG("CurrentTransportState", "out", "TransportState") ARG("CurrentTransportStatus", "out", "TransportStatus") ARG("CurrentSpeed", "out", "TransportPlaySpeed"))
+  SCPD(ACTION(MUPNP_AV_GET_TRANSPORT_INFO, INSTANCE ARG(MUPNP_AV_CURRENT_TRANSPORT_STATE, "out", MUPNP_AV_TRANSPORT_STATE) ARG("CurrentTransportStatus", "out", "TransportStatus") ARG("CurrentSpeed", "out", "TransportPlaySpeed"))
            ACTION("SetAVTransportURI", INSTANCE ARG("CurrentURI", "in", "AVTransportURI") ARG("CurrentURIMetaData", "in", "AVTransportURIMetaData"))
-               ACTION("Play", INSTANCE ARG("Speed", "in", "TransportPlaySpeed"))
-                   ACTION("Stop", INSTANCE),
-      INSTANCE_VAR LAST_CHANGE VAR("TransportState", "string", "no")
+               ACTION(MUPNP_AV_PLAY, INSTANCE ARG(MUPNP_AV_SPEED, "in", "TransportPlaySpeed"))
+                   ACTION(MUPNP_AV_STOP, INSTANCE),
+      INSTANCE_VAR LAST_CHANGE VAR(MUPNP_AV_TRANSPORT_STATE, "string", "no")
           VAR("TransportStatus", "string", "no") VAR("TransportPlaySpeed", "string", "no")
               VAR("AVTransportURI", "uri", "no") VAR("AVTransportURIMetaData", "string", "no")),
-  SCPD(ACTION("GetVolume", INSTANCE ARG("Channel", "in", "A_ARG_TYPE_Channel") ARG("CurrentVolume", "out", "Volume")),
-      INSTANCE_VAR LAST_CHANGE VAR("A_ARG_TYPE_Channel", "string", "no") VAR("Volume", "ui2", "no"))
+  SCPD(ACTION(MUPNP_AV_GET_VOLUME, INSTANCE ARG(MUPNP_AV_CHANNEL, "in", "A_ARG_TYPE_Channel") ARG(MUPNP_AV_CURRENT_VOLUME, "out", MUPNP_AV_VOLUME)),
+      INSTANCE_VAR LAST_CHANGE VAR("A_ARG_TYPE_Channel", "string", "no") VAR(MUPNP_AV_VOLUME, "ui2", "no"))
 };
 
 struct CgUpnpAvRenderer {
@@ -98,8 +99,8 @@ CgUpnpAvRenderer* cg_upnpav_dmr_from_xml(const char* deviceXml, const char* cons
   if (!mupnp_service_getactionbyname(model->services[0], "GetProtocolInfo")
       || !mupnp_service_getstatevariablebyname(model->services[0], "SourceProtocolInfo")
       || !mupnp_service_getstatevariablebyname(model->services[0], "SinkProtocolInfo")
-      || !mupnp_service_getactionbyname(model->services[1], "GetTransportInfo")
-      || !mupnp_service_getactionbyname(model->services[2], "GetVolume")
+      || !mupnp_service_getactionbyname(model->services[1], MUPNP_AV_GET_TRANSPORT_INFO)
+      || !mupnp_service_getactionbyname(model->services[2], MUPNP_AV_GET_VOLUME)
       || !mupnp_service_getstatevariablebyname(model->services[1], "LastChange")
       || !mupnp_service_getstatevariablebyname(model->services[2], "LastChange"))
     goto fail;
@@ -143,18 +144,18 @@ bool cg_upnpav_dmr_dispatch(CgUpnpAvRenderer* model, mUpnpAction* action)
       return false;
   }
   else if (service == model->services[MUPNP_RENDERER_AV_TRANSPORT]) {
-    const char* instance = mupnp_action_getargumentvaluebyname(action, "InstanceID");
+    const char* instance = mupnp_action_getargumentvaluebyname(action, MUPNP_AV_INSTANCE_ID);
     if (!instance || strcmp(instance, "0") != 0) {
       mupnp_action_setstatuscode(action, 718);
       mupnp_action_setstatusdescription(action, "Invalid InstanceID");
       return false;
     }
-    if (strcmp(name, "GetTransportInfo") != 0) {
+    if (strcmp(name, MUPNP_AV_GET_TRANSPORT_INFO) != 0) {
       mupnp_action_setstatuscode(action, 701);
       mupnp_action_setstatusdescription(action, "Transition not available");
       return false;
     }
-    if (!mupnp_action_setargumentvaluebyname(action, "CurrentTransportState", "NO_MEDIA_PRESENT")
+    if (!mupnp_action_setargumentvaluebyname(action, MUPNP_AV_CURRENT_TRANSPORT_STATE, "NO_MEDIA_PRESENT")
         || !mupnp_action_setargumentvaluebyname(action, "CurrentTransportStatus", "OK")
         || !mupnp_action_setargumentvaluebyname(action, "CurrentSpeed", "1"))
       return false;

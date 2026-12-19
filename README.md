@@ -99,6 +99,16 @@ For information on developing UPnP devices or control point applications with **
 * [Programming Guide for Objective-C](http://cybergarage.github.io/mupnp/objc/html/)
 * [Doxygen](http://cybergarage.github.io/mupnp/objc/html/)
 
+The framework umbrella also exports [`CGUpnpStandard`](wrapper/objc/mUPnP/CGUpnpStandard.h).
+Its exact wire values cover SSDP search targets, selected AV/IGD device and
+service versions, action/argument names, Browse flags and errors, and selected
+DIDL-Lite names and namespaces. Swift clients can use, for example,
+`CGUpnpStandard.searchAll` and `CGUpnpStandard.browse`. See the
+[ContentDirectory:1 specification](https://upnp.org/specs/av/UPnP-av-ContentDirectory-v1-Service.pdf)
+and [WANCommonInterfaceConfig:1 specification](https://upnp.org/specs/gw/UPnP-gw-WANCommonInterfaceConfig-v1-Service.pdf).
+These constants do not perform network requests, enable renderer actions, or
+claim that any device implements the corresponding service.
+
 ## Examples
 
 - UPnP control point examples

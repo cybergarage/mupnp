@@ -14,4 +14,5 @@
 #import <mUPnP4ObjC/CGUpnpDevice.h>
 #import <mUPnP4ObjC/CGUpnpIcon.h>
 #import <mUPnP4ObjC/CGUpnpService.h>
+#import <mUPnP4ObjC/CGUpnpStandard.h>
 #import <mUPnP4ObjC/CGUpnpStateVariable.h>
