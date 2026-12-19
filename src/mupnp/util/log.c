@@ -25,17 +25,17 @@
 
 #if defined(WIN32) && !defined(WINCE)
 static SRWLOCK logMutex = SRWLOCK_INIT;
-#define LOG_LOCK() AcquireSRWLockExclusive(&logMutex)
-#define LOG_UNLOCK() ReleaseSRWLockExclusive(&logMutex)
+#define mupnp_log_lock() AcquireSRWLockExclusive(&logMutex)
+#define mupnp_log_unlock() ReleaseSRWLockExclusive(&logMutex)
 #elif defined(WINCE) || defined(BTRON) || defined(ITRON) || defined(TENGINE)
 #include <stdatomic.h>
 static atomic_flag logMutex = ATOMIC_FLAG_INIT;
-static void LOG_LOCK(void) { while (atomic_flag_test_and_set(&logMutex)) {} }
-#define LOG_UNLOCK() atomic_flag_clear(&logMutex)
+static void mupnp_log_lock(void) { while (atomic_flag_test_and_set(&logMutex)) {} }
+#define mupnp_log_unlock() atomic_flag_clear(&logMutex)
 #else
 static pthread_mutex_t logMutex = PTHREAD_MUTEX_INITIALIZER;
-#define LOG_LOCK() pthread_mutex_lock(&logMutex)
-#define LOG_UNLOCK() pthread_mutex_unlock(&logMutex)
+#define mupnp_log_lock() pthread_mutex_lock(&logMutex)
+#define mupnp_log_unlock() pthread_mutex_unlock(&logMutex)
 #endif
 
 #if defined(_MSC_VER)
@@ -59,13 +59,13 @@ static struct Handler* targets;
 static LOG_THREAD_LOCAL int insideHandler;
 static uint64_t diagnosticId;
 
-static void release_handler(struct Handler* target)
+static void mupnp_log_release_handler(struct Handler* target)
 {
   if (!target)
     return;
-  LOG_LOCK();
+  mupnp_log_lock();
   unsigned remaining = --target->refs;
-  LOG_UNLOCK();
+  mupnp_log_unlock();
   if (!remaining) {
     if (target->release)
       target->release(target->context);
@@ -89,7 +89,7 @@ int mupnp_log_set_jsonl_handler(mUpnpLogJSONLHandler callback, void* context,
     target->mask = severityMask;
     target->safeOnly = shareSafeOnly;
   }
-  LOG_LOCK();
+  mupnp_log_lock();
   struct Handler** link = &targets;
   while (*link && (*link)->fileName)
     link = &(*link)->next;
@@ -100,54 +100,54 @@ int mupnp_log_set_jsonl_handler(mUpnpLogJSONLHandler callback, void* context,
     target->next = targets;
     targets = target;
   }
-  LOG_UNLOCK();
-  release_handler(previous);
+  mupnp_log_unlock();
+  mupnp_log_release_handler(previous);
   return 1;
 }
 
-static int target_enabled(const struct Handler* target, int severity, int safe)
+static int mupnp_log_target_enabled(const struct Handler* target, int severity, int safe)
 {
   return severity && (severity & target->mask) == severity
       && (safe || !target->safeOnly) && (!insideHandler || target->fileName);
 }
 
-static int log_is_enabled(int severity, int safe)
+static int mupnp_log_has_enabled_target(int severity, int safe)
 {
-  LOG_LOCK();
+  mupnp_log_lock();
   int enabled = 0;
   for (struct Handler* target = targets; target && !enabled; target = target->next)
-    enabled = target_enabled(target, severity, safe);
-  LOG_UNLOCK();
+    enabled = mupnp_log_target_enabled(target, severity, safe);
+  mupnp_log_unlock();
   return enabled;
 }
 
 int mupnp_log_is_enabled(int severity)
 {
-  return log_is_enabled(severity, 0);
+  return mupnp_log_has_enabled_target(severity, 0);
 }
 
 int mupnp_log_discovery_enabled(void)
 {
-  return log_is_enabled(SEV_INFO, 1);
+  return mupnp_log_has_enabled_target(SEV_INFO, 1);
 }
 
 uint64_t mupnp_log_next_diagnostic_id(void)
 {
-  LOG_LOCK();
+  mupnp_log_lock();
   if (++diagnosticId == 0)
     ++diagnosticId;
   uint64_t result = diagnosticId;
-  LOG_UNLOCK();
+  mupnp_log_unlock();
   return result;
 }
 
-static void file_line(const char* line, size_t size, void* context)
+static void mupnp_log_file_line(const char* line, size_t size, void* context)
 {
   (void)size;
   fputs(line, context);
 }
 
-static void close_file(void* context)
+static void mupnp_log_close_file(void* context)
 {
   fclose(context);
 }
@@ -166,11 +166,11 @@ int mupnp_log_add_target(char* name, int mask)
     return -1;
   }
   memcpy(target->fileName, name, nameSize);
-  LOG_LOCK();
+  mupnp_log_lock();
   for (struct Handler* old = targets; old; old = old->next) {
     if (old->fileName && strcmp(name, old->fileName) == 0) {
       old->mask |= mask;
-      LOG_UNLOCK();
+      mupnp_log_unlock();
       free(target->fileName);
       free(target);
       return 1;
@@ -178,25 +178,25 @@ int mupnp_log_add_target(char* name, int mask)
   }
   FILE* file = strcmp(name, "stdout") == 0 ? stdout : strcmp(name, "stderr") == 0 ? stderr : fopen(name, "w");
   if (!file) {
-    LOG_UNLOCK();
+    mupnp_log_unlock();
     free(target->fileName);
     free(target);
     return -1;
   }
   target->context = file;
-  target->callback = file_line;
-  target->release = (file == stdout || file == stderr) ? NULL : close_file;
+  target->callback = mupnp_log_file_line;
+  target->release = (file == stdout || file == stderr) ? NULL : mupnp_log_close_file;
   target->refs = 1;
   target->mask = mask;
   target->next = targets;
   targets = target;
-  LOG_UNLOCK();
+  mupnp_log_unlock();
   return 1;
 }
 
 int mupnp_log_clear_targets(void)
 {
-  LOG_LOCK();
+  mupnp_log_lock();
   struct Handler* removed = NULL;
   struct Handler** link = &targets;
   while (*link) {
@@ -209,10 +209,10 @@ int mupnp_log_clear_targets(void)
     target->next = removed;
     removed = target;
   }
-  LOG_UNLOCK();
+  mupnp_log_unlock();
   while (removed) {
     struct Handler* next = removed->next;
-    release_handler(removed);
+    mupnp_log_release_handler(removed);
     removed = next;
   }
   return 1;
@@ -224,40 +224,40 @@ void mupnp_log_set_separator(char* separator)
   (void)separator;
 }
 
-static void utc_timestamp(char output[21])
+static void mupnp_log_utc_timestamp(char output[21])
 {
   time_t now = time(NULL);
-  LOG_LOCK();
+  mupnp_log_lock();
   struct tm* tm = gmtime(&now);
   if (!tm || !strftime(output, 21, "%Y-%m-%dT%H:%M:%SZ", tm))
     memcpy(output, "1970-01-01T00:00:00Z", 21);
-  LOG_UNLOCK();
+  mupnp_log_unlock();
 }
 
-static void emit_line(int severity, int safe, const char* line)
+static void mupnp_log_emit_line(int severity, int safe, const char* line)
 {
   struct Handler* local[8];
   struct Handler** captured = local;
   size_t count = 0;
-  LOG_LOCK();
+  mupnp_log_lock();
   for (struct Handler* target = targets; target; target = target->next)
-    if (target_enabled(target, severity, safe))
+    if (mupnp_log_target_enabled(target, severity, safe))
       ++count;
   if (count > sizeof(local) / sizeof(*local)) {
     captured = calloc(count, sizeof(*captured));
     if (!captured) {
-      LOG_UNLOCK();
+      mupnp_log_unlock();
       return;
     }
   }
   size_t next = 0;
   for (struct Handler* target = targets; target; target = target->next) {
-    if (target_enabled(target, severity, safe)) {
+    if (mupnp_log_target_enabled(target, severity, safe)) {
       ++target->refs;
       captured[next++] = target;
     }
   }
-  LOG_UNLOCK();
+  mupnp_log_unlock();
   size_t length = strlen(line);
   for (size_t index = 0; index < count; ++index) {
     struct Handler* target = captured[index];
@@ -266,13 +266,13 @@ static void emit_line(int severity, int safe, const char* line)
       insideHandler = 1;
     target->callback(line, length, target->context);
     insideHandler = previous;
-    release_handler(target);
+    mupnp_log_release_handler(target);
   }
   if (captured != local)
     free(captured);
 }
 
-static size_t utf8_width(const unsigned char* bytes, size_t remaining)
+static size_t mupnp_log_utf8_width(const unsigned char* bytes, size_t remaining)
 {
   unsigned char c = bytes[0];
   size_t width = c >= 0xC2 && c <= 0xDF ? 2 :
@@ -289,7 +289,7 @@ static size_t utf8_width(const unsigned char* bytes, size_t remaining)
 }
 
 /* Input bounded to MAX_LOG_STRING-1; output requires 6x that plus NUL. */
-static void escape_message(char* output, const unsigned char* bytes, size_t count)
+static void mupnp_log_escape_message(char* output, const unsigned char* bytes, size_t count)
 {
   static const char hex[] = "0123456789abcdef";
   const unsigned char* end = bytes + count;
@@ -308,7 +308,7 @@ static void escape_message(char* output, const unsigned char* bytes, size_t coun
       *output++ = (char)c;
     }
     else {
-      size_t width = utf8_width(bytes, (size_t)(end - bytes));
+      size_t width = mupnp_log_utf8_width(bytes, (size_t)(end - bytes));
       if (width) {
         memcpy(output, bytes, width);
         output += width;
@@ -341,14 +341,14 @@ void mupnp_log_print(int severity, const char* file, int lineN, const char* func
   size_t count = produced < 0 ? strlen(message) : (size_t)produced;
   if (count >= sizeof(message))
     count = sizeof(message) - 1;
-  escape_message(escaped, (const unsigned char*)message, count);
-  utc_timestamp(timestamp);
+  mupnp_log_escape_message(escaped, (const unsigned char*)message, count);
+  mupnp_log_utc_timestamp(timestamp);
   snprintf(json, sizeof(json), "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"event\":\"message\",\"message\":\"%s\"}\n",
       timestamp, severity, escaped);
-  emit_line(severity, 0, json);
+  mupnp_log_emit_line(severity, 0, json);
 }
 
-static int log_literal(const char* value, const char* const* allowed)
+static int mupnp_log_is_allowed_literal(const char* value, const char* const* allowed)
 {
   if (!value)
     return 0;
@@ -367,9 +367,9 @@ void mupnp_log_discovery_event(int severity, uint64_t scope, uint64_t scan,
     "registered", "updated", "existing", "skipped", NULL };
   static const char* const reasons[] = { "incomplete_advertisement", "stopping", "duplicate_pending", "allocation_failed",
     "description_failed", "scpd_failed", "identity_mismatch", "superseded", "duplicate_root", NULL };
-  if (!log_literal(event, events) || !log_literal(outcome, outcomes) || (reason && !log_literal(reason, reasons)))
+  if (!mupnp_log_is_allowed_literal(event, events) || !mupnp_log_is_allowed_literal(outcome, outcomes) || (reason && !mupnp_log_is_allowed_literal(reason, reasons)))
     return;
-  utc_timestamp(timestamp);
+  mupnp_log_utc_timestamp(timestamp);
   if (httpStatus >= 100 && httpStatus <= 599)
     snprintf(detail, sizeof(detail), ",\"http_status\":%d", httpStatus);
   if (reason)
@@ -377,7 +377,7 @@ void mupnp_log_discovery_event(int severity, uint64_t scope, uint64_t scan,
   snprintf(json, sizeof(json), "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"scope\":%llu,\"scan\":%llu,\"candidate\":%llu,\"event\":\"%s\",\"outcome\":\"%s\"%s}\n",
       timestamp, severity, (unsigned long long)scope, (unsigned long long)scan,
       (unsigned long long)candidate, event, outcome, detail);
-  emit_line(severity, 1, json);
+  mupnp_log_emit_line(severity, 1, json);
 }
 
 #if defined(WIN32) || defined(WINCE)

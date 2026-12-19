@@ -707,7 +707,7 @@ typedef struct {
   uint64_t scope, scan, candidate;
 } mUpnpDiscoveryTrace;
 
-static void trace(mUpnpDiscoveryTrace id, const char* event, const char* outcome, const char* reason, int status)
+static void mupnp_controlpoint_trace(mUpnpDiscoveryTrace id, const char* event, const char* outcome, const char* reason, int status)
 {
   if (id.candidate)
     mupnp_log_discovery_event(SEV_INFO, id.scope, id.scan, id.candidate, event, outcome, reason, status);
@@ -729,7 +729,7 @@ static void mupnp_controlpoint_tracescpd(mUpnpDevice* dev, mUpnpDiscoveryTrace i
     case MUPNP_SCPD_FETCH_PARSED: outcome = "parsed"; break;
     default: continue;
     }
-    trace(ids, "service_description", outcome, NULL, result.httpStatus);
+    mupnp_controlpoint_trace(ids, "service_description", outcome, NULL, result.httpStatus);
   }
   for (mUpnpDevice* child = mupnp_device_getdevices(dev); child; child = mupnp_device_next(child))
     mupnp_controlpoint_tracescpd(child, ids);
@@ -762,7 +762,7 @@ static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacke
   const char* outcome = !http ? "unavailable_url" : !httpStatus ? "transport_failure"
       : (httpStatus < 200 || httpStatus >= 300) ? "http_failure"
       : parseSuccess ? "parsed" : "parse_failure";
-  trace(ids, "device_description", outcome, NULL, httpStatus);
+  mupnp_controlpoint_trace(ids, "device_description", outcome, NULL, httpStatus);
   if (parseSuccess) {
     mupnp_device_sethttpport(dev, mupnp_net_url_getport(url));
   }
@@ -812,21 +812,21 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   mupnp_controlpoint_lock(ctrlPoint);
   ids.scan = ctrlPoint->diagnosticScan;
   mupnp_controlpoint_unlock(ctrlPoint);
-  trace(ids, "ssdp_ingress", "received", NULL, 0);
+  mupnp_controlpoint_trace(ids, "ssdp_ingress", "received", NULL, 0);
 
   mupnp_usn_getudn(mupnp_ssdp_packet_getusn(ssdpPkt), fetch.udn, sizeof(fetch.udn));
   /* The packet and this reservation belong to the synchronous caller, which
      cannot return until fetching and publication have both finished. */
   fetch.location = mupnp_ssdp_packet_getlocation(ssdpPkt);
   if (mupnp_strlen(fetch.udn) <= 0 || mupnp_strlen(fetch.location) <= 0) {
-    trace(ids, "candidate_terminal", "skipped", "incomplete_advertisement", 0);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "incomplete_advertisement", 0);
     return;
   }
 
   mupnp_controlpoint_lock(ctrlPoint);
   if (ctrlPoint->stopping) {
     mupnp_controlpoint_unlock(ctrlPoint);
-    trace(ids, "candidate_terminal", "skipped", "stopping", 0);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "stopping", 0);
     return;
   }
   dev = mupnp_controlpoint_getdevicebyudn(ctrlPoint, fetch.udn);
@@ -841,7 +841,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
     mupnp_mutex_unlock(ctrlPoint->expMutex);
     listener = mupnp_controlpoint_getdevicelistener(ctrlPoint);
     mupnp_controlpoint_unlock(ctrlPoint);
-    trace(ids, "candidate_terminal", "existing", NULL, 0);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "existing", NULL, 0);
     if (listener != NULL)
       listener(ctrlPoint, fetch.udn, status);
     return;
@@ -852,7 +852,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   for (pending = ctrlPoint->pendingFetches; pending != NULL; pending = pending->next) {
     if (mupnp_streq(pending->location, fetch.location)) {
       mupnp_controlpoint_unlock(ctrlPoint);
-      trace(ids, "candidate_terminal", "skipped", "duplicate_pending", 0);
+      mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "duplicate_pending", 0);
       return;
     }
     if (mupnp_streq(pending->udn, fetch.udn) || mupnp_streq(pending->rootUdn, fetch.rootUdn))
@@ -861,7 +861,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   cachedLocation = mupnp_string_new();
   if (cachedLocation == NULL) {
     mupnp_controlpoint_unlock(ctrlPoint);
-    trace(ids, "candidate_terminal", "skipped", "allocation_failed", 0);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "allocation_failed", 0);
     return;
   }
   if (dev != NULL)
@@ -941,7 +941,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   mupnp_cond_signal(ctrlPoint->fetchCond);
   listener = mupnp_controlpoint_getdevicelistener(ctrlPoint);
   mupnp_controlpoint_unlock(ctrlPoint);
-  trace(ids, "candidate_terminal", terminal, reason, 0);
+  mupnp_controlpoint_trace(ids, "candidate_terminal", terminal, reason, 0);
   if (publish && listener != NULL)
     listener(ctrlPoint, fetch.udn, status);
 }

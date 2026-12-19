@@ -312,7 +312,7 @@ struct LogCapture {
   int released = 0;
   bool clearFromCallback = false;
 };
-void capture_log(const char* line, size_t size, void* context)
+void mupnp_test_capture_log(const char* line, size_t size, void* context)
 {
   auto& capture = *static_cast<LogCapture*>(context);
   capture.lines.emplace_back(line, size);
@@ -322,7 +322,7 @@ void capture_log(const char* line, size_t size, void* context)
     mupnp_log_info("nested logger event");
   }
 }
-void release_log(void* context) { static_cast<LogCapture*>(context)->released++; }
+void mupnp_test_release_log(void* context) { static_cast<LogCapture*>(context)->released++; }
 }
 
 BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
@@ -337,7 +337,7 @@ BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
   close(fd);
   BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path, SEV_DEBUG_L1), 1);
   BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path, SEV_DEBUG_L1), 1);
-  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(capture_log, &capture, release_log, SEV_DEBUG_L1, 0), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(mupnp_test_capture_log, &capture, mupnp_test_release_log, SEV_DEBUG_L1, 0), 1);
   mupnp_log_info("ineligible");
   mupnp_log_debug("%d%c%c%c%c", ++evaluated, 10, 34, 255, 0);
   BOOST_CHECK_EQUAL(evaluated, 1);
@@ -375,7 +375,7 @@ BOOST_AUTO_TEST_CASE(DiscoveryJSONLRedactsAndCorrelatesScan)
   auto cp = mupnp_controlpoint_new();
   BOOST_REQUIRE(cp);
   auto first = mupnp_controlpoint_begindiagnosticscan(cp);
-  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(capture_log, &capture, release_log, SEV_ALL, 1), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(mupnp_test_capture_log, &capture, mupnp_test_release_log, SEV_ALL, 1), 1);
   mupnp_log_info("private fixture must never enter share-safe diagnostics");
   FetchServer server;
   FetchPacket packet(server.url());

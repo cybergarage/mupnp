@@ -31,7 +31,7 @@ void (*cg_upnp_test_controlpoint_delete)(mUpnpControlPoint*) = NULL;
 #define CG_UPNP_CONTROLPOINT_DELETE(cp) mupnp_controlpoint_delete(cp)
 #endif
 
-static void diagnostic_line(const char* line, size_t size, void* context)
+static void mupnp_objc_diagnostic_line(const char* line, size_t size, void* context)
 {
   @autoreleasepool {
     NSString* string = [[NSString alloc] initWithBytes:line length:size encoding:NSUTF8StringEncoding];
@@ -41,7 +41,7 @@ static void diagnostic_line(const char* line, size_t size, void* context)
   }
 }
 
-static void diagnostic_release(void* context)
+static void mupnp_objc_diagnostic_release(void* context)
 {
   Block_release(context);
 }
@@ -55,7 +55,7 @@ static void diagnostic_release(void* context)
   void* retained = Block_copy(handler);
   if (!retained)
     return NO;
-  if (mupnp_log_set_jsonl_handler(diagnostic_line, retained, diagnostic_release, SEV_ALL, 1) < 0) {
+  if (mupnp_log_set_jsonl_handler(mupnp_objc_diagnostic_line, retained, mupnp_objc_diagnostic_release, SEV_ALL, 1) < 0) {
     Block_release(retained);
     return NO;
   }
