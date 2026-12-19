@@ -12,7 +12,13 @@
 #include <chrono>
 #include <condition_variable>
 #include <future>
+#include <cerrno>
+#include <cstdlib>
 #include <fcntl.h>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <system_error>
 #include <mutex>
 #include <poll.h>
 #include <string>
@@ -350,6 +356,42 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchCooperativeCancellationAndRetry)
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
 namespace {
+class LogFixtureFile {
+public:
+  LogFixtureFile()
+      : directory((std::filesystem::temp_directory_path() / "mupnp-jsonl-XXXXXX").string())
+      , filename(directory + "/capture.jsonl")
+  {
+    // mkdtemp atomically creates a private (0700) directory.
+    if (!mkdtemp(directory.data()))
+      throw std::system_error(errno, std::generic_category(), "create private JSONL fixture directory");
+    std::copy(directory.begin(), directory.end(), filename.begin());
+  }
+
+  ~LogFixtureFile()
+  {
+    unlink(filename.c_str());
+    rmdir(directory.c_str());
+  }
+
+  LogFixtureFile(const LogFixtureFile&) = delete;
+  LogFixtureFile& operator=(const LogFixtureFile&) = delete;
+
+  char* path() { return filename.data(); }
+
+private:
+  std::string directory;
+  std::string filename;
+};
+
+struct LogRegistrationCleanup {
+  ~LogRegistrationCleanup()
+  {
+    mupnp_log_clear_targets();
+    mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+  }
+};
+
 struct LogCapture {
   std::vector<std::string> lines;
   int released = 0;
@@ -392,31 +434,23 @@ BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
   int evaluated = 0;
   mupnp_log_debug("%d", ++evaluated);
   BOOST_CHECK_EQUAL(evaluated, 0);
-  constexpr auto& pathTemplate = "/tmp/mupnp-jsonl-XXXXXX";
-  std::array<char, sizeof(pathTemplate)> path {};
-  std::copy_n(pathTemplate, path.size(), path.data());
-  int fd = mkstemp(path.data());
-  BOOST_REQUIRE(fd >= 0);
-  close(fd);
-  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path.data(), SEV_DEBUG_L1), 1);
-  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path.data(), SEV_DEBUG_L1), 1);
+  LogFixtureFile logfile;
+  LogRegistrationCleanup cleanup;
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(logfile.path(), SEV_DEBUG_L1), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(logfile.path(), SEV_DEBUG_L1), 1);
   BOOST_REQUIRE_EQUAL(capture.install(SEV_DEBUG_L1, false), 1);
   mupnp_log_info("ineligible");
   mupnp_log_debug("%d%c%c%c%c", ++evaluated, 10, 34, 255, 0);
   BOOST_CHECK_EQUAL(evaluated, 1);
   mupnp_log_clear_targets();
-  FILE* file = fopen(path.data(), "r");
-  BOOST_REQUIRE(file);
-  std::array<char, 512> line {};
-  BOOST_REQUIRE(fgets(line.data(), static_cast<int>(line.size()), file));
+  std::ifstream file(logfile.path());
+  BOOST_REQUIRE(file.is_open());
+  const std::string contents { std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>() };
   BOOST_REQUIRE_EQUAL(capture.lines.size(), 1u);
-  BOOST_CHECK_EQUAL(capture.lines[0], line.data());
+  BOOST_CHECK_EQUAL(capture.lines[0], contents);
   BOOST_CHECK(capture.lines[0].find("\\u000a") != std::string::npos);
   BOOST_CHECK(capture.lines[0].find("\\ufffd") != std::string::npos);
   BOOST_CHECK(capture.lines[0].find("\\u0000") != std::string::npos);
-  BOOST_CHECK(!fgets(line.data(), static_cast<int>(line.size()), file));
-  fclose(file);
-  unlink(path.data());
 
   std::array<char, 7> standardOut {{ 's', 't', 'd', 'o', 'u', 't', '\0' }};
   std::array<char, 7> standardError {{ 's', 't', 'd', 'e', 'r', 'r', '\0' }};

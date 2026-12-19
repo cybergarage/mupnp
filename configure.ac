@@ -489,6 +489,25 @@ AC_CHECK_HEADERS([pthread.h])
 ##############################
 
 AC_CHECK_FUNCS([fopen])
+AC_LANG_PUSH([C])
+AC_CACHE_CHECK([for a usable fopen_s], [mupnp_cv_fopen_s], [
+  mupnp_saved_c_werror_flag=$ac_c_werror_flag
+  AC_LANG_WERROR
+  AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+#ifndef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#endif
+#include <stdio.h>
+]], [[
+    FILE *file = NULL;
+    int (*open_file)(FILE **, const char *, const char *) = &fopen_s;
+    return open_file(&file, "conftest", "r");
+]])], [mupnp_cv_fopen_s=yes], [mupnp_cv_fopen_s=no])
+  ac_c_werror_flag=$mupnp_saved_c_werror_flag
+])
+AC_LANG_POP([C])
+AS_IF([test "x$mupnp_cv_fopen_s" = xyes],
+  [AC_DEFINE([HAVE_FOPEN_S], [1], [Define to 1 if fopen_s is declared with the expected signature and links.])])
 AC_CHECK_FUNCS([memset])
 AC_CHECK_FUNCS([realpath])
 AC_CHECK_FUNCS([localtime_r])

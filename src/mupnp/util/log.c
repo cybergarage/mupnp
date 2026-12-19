@@ -9,6 +9,11 @@
  *
  ******************************************************************/
 
+/* Some C libraries expose fopen_s only when Annex K is requested. */
+#ifndef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#endif
+
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,9 +27,6 @@
 #include <Windows.h>
 #elif defined(WIN32) || defined(WINCE)
 #include <windows.h>
-#endif
-#if defined(_MSC_VER) && defined(WIN32) && !defined(WINCE)
-#include <share.h>
 #endif
 
 #if defined(WIN32)
@@ -173,9 +175,11 @@ static FILE* mupnp_log_open_target(const char* name)
   if (strcmp(name, "stderr") == 0)
     return stderr;
 
-#if defined(_MSC_VER) && defined(WIN32) && !defined(WINCE)
-  /* Keep the log readable by other processes while the target is active. */
-  return _fsopen(name, "w", _SH_DENYNO);
+#if defined(HAVE_FOPEN_S) && HAVE_FOPEN_S
+  FILE* file = NULL;
+  if (fopen_s(&file, name, "w") != 0)
+    return NULL;
+  return file;
 #else
   return fopen(name, "w");
 #endif
