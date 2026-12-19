@@ -1,12 +1,16 @@
 /* Deterministic loopback-only SSDP description-fetch regressions. */
 #include "TestDevice.h"
 #include <boost/test/unit_test.hpp>
+#include <mupnp/util/log.h>
+#include <cstdio>
+#include <vector>
 #if !defined(WIN32)
 #include <arpa/inet.h>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <future>
+#include <fcntl.h>
 #include <mutex>
 #include <poll.h>
 #include <string>
@@ -302,6 +306,113 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchCooperativeCancellationAndRetry)
 }
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
+namespace {
+struct LogCapture {
+  std::vector<std::string> lines;
+  int released = 0;
+  bool clearFromCallback = false;
+};
+void capture_log(const char* line, size_t size, void* context)
+{
+  auto& capture = *static_cast<LogCapture*>(context);
+  capture.lines.emplace_back(line, size);
+  if (capture.clearFromCallback) {
+    mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+    BOOST_CHECK_EQUAL(capture.released, 0);
+    mupnp_log_info("nested logger event");
+  }
+}
+void release_log(void* context) { static_cast<LogCapture*>(context)->released++; }
+}
+
+BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
+{
+  LogCapture capture;
+  int evaluated = 0;
+  mupnp_log_debug("%d", ++evaluated);
+  BOOST_CHECK_EQUAL(evaluated, 0);
+  char path[] = "/tmp/mupnp-jsonl-XXXXXX";
+  int fd = mkstemp(path);
+  BOOST_REQUIRE(fd >= 0);
+  close(fd);
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path, SEV_DEBUG_L1), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(path, SEV_DEBUG_L1), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(capture_log, &capture, release_log, SEV_DEBUG_L1, 0), 1);
+  mupnp_log_info("ineligible");
+  mupnp_log_debug("%d%c%c%c%c", ++evaluated, 10, 34, 255, 0);
+  BOOST_CHECK_EQUAL(evaluated, 1);
+  mupnp_log_clear_targets();
+  FILE* file = fopen(path, "r");
+  BOOST_REQUIRE(file);
+  char line[512];
+  BOOST_REQUIRE(fgets(line, sizeof(line), file));
+  BOOST_REQUIRE_EQUAL(capture.lines.size(), 1u);
+  BOOST_CHECK_EQUAL(capture.lines[0], line);
+  BOOST_CHECK(capture.lines[0].find("\\u000a") != std::string::npos);
+  BOOST_CHECK(capture.lines[0].find("\\ufffd") != std::string::npos);
+  BOOST_CHECK(capture.lines[0].find("\\u0000") != std::string::npos);
+  BOOST_CHECK(!fgets(line, sizeof(line), file));
+  fclose(file);
+  unlink(path);
+
+  char standardOut[] = "stdout", standardError[] = "stderr";
+  BOOST_CHECK_EQUAL(mupnp_log_add_target(standardOut, SEV_ERROR), 1);
+  BOOST_CHECK_EQUAL(mupnp_log_add_target(standardError, SEV_WARNING), 1);
+  mupnp_log_clear_targets();
+  BOOST_CHECK_EQUAL(fcntl(STDOUT_FILENO, F_GETFD) >= 0, true);
+  BOOST_CHECK_EQUAL(fcntl(STDERR_FILENO, F_GETFD) >= 0, true);
+
+  capture.clearFromCallback = true;
+  mupnp_log_debug("clear");
+  BOOST_CHECK_EQUAL(capture.released, 1);
+  mupnp_log_debug("%d", ++evaluated);
+  BOOST_CHECK_EQUAL(evaluated, 1);
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryJSONLRedactsAndCorrelatesScan)
+{
+  LogCapture capture;
+  auto cp = mupnp_controlpoint_new();
+  BOOST_REQUIRE(cp);
+  auto first = mupnp_controlpoint_begindiagnosticscan(cp);
+  BOOST_REQUIRE_EQUAL(mupnp_log_set_jsonl_handler(capture_log, &capture, release_log, SEV_ALL, 1), 1);
+  mupnp_log_info("private fixture must never enter share-safe diagnostics");
+  FetchServer server;
+  FetchPacket packet(server.url());
+  auto work = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
+  waitForRequest(server);
+  auto second = mupnp_controlpoint_begindiagnosticscan(cp);
+  BOOST_CHECK_NE(first, second);
+  mupnp_controlpoint_enddiagnosticscan(cp, first);
+  server.release();
+  work.get();
+  // Same cached object refreshes without new HTTP on the new scan.
+  mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet);
+  mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+  BOOST_CHECK_EQUAL(capture.released, 1);
+  BOOST_REQUIRE_EQUAL(capture.lines.size(), 5u);
+  std::string candidate;
+  for (size_t i = 0; i < capture.lines.size(); ++i) {
+    const auto& record = capture.lines[i];
+    BOOST_CHECK(record.find(R"("scan":)" + std::to_string(i < 3 ? first : second)) != std::string::npos);
+    BOOST_CHECK(record.find(R"("scope":)" + std::to_string(mupnp_controlpoint_getdiagnosticscope(cp))) != std::string::npos);
+    BOOST_CHECK(record.find("127.0.0.1") == std::string::npos);
+    BOOST_CHECK(record.find("fetch-root") == std::string::npos);
+    BOOST_CHECK(record.find("Loopback") == std::string::npos);
+    auto pos = record.find(R"("candidate":)");
+    BOOST_REQUIRE(pos != std::string::npos);
+    auto id = record.substr(pos, record.find(',', pos) - pos);
+    if (i == 0 || i == 3) candidate = id;
+    else BOOST_CHECK_EQUAL(id, candidate);
+  }
+  BOOST_CHECK(capture.lines[0].find("ssdp_ingress") != std::string::npos);
+  BOOST_CHECK(capture.lines[1].find(R"("http_status":200)") != std::string::npos);
+  BOOST_CHECK(capture.lines[2].find(R"("outcome":"registered")") != std::string::npos);
+  BOOST_CHECK(capture.lines[4].find(R"("outcome":"existing")") != std::string::npos);
+  BOOST_CHECK_EQUAL(server.requests.load(), 1);
+  mupnp_controlpoint_delete(cp);
+}
+
 BOOST_AUTO_TEST_CASE(ServiceReportsLastSCPDFetchWithoutChangingParsing)
 {
   FetchServer server(true);

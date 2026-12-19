@@ -12,6 +12,9 @@
 #ifndef _MUPNP_UTIL_LOG_H_
 #define _MUPNP_UTIL_LOG_H_
 
+#include <stddef.h>
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -63,100 +66,37 @@ void mupnp_log_set_separator(char* s);
  */
 int mupnp_log_add_target(char* target, int severityMask);
 int mupnp_log_clear_targets(void);
+/* One process-wide JSONL callback. On success, the logger owns context and
+ * calls release after this target is replaced/cleared and callbacks finish.
+ * Callbacks borrow the line only for their duration; enqueue without waiting.
+ * A callback may reconfigure logging, but nested records are not redelivered
+ * to the same callback on the same thread. Pass NULL to clear the handler. */
+typedef void (*mUpnpLogJSONLHandler)(const char* line, size_t size, void* context);
+typedef void (*mUpnpLogContextRelease)(void* context);
+int mupnp_log_set_jsonl_handler(mUpnpLogJSONLHandler handler, void* context,
+    mUpnpLogContextRelease release, int severityMask, int shareSafeOnly);
 
-/* Standard error handling */
-#if defined(__USE_ISOC99)
-#define mupnp_log_error(...) mupnp_log_print(SEV_ERROR, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_error(const char* format, ...);
-#else
-#define mupnp_log_error(format...) mupnp_log_print(SEV_ERROR, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
+/* Internal discovery trace; arguments other than ids/status are library literals. */
+uint64_t mupnp_log_next_diagnostic_id(void);
+int mupnp_log_discovery_enabled(void);
+void mupnp_log_discovery_event(int severity, uint64_t scope, uint64_t scan,
+    uint64_t candidate, const char* event, const char* outcome, const char* reason, int httpStatus);
 
-#if defined(__USE_ISOC99)
-#define mupnp_log_warning(...) mupnp_log_print(SEV_WARNING, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_warning(const char* format, ...);
-#else
-#define mupnp_log_warning(format...) mupnp_log_print(SEV_WARNING, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
 
-#if defined(__USE_ISOC99)
-#define mupnp_log_info(...) mupnp_log_print(SEV_INFO, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_info(const char* format, ...);
-#else
-#define mupnp_log_info(format...) mupnp_log_print(SEV_INFO, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
-
-/* General and low level debug */
-#ifdef CLOG_DEBUG
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug(...) mupnp_log_print(SEV_DEBUG_L1, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#define mupnp_log_debug_l4(...) mupnp_log_print(SEV_DEBUG_L4, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#define mupnp_log_debug_l5(...) mupnp_log_print(SEV_DEBUG_L5, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32)
-void mupnp_log_debug(const char* format, ...);
-void mupnp_log_debug_l4(const char* format, ...);
-void mupnp_log_debug_l5(const char* format, ...);
-#else
-#define mupnp_log_debug(format...) mupnp_log_print(SEV_DEBUG_L1, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#define mupnp_log_debug_l4(format...) mupnp_log_print(SEV_DEBUG_L4, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#define mupnp_log_debug_l5(format...) mupnp_log_print(SEV_DEBUG_L5, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
-#else
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug(format, ...)
-#define mupnp_log_debug_l4(format, ...)
-#define mupnp_log_debug_l5(format, ...)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_debug(const char* format, ...);
-void mupnp_log_debug_l4(const char* format, ...);
-void mupnp_log_debug_l5(const char* format, ...);
-#else
-#define mupnp_log_debug(format...)
-#define mupnp_log_debug_l4(format...)
-#define mupnp_log_debug_l5(format...)
-#endif
-#endif
-
-/* Debug messages coming from stack */
-#ifdef CLOG_DEBUG_STACK
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug_s(...) mupnp_log_print(SEV_DEBUG_L2, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32)
-void mupnp_log_debug_s(const char* format, ...);
-#else
-#define mupnp_log_debug_s(format...) mupnp_log_print(SEV_DEBUG_L2, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
-#else
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug_s(format, ...)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_debug_s(const char* format, ...);
-#else
-#define mupnp_log_debug_s(format...)
-#endif
-#endif
-
-/* Debug messages coming from application */
-#ifdef CLOG_DEBUG_APPLICATION
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug_a(...) mupnp_log_print(SEV_DEBUG_L3, __FILE__, __LINE__, __PRETTY_FUNCTION__, __VA_ARGS__)
-#elif defined(WIN32)
-void mupnp_log_debug_a(const char* format, ...);
-#else
-#define mupnp_log_debug_a(format...) mupnp_log_print(SEV_DEBUG_L3, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)
-#endif
-#else
-#if defined(__USE_ISOC99)
-#define mupnp_log_debug_a(format, ...)
-#elif defined(WIN32) || defined(WINCE)
-void mupnp_log_debug_a(const char* format, ...);
-#else
-#define mupnp_log_debug_a(format...)
-#endif
-#endif
+/* Runtime target masks, independent of CLOG_DEBUG* build flags. */
+int mupnp_log_is_enabled(int severity);
+#define MUPNP_LOG_AT(severity, ...) do { \
+  if (mupnp_log_is_enabled(severity)) \
+    mupnp_log_print((severity), __FILE__, __LINE__, __func__, __VA_ARGS__); \
+} while (0)
+#define mupnp_log_error(...) MUPNP_LOG_AT(SEV_ERROR, __VA_ARGS__)
+#define mupnp_log_warning(...) MUPNP_LOG_AT(SEV_WARNING, __VA_ARGS__)
+#define mupnp_log_info(...) MUPNP_LOG_AT(SEV_INFO, __VA_ARGS__)
+#define mupnp_log_debug(...) MUPNP_LOG_AT(SEV_DEBUG_L1, __VA_ARGS__)
+#define mupnp_log_debug_s(...) MUPNP_LOG_AT(SEV_DEBUG_L2, __VA_ARGS__)
+#define mupnp_log_debug_a(...) MUPNP_LOG_AT(SEV_DEBUG_L3, __VA_ARGS__)
+#define mupnp_log_debug_l4(...) MUPNP_LOG_AT(SEV_DEBUG_L4, __VA_ARGS__)
+#define mupnp_log_debug_l5(...) MUPNP_LOG_AT(SEV_DEBUG_L5, __VA_ARGS__)
 
 #ifdef __cplusplus
 } /* extern "C" */

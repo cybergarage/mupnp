@@ -12,6 +12,8 @@
 #ifndef _MUPNP_CONTROLPOINT_H_
 #define _MUPNP_CONTROLPOINT_H_
 
+#include <stdint.h>
+
 #include <mupnp/net/interface.h>
 #include <mupnp/util/cond.h>
 #include <mupnp/util/mutex.h>
@@ -114,6 +116,8 @@ typedef struct _mUpnpControlPoint {
   struct _mUpnpControlPointFetch* pendingFetches;
   mUpnpCond* fetchCond;
   unsigned long discoveryEpoch;
+  uint64_t diagnosticScope;
+  uint64_t diagnosticScan;
   bool stopping;
   bool retainDeviceOnSCPDFailure;
 } mUpnpControlPoint;
@@ -172,6 +176,10 @@ typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* 
  * @endcode
  */
 mUpnpControlPoint* mupnp_controlpoint_new(void);
+/* Diagnostic ids are opaque and never influence discovery. */
+uint64_t mupnp_controlpoint_getdiagnosticscope(mUpnpControlPoint* ctrlPoint);
+uint64_t mupnp_controlpoint_begindiagnosticscan(mUpnpControlPoint* ctrlPoint);
+void mupnp_controlpoint_enddiagnosticscan(mUpnpControlPoint* ctrlPoint, uint64_t scan);
 
 /**
  * Opt in to retaining a device with a valid device description when individual

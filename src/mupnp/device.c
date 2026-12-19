@@ -240,6 +240,11 @@ bool mupnp_device_parsedescription(mUpnpDevice* dev, const char* desciption, siz
 
 bool mupnp_device_parsedescriptionurl(mUpnpDevice* dev, mUpnpNetURL* url)
 {
+  return mupnp_device_parsedescriptionurlwithstatus(dev, url, NULL);
+}
+
+bool mupnp_device_parsedescriptionurlwithstatus(mUpnpDevice* dev, mUpnpNetURL* url, int* httpStatus)
+{
   char* host;
   int port;
   char* request;
@@ -252,6 +257,8 @@ bool mupnp_device_parsedescriptionurl(mUpnpDevice* dev, mUpnpNetURL* url)
 
   mupnp_log_debug_l4("Entering...\n");
 
+  if (httpStatus)
+    *httpStatus = 0;
   if (mupnp_net_url_ishttpprotocol(url) == false)
     return false;
 
@@ -265,7 +272,14 @@ bool mupnp_device_parsedescriptionurl(mUpnpDevice* dev, mUpnpNetURL* url)
   mupnp_http_request_setmethod(httpReq, MUPNP_HTTP_GET);
   mupnp_http_request_seturi(httpReq, request);
   mupnp_http_request_setcontentlength(httpReq, 0);
-  httpRes = mupnp_http_request_post(httpReq, host, port);
+  if (httpStatus) {
+    bool received = false;
+    httpRes = mupnp_http_request_postonce(httpReq, host, port, &received);
+    if (received)
+      *httpStatus = mupnp_http_response_getstatuscode(httpRes);
+  }
+  else
+    httpRes = mupnp_http_request_post(httpReq, host, port);
 
   /*statusCode = mupnp_http_response_getstatuscode(httpRes);
           if (statusCode != MUPNP_HTTP_STATUS_OK) {*/

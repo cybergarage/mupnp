@@ -37,6 +37,13 @@ typedef void mUpnpControlPoint;
  */
 @interface CGUpnpControlPoint : NSObject {
 }
+/// One process-wide handler for sanitized JSONL. Clear with nil. Runs on the
+/// emitting thread; copy/enqueue promptly. Filter by diagnosticScope and scan.
++ (BOOL)setJSONLDiagnosticHandler:(void (^ _Nullable)(NSString* _Nonnull line))handler;
++ (NSString* _Nonnull)diagnosticLibraryVersion;
+@property (readonly) uint64_t diagnosticScope;
+- (uint64_t)beginDiagnosticScan;
+- (void)endDiagnosticScan:(uint64_t)scan;
 // Initialization can fail to allocate or start native networking.
 - (nullable instancetype)init;
 /** Keep devices whose description loaded even when some live SCPDs fail. */

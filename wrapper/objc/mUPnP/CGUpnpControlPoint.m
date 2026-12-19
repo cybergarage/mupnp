@@ -10,6 +10,9 @@
 
 #include <mupnp/control/control.h>
 #include <mupnp/controlpoint.h>
+#include <mupnp/util/log.h>
+#include <mupnp/version.h>
+#include <Block.h>
 
 #import "CGUpnpControlPoint.h"
 #import "CGUpnpDevice.h"
@@ -28,7 +31,56 @@ void (*cg_upnp_test_controlpoint_delete)(mUpnpControlPoint*) = NULL;
 #define CG_UPNP_CONTROLPOINT_DELETE(cp) mupnp_controlpoint_delete(cp)
 #endif
 
+static void diagnostic_line(const char* line, size_t size, void* context)
+{
+  @autoreleasepool {
+    NSString* string = [[NSString alloc] initWithBytes:line length:size encoding:NSUTF8StringEncoding];
+    if (string)
+      ((void (^)(NSString*))context)(string);
+    [string release];
+  }
+}
+
+static void diagnostic_release(void* context)
+{
+  Block_release(context);
+}
+
 @implementation CGUpnpControlPoint
+
++ (BOOL)setJSONLDiagnosticHandler:(void (^)(NSString*))handler
+{
+  if (!handler)
+    return mupnp_log_set_jsonl_handler(NULL, NULL, NULL, 0, 1) > 0;
+  void* retained = Block_copy(handler);
+  if (!retained)
+    return NO;
+  if (mupnp_log_set_jsonl_handler(diagnostic_line, retained, diagnostic_release, SEV_ALL, 1) < 0) {
+    Block_release(retained);
+    return NO;
+  }
+  return YES;
+}
+
++ (NSString*)diagnosticLibraryVersion
+{
+  return @MUPNP_VER;
+}
+
+- (uint64_t)diagnosticScope
+{
+  return mupnp_controlpoint_getdiagnosticscope(cObject);
+}
+
+- (uint64_t)beginDiagnosticScan
+{
+  return mupnp_controlpoint_begindiagnosticscan(cObject);
+}
+
+- (void)endDiagnosticScan:(uint64_t)scan
+{
+  mupnp_controlpoint_enddiagnosticscan(cObject, scan);
+}
 
 @synthesize cObject;
 @synthesize delegate;
