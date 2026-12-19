@@ -48,6 +48,20 @@ extern "C" {
  * Data Type
  *****************************************************************************/
 
+typedef enum {
+  MUPNP_SCPD_FETCH_NOT_ATTEMPTED = 0,
+  MUPNP_SCPD_FETCH_UNAVAILABLE_URL,
+  MUPNP_SCPD_FETCH_TRANSPORT_FAILURE,
+  MUPNP_SCPD_FETCH_HTTP_FAILURE,
+  MUPNP_SCPD_FETCH_PARSE_FAILURE,
+  MUPNP_SCPD_FETCH_PARSED,
+} mUpnpScpdFetchOutcome;
+
+typedef struct {
+  mUpnpScpdFetchOutcome outcome;
+  int httpStatus; /* Zero if no complete HTTP response. */
+} mUpnpScpdFetchResult;
+
 typedef struct _mUpnpService {
   MUPNP_LIST_STRUCT_MEMBERS
 
@@ -68,7 +82,13 @@ typedef struct _mUpnpService {
   void* userData;
   size_t eventKey;
   mUpnpTime subscriptionTimestamp;
+  mUpnpScpdFetchResult scpdFetchResult;
 } mUpnpService, mUpnpServiceList;
+
+/* Last remote SCPD attempt only; local XML parsing/clearing does not erase it. */
+mUpnpScpdFetchResult mupnp_service_getscpdfetchresult(mUpnpService* service);
+void mupnp_service_setscpdfetchresult(mUpnpService* service, mUpnpScpdFetchResult result);
+
 
 /****************************************
  * Function (Service)

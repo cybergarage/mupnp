@@ -603,7 +603,7 @@ static bool mupnp_controlpoint_readservicescpd(mUpnpService* service, bool allow
   scpdURL = mupnp_service_getscpdurl(service);
 
   if (NULL == scpdURL)
-    return false;
+    return mupnp_service_parsedescriptionurl(service, NULL);
 
   mupnp_log_debug_s("SCPD URL: %s\n", mupnp_net_url_getrequest(scpdURL));
   scpdParseSuccess = mupnp_service_parsedescriptionurl(service, scpdURL);

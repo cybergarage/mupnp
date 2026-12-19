@@ -57,12 +57,23 @@ struct FetchServer {
         }
         char request[4096];
         std::string body(description);
+        std::string status = "200 OK";
         if (scpdFixture) {
           timeval timeout { 1, 0 };
           setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
           auto n = recv(client, request, sizeof(request), 0);
           auto methodLine = n > 0 ? std::string(request, n) : std::string();
-          if (methodLine.find("GET /broken.xml ") == 0)
+          if (methodLine.find("GET /incomplete-scpd.xml ") == 0) {
+            close(client);
+            continue;
+          }
+          if (methodLine.find("GET /missing-scpd.xml ") == 0) {
+            status = "404 Not Found";
+            body.clear();
+          }
+          else if (methodLine.find("GET /empty-scpd.xml ") == 0)
+            body = "<scpd xmlns=\"urn:schemas-upnp-org:service-1-0\"><specVersion><major>1</major><minor>0</minor></specVersion><actionList/><serviceStateTable/></scpd>";
+          else if (methodLine.find("GET /broken.xml ") == 0)
             body = "<scpd><actionList><action><name>MustNotExpose</name></action></actionList>";
           else if (methodLine.find("GET /device/services/working.xml?v=x%2Fy ") == 0) {
             resolvedServiceGets++;
@@ -81,7 +92,7 @@ struct FetchServer {
         } else {
           recv(client, request, sizeof(request), MSG_DONTWAIT);
         }
-        std::string response = "HTTP/1.1 200 OK\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
+        std::string response = "HTTP/1.1 " + status + "\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
 #ifdef MSG_NOSIGNAL
         send(client, response.data(), response.size(), MSG_NOSIGNAL);
 #else
@@ -291,6 +302,33 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchCooperativeCancellationAndRetry)
 }
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
+BOOST_AUTO_TEST_CASE(ServiceReportsLastSCPDFetchWithoutChangingParsing)
+{
+  FetchServer server(true);
+  server.release();
+  auto service = mupnp_service_new();
+  BOOST_REQUIRE(service);
+  BOOST_CHECK_EQUAL(mupnp_service_getscpdfetchresult(service).outcome, MUPNP_SCPD_FETCH_NOT_ATTEMPTED);
+  BOOST_CHECK(!mupnp_service_parsedescriptionurl(service, nullptr));
+  BOOST_CHECK_EQUAL(mupnp_service_getscpdfetchresult(service).outcome, MUPNP_SCPD_FETCH_UNAVAILABLE_URL);
+  struct Case { const char* target; mUpnpScpdFetchOutcome outcome; int status; bool parsed; };
+  for (auto test : { Case{"/missing-scpd.xml", MUPNP_SCPD_FETCH_HTTP_FAILURE, 404, false},
+                     Case{"/broken.xml", MUPNP_SCPD_FETCH_PARSE_FAILURE, 200, false},
+                     Case{"/incomplete-scpd.xml", MUPNP_SCPD_FETCH_TRANSPORT_FAILURE, 0, false},
+                     Case{"/empty-scpd.xml", MUPNP_SCPD_FETCH_PARSED, 200, true} }) {
+    auto url = mupnp_net_uri_resolvereference(server.url(test.target).c_str(), nullptr);
+    BOOST_REQUIRE(url);
+    BOOST_CHECK_EQUAL(mupnp_service_parsedescriptionurl(service, url), test.parsed);
+    mupnp_net_url_delete(url);
+    auto result = mupnp_service_getscpdfetchresult(service);
+    BOOST_CHECK_EQUAL(result.outcome, test.outcome);
+    BOOST_CHECK_EQUAL(result.httpStatus, test.status);
+    BOOST_CHECK(!mupnp_service_getactions(service));
+  }
+  BOOST_CHECK_EQUAL(server.requests.load(), 4);
+  mupnp_service_delete(service);
+}
+
 BOOST_AUTO_TEST_CASE(DiscoveryFetchRetainsDeviceWithOnlyVerifiedSCPDsWhenEnabled)
 {
   FetchServer server(true);
@@ -311,6 +349,10 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchRetainsDeviceWithOnlyVerifiedSCPDsWhenEnabled
   auto working = mupnp_device_getservicebytype(device, "urn:example:test:service:Working:1");
   BOOST_REQUIRE(broken);
   BOOST_REQUIRE(working);
+  BOOST_CHECK_EQUAL(mupnp_service_getscpdfetchresult(broken).outcome, MUPNP_SCPD_FETCH_PARSE_FAILURE);
+  BOOST_CHECK_EQUAL(mupnp_service_getscpdfetchresult(broken).httpStatus, 200);
+  BOOST_CHECK_EQUAL(mupnp_service_getscpdfetchresult(working).outcome, MUPNP_SCPD_FETCH_PARSED);
+
   BOOST_CHECK(!mupnp_service_getscpdnode(broken));
   BOOST_CHECK(!mupnp_service_getactionbyname(broken, "MustNotExpose"));
   BOOST_CHECK(mupnp_service_getactionbyname(working, "GetExample"));

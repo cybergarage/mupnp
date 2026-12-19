@@ -52,6 +52,7 @@ mUpnpService* mupnp_service_new(void)
   if (NULL != service) {
     mupnp_list_node_init((mUpnpList*)service);
 
+    service->scpdFetchResult = (mUpnpScpdFetchResult) { MUPNP_SCPD_FETCH_NOT_ATTEMPTED, 0 };
     service->scpdNodeList = NULL;
     service->serviceNode = NULL;
 
@@ -239,6 +240,26 @@ bool mupnp_service_parsedescription(mUpnpService* service, const char* desciptio
  * mupnp_service_parsedescriptionurl
  ****************************************/
 
+mUpnpScpdFetchResult mupnp_service_getscpdfetchresult(mUpnpService* service)
+{
+  mUpnpScpdFetchResult result = { MUPNP_SCPD_FETCH_NOT_ATTEMPTED, 0 };
+  if (service) {
+    mupnp_service_lock(service);
+    result = service->scpdFetchResult;
+    mupnp_service_unlock(service);
+  }
+  return result;
+}
+
+void mupnp_service_setscpdfetchresult(mUpnpService* service, mUpnpScpdFetchResult result)
+{
+  if (service) {
+    mupnp_service_lock(service);
+    service->scpdFetchResult = result;
+    mupnp_service_unlock(service);
+  }
+}
+
 bool mupnp_service_parsedescriptionurl(mUpnpService* service, mUpnpNetURL* url)
 {
   char* host;
@@ -249,11 +270,15 @@ bool mupnp_service_parsedescriptionurl(mUpnpService* service, mUpnpNetURL* url)
   char* content;
   size_t contentLen;
   bool parseSuccess;
+  bool received = false;
+  mUpnpScpdFetchResult result = { MUPNP_SCPD_FETCH_UNAVAILABLE_URL, 0 };
 
   mupnp_log_debug_l4("Entering...\n");
 
-  if (!url || mupnp_net_url_ishttpprotocol(url) == false)
+  if (!url || mupnp_net_url_ishttpprotocol(url) == false) {
+    mupnp_service_setscpdfetchresult(service, result);
     return false;
+  }
 
   host = mupnp_net_url_gethost(url);
   port = mupnp_net_url_getport(url);
@@ -268,11 +293,15 @@ bool mupnp_service_parsedescriptionurl(mUpnpService* service, mUpnpNetURL* url)
   mupnp_http_request_setmethod(httpReq, MUPNP_HTTP_GET);
   mupnp_http_request_seturi(httpReq, request);
   mupnp_http_request_setcontentlength(httpReq, 0);
-  httpRes = mupnp_http_request_post(httpReq, host, port);
+  /* Same backend and request behavior; capture whether a response completed. */
+  httpRes = mupnp_http_request_postonce(httpReq, host, port, &received);
+  result.httpStatus = received ? mupnp_http_response_getstatuscode(httpRes) : 0;
+  result.outcome = received ? MUPNP_SCPD_FETCH_HTTP_FAILURE : MUPNP_SCPD_FETCH_TRANSPORT_FAILURE;
 
   /*statusCode = mupnp_http_response_getstatuscode(httpRes);
           if (statusCode != MUPNP_HTTP_STATUS_OK) {*/
   if (!mupnp_http_response_issuccessful(httpRes)) {
+    mupnp_service_setscpdfetchresult(service, result);
     mupnp_http_request_delete(httpReq);
     return false;
   }
@@ -281,6 +310,9 @@ bool mupnp_service_parsedescriptionurl(mUpnpService* service, mUpnpNetURL* url)
   contentLen = mupnp_http_response_getcontentlength(httpRes);
 
   parseSuccess = mupnp_service_parsedescription(service, content, contentLen);
+  if (received)
+    result.outcome = parseSuccess ? MUPNP_SCPD_FETCH_PARSED : MUPNP_SCPD_FETCH_PARSE_FAILURE;
+  mupnp_service_setscpdfetchresult(service, result);
 
   mupnp_http_request_delete(httpReq);
 

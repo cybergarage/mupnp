@@ -34,6 +34,24 @@ static NSData* cg_upnp_service_description_bytes(NSString* xmlDesc)
 
 @implementation CGUpnpService
 
+- (CGUpnpSCPDFetchOutcome)scpdFetchOutcome
+{
+  switch (mupnp_service_getscpdfetchresult(cObject).outcome) {
+  case MUPNP_SCPD_FETCH_UNAVAILABLE_URL: return CGUpnpSCPDFetchOutcomeUnavailableURL;
+  case MUPNP_SCPD_FETCH_TRANSPORT_FAILURE: return CGUpnpSCPDFetchOutcomeTransportFailure;
+  case MUPNP_SCPD_FETCH_HTTP_FAILURE: return CGUpnpSCPDFetchOutcomeHttpFailure;
+  case MUPNP_SCPD_FETCH_PARSE_FAILURE: return CGUpnpSCPDFetchOutcomeParseFailure;
+  case MUPNP_SCPD_FETCH_PARSED: return CGUpnpSCPDFetchOutcomeParsed;
+  default: return CGUpnpSCPDFetchOutcomeNotAttempted;
+  }
+}
+
+- (int)scpdHTTPStatus
+{
+  return mupnp_service_getscpdfetchresult(cObject).httpStatus;
+}
+
+
 @synthesize cObject;
 @synthesize cObjectOwner;
 
