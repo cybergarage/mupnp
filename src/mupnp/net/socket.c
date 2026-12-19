@@ -23,6 +23,8 @@
 
 #include <mupnp/util/log.h>
 
+#include "../ssdp/diagnostics_internal.h"
+
 #if defined(MUPNP_USE_OPENSSL)
 #include <openssl/err.h>
 #endif
@@ -137,7 +139,7 @@ static bool mupnp_socket_nonblocking(mUpnpSocket* sock)
  * timeout bounds the syscall too; restore the caller's option immediately.
  * Read and write options are independent, so a UDP sender does not change a
  * simultaneous receiver's descriptor flags or receive timeout. */
-static ssize_t mupnp_socket_transfer(mUpnpSocket* sock, void* buffer, size_t length, bool writing, struct sockaddr* address, socklen_t* addressLength)
+static ssize_t mupnp_socket_transfer(mUpnpSocket* sock, void* buffer, size_t length, bool writing, struct sockaddr* address, socklen_t* addressLength, mUpnpSsdpSendCounters* counters)
 {
   struct timeval original;
   int option = writing ? SO_SNDTIMEO : SO_RCVTIMEO;
@@ -161,6 +163,8 @@ static ssize_t mupnp_socket_transfer(mUpnpSocket* sock, void* buffer, size_t len
     result = address ? recvfrom(sock->id, buffer, length, MSG_DONTWAIT, address, addressLength)
                      : recv(sock->id, buffer, length, MSG_DONTWAIT);
   int error = errno;
+  if (writing && address)
+    mupnp_ssdp_diagnostic_send_result(counters, result, length);
   if (bounded && setsockopt(sock->id, SOL_SOCKET, option, &original, sizeof(original)) != 0)
     return -1;
   errno = error;
@@ -1218,7 +1222,7 @@ ssize_t mupnp_socket_read(mUpnpSocket* sock, char* buffer, size_t bufferLen)
     if (!nonblocking && !mupnp_socket_waitready(sock, false, deadline))
       return -1;
 #if defined(MUPNP_SOCKET_POSIX_COOPERATIVE)
-    recvLen = mupnp_socket_transfer(sock, buffer, bufferLen, false, NULL, NULL);
+    recvLen = mupnp_socket_transfer(sock, buffer, bufferLen, false, NULL, NULL, NULL);
 #else
     recvLen = recv(sock->id, buffer, bufferLen, MUPNP_SOCKET_IO_FLAGS);
 #endif
@@ -1290,7 +1294,7 @@ size_t mupnp_socket_write(mUpnpSocket* sock, const char* cmd, size_t cmdLen)
       if (!nonblocking && !mupnp_socket_waitready(sock, true, deadline))
         return 0;
 #if defined(MUPNP_SOCKET_POSIX_COOPERATIVE)
-      nSent = mupnp_socket_transfer(sock, (void*)(cmd + cmdPos), cmdLen, true, NULL, NULL);
+      nSent = mupnp_socket_transfer(sock, (void*)(cmd + cmdPos), cmdLen, true, NULL, NULL, NULL);
 #else
       nSent = send(sock->id, cmd + cmdPos, cmdLen, MUPNP_SOCKET_IO_FLAGS);
 #endif
@@ -1409,6 +1413,13 @@ size_t mupnp_socket_skip(mUpnpSocket* sock, size_t skipLen)
 
 size_t mupnp_socket_sendto(mUpnpSocket* sock, const char* addr, int port, const char* data, size_t dataLen)
 {
+  return mupnp_socket_sendto_observed(sock, addr, port, data, dataLen, NULL);
+}
+
+size_t mupnp_socket_sendto_observed(mUpnpSocket* sock, const char* addr, int port,
+    const char* data, size_t dataLen, mUpnpSsdpSendCounters* counters)
+{
+  (void)counters; /* Legacy non-sendto backends do not expose these counts. */
 #if defined(BTRON) || defined(TENGINE)
   struct sockaddr_in sockaddr;
 #elif defined(ITRON)
@@ -1476,13 +1487,15 @@ size_t mupnp_socket_sendto(mUpnpSocket* sock, const char* addr, int port, const 
         break;
 #if defined(MUPNP_SOCKET_POSIX_COOPERATIVE)
       socklen_t length = (socklen_t)addrInfo->ai_addrlen;
-      sentLen = mupnp_socket_transfer(sock, (void*)data, dataLen, true, addrInfo->ai_addr, &length);
+      sentLen = mupnp_socket_transfer(sock, (void*)data, dataLen, true, addrInfo->ai_addr, &length, counters);
 #else
       sentLen = sendto(sock->id, data, dataLen, MUPNP_SOCKET_IO_FLAGS, addrInfo->ai_addr, addrInfo->ai_addrlen);
+    mupnp_ssdp_diagnostic_send_result(counters, sentLen, dataLen);
 #endif
     } while (!nonblocking && sentLen < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR));
 #else
     sentLen = sendto(sock->id, data, dataLen, 0, addrInfo->ai_addr, addrInfo->ai_addrlen);
+    mupnp_ssdp_diagnostic_send_result(counters, sentLen, dataLen);
 #endif
   }
   freeaddrinfo(addrInfo);
@@ -1540,7 +1553,7 @@ ssize_t mupnp_socket_recv(mUpnpSocket* sock, mUpnpDatagramPacket* dgmPkt)
       return -1;
     fromLen = sizeof(from);
 #if defined(MUPNP_SOCKET_POSIX_COOPERATIVE)
-    recvLen = mupnp_socket_transfer(sock, recvBuf, sizeof(recvBuf) - 1, false, (struct sockaddr*)&from, &fromLen);
+    recvLen = mupnp_socket_transfer(sock, recvBuf, sizeof(recvBuf) - 1, false, (struct sockaddr*)&from, &fromLen, NULL);
 #else
     recvLen = recvfrom(sock->id, recvBuf, sizeof(recvBuf) - 1, MUPNP_SOCKET_IO_FLAGS, (struct sockaddr*)&from, &fromLen);
 #endif

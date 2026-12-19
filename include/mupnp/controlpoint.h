@@ -120,6 +120,16 @@ typedef struct _mUpnpControlPoint {
   uint64_t diagnosticScan;
   bool stopping;
   bool retainDeviceOnSCPDFailure;
+
+  /* Native SSDP diagnostic counters and listener state, protected by mutex. */
+  unsigned diagnosticListenerWorkers;
+  unsigned diagnosticListenerState;
+  unsigned diagnosticSearchCalls;
+  unsigned diagnosticSearchesInFlight;
+  unsigned diagnosticSendsAttempted;
+  unsigned diagnosticSendsSucceeded;
+  unsigned diagnosticSendsFailed;
+  unsigned diagnosticResponsesObserved;
 } mUpnpControlPoint;
 
 typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* udn, mUpnpDeviceStatus status);

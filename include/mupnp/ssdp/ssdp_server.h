@@ -64,6 +64,7 @@ typedef struct _mUpnpSSDPResponseServer {
   mUpnpThread* recvThread;
   MUPNP_SSDP_RESPONSE_LISTNER listener;
   void* userData;
+  void (*diagnosticObserver)(void*, int);
 } mUpnpSSDPResponseServer, mUpnpSSDPResponseServerList;
 
 /****************************************

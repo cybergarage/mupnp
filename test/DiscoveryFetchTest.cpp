@@ -6,6 +6,7 @@
 #include <vector>
 #if !defined(WIN32)
 #include <arpa/inet.h>
+#include "../src/mupnp/ssdp/diagnostics_internal.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -480,6 +481,76 @@ BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
   BOOST_CHECK_EQUAL(capture.released, 1);
   mupnp_log_debug("%d", ++evaluated);
   BOOST_CHECK_EQUAL(evaluated, 1);
+}
+
+BOOST_AUTO_TEST_CASE(SsdpTransportSummaryClosesOnlyCurrentScan)
+{
+  LogCapture capture;
+  LogRegistrationCleanup cleanup;
+  auto cp = mupnp_controlpoint_new();
+  BOOST_REQUIRE(cp);
+  BOOST_REQUIRE_EQUAL(capture.install(SEV_INFO, true), 1);
+  const auto old = mupnp_controlpoint_begindiagnosticscan(cp);
+  const auto active = mupnp_controlpoint_begindiagnosticscan(cp);
+  mupnp_controlpoint_enddiagnosticscan(cp, old);
+  BOOST_CHECK(capture.lines.empty());
+
+  // Empty response-server list: user requested a search but it cannot send.
+  mupnp_controlpoint_search(cp, "ssdp:all");
+  mupnp_controlpoint_enddiagnosticscan(cp, active);
+  mupnp_controlpoint_enddiagnosticscan(cp, active);
+  BOOST_REQUIRE_EQUAL(capture.lines.size(), 1u);
+  const auto& summary = capture.lines.front();
+  BOOST_CHECK(summary.find(R"("event":"ssdp_transport_summary")") != std::string::npos);
+  BOOST_CHECK(summary.find(R"("scan":)" + std::to_string(active)) != std::string::npos);
+  BOOST_CHECK(summary.find(R"("scope":)" + std::to_string(mupnp_controlpoint_getdiagnosticscope(cp))) != std::string::npos);
+  BOOST_CHECK(summary.find(R"("listener_state":"not_started")") != std::string::npos);
+  BOOST_CHECK(summary.find(R"("search_calls":1)") != std::string::npos);
+  BOOST_CHECK(summary.find(R"("send_attempted":0)") != std::string::npos);
+  BOOST_CHECK(summary.find(R"("responses_observed":0)") != std::string::npos);
+  BOOST_CHECK(summary.find("ssdp:all") == std::string::npos);
+  mupnp_controlpoint_delete(cp);
+}
+
+BOOST_AUTO_TEST_CASE(SsdpTransportCountsLoopbackSocketOperations)
+{
+  auto* receiver = mupnp_httpu_socket_new();
+  BOOST_REQUIRE(receiver);
+  const char loopback[] = "127.0.0.1";
+  const int receiverFd = socket(AF_INET, SOCK_DGRAM, 0);
+  BOOST_REQUIRE(receiverFd >= 0);
+  mupnp_socket_setid(receiver, receiverFd);
+  BOOST_REQUIRE_EQUAL(mupnp_socket_getid(receiver), receiverFd);
+  sockaddr_in address {};
+  address.sin_family = AF_INET;
+  address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+  BOOST_REQUIRE(bind(receiverFd, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == 0);
+  socklen_t addressSize = sizeof(address);
+  BOOST_REQUIRE(getsockname(receiverFd, reinterpret_cast<sockaddr*>(&address), &addressSize) == 0);
+
+  auto* sender = mupnp_httpu_socket_new();
+  BOOST_REQUIRE(sender);
+  const char body[] = "HTTP/1.1 200 OK\r\nST: upnp:rootdevice\r\n\r\n";
+  mUpnpSsdpSendCounters counts {};
+  BOOST_CHECK_EQUAL(mupnp_socket_sendto_observed(sender, loopback, ntohs(address.sin_port), nullptr, 0, &counts), 0u);
+  BOOST_CHECK_EQUAL(counts.attempted, 0u);
+  BOOST_REQUIRE_EQUAL(mupnp_socket_sendto_observed(sender, loopback, ntohs(address.sin_port), body, sizeof(body) - 1, &counts), sizeof(body) - 1);
+  BOOST_CHECK_EQUAL(counts.attempted, 1u);
+  BOOST_CHECK_EQUAL(counts.succeeded, 1u);
+  BOOST_CHECK_EQUAL(counts.failed, 0u);
+
+  auto* packet = mupnp_ssdp_packet_new();
+  BOOST_REQUIRE(packet);
+  unsigned datagrams = 0;
+  auto observer = [](void* context, int kind) {
+    if (kind == MUPNP_SSDP_DIAGNOSTIC_DATAGRAM)
+      ++*static_cast<unsigned*>(context);
+  };
+  BOOST_CHECK_EQUAL(mupnp_httpu_socket_recv_observed(receiver, packet, observer, &datagrams), sizeof(body) - 1);
+  BOOST_CHECK_EQUAL(datagrams, 1u);
+  mupnp_ssdp_packet_delete(packet);
+  mupnp_httpu_socket_delete(sender);
+  mupnp_httpu_socket_delete(receiver);
 }
 
 BOOST_AUTO_TEST_CASE(DiscoveryJSONLRedactsAndCorrelatesScan)

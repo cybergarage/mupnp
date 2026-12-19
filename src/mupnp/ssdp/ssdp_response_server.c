@@ -13,6 +13,8 @@
 #include <mupnp/ssdp/ssdp_server.h>
 #include <mupnp/util/log.h>
 
+#include "diagnostics_internal.h"
+
 /****************************************
  * MUPNP_NOUSE_CONTROLPOINT (Begin)
  ****************************************/
@@ -36,6 +38,7 @@ mUpnpSSDPResponseServer* mupnp_ssdpresponse_server_new(void)
 
     server->httpuSock = NULL;
     server->recvThread = NULL;
+    server->diagnosticObserver = NULL;
 
     mupnp_ssdpresponse_server_setlistener(server, NULL);
     mupnp_ssdpresponse_server_setuserdata(server, NULL);
@@ -140,15 +143,20 @@ static void mupnp_ssdpresponse_server_thread(mUpnpThread* thread)
 
   server = (mUpnpSSDPResponseServer*)mupnp_thread_getuserdata(thread);
   userData = mupnp_ssdpresponse_server_getuserdata(server);
+  mUpnpSsdpDiagnosticObserver observer = server->diagnosticObserver;
 
-  if (mupnp_ssdpresponse_server_isopened(server) == false)
+  ssdpPkt = mupnp_ssdpresponse_server_isopened(server) ? mupnp_ssdp_packet_new() : NULL;
+  if (!ssdpPkt) {
+    if (observer)
+      observer(userData, MUPNP_SSDP_DIAGNOSTIC_START_FAILURE);
     return;
-
-  ssdpPkt = mupnp_ssdp_packet_new();
+  }
   mupnp_ssdp_packet_setuserdata(ssdpPkt, userData);
+  if (observer)
+    observer(userData, MUPNP_SSDP_DIAGNOSTIC_READY);
 
   while (mupnp_thread_isrunnable(thread) == true) {
-    ssize_t received = mupnp_httpu_socket_recv(server->httpuSock, ssdpPkt);
+    ssize_t received = mupnp_httpu_socket_recv_observed(server->httpuSock, ssdpPkt, observer, userData);
     if (received < 0)
       break;
     if (received == 0)
@@ -160,6 +168,8 @@ static void mupnp_ssdpresponse_server_thread(mUpnpThread* thread)
     mupnp_ssdp_packet_clear(ssdpPkt);
   }
 
+  if (observer)
+    observer(userData, MUPNP_SSDP_DIAGNOSTIC_EXIT);
   mupnp_ssdp_packet_delete(ssdpPkt);
 
   mupnp_log_debug_l4("Leaving...\n");
@@ -217,6 +227,12 @@ bool mupnp_ssdpresponse_server_stop(mUpnpSSDPResponseServer* server)
 
 bool mupnp_ssdpresponse_server_post(mUpnpSSDPResponseServer* server, mUpnpSSDPRequest* ssdpReq)
 {
+  return mupnp_ssdpresponse_server_post_observed(server, ssdpReq, NULL);
+}
+
+bool mupnp_ssdpresponse_server_post_observed(mUpnpSSDPResponseServer* server,
+    mUpnpSSDPRequest* ssdpReq, mUpnpSsdpSendCounters* counters)
+{
   mUpnpHttpUSocket* httpuSock;
   char* ifAddr;
   const char* ssdpAddr;
@@ -234,7 +250,8 @@ bool mupnp_ssdpresponse_server_post(mUpnpSSDPResponseServer* server, mUpnpSSDPRe
   ssdpMsg = mupnp_string_new();
   mupnp_ssdprequest_tostring(ssdpReq, ssdpMsg);
 
-  sentLen = mupnp_socket_sendto(httpuSock, ssdpAddr, MUPNP_SSDP_PORT, mupnp_string_getvalue(ssdpMsg), mupnp_string_length(ssdpMsg));
+  sentLen = mupnp_socket_sendto_observed(httpuSock, ssdpAddr, MUPNP_SSDP_PORT,
+      mupnp_string_getvalue(ssdpMsg), mupnp_string_length(ssdpMsg), counters);
   mupnp_string_delete(ssdpMsg);
 
   mupnp_log_debug_l4("Leaving...\n");

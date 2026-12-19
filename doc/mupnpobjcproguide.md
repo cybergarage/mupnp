@@ -172,3 +172,18 @@ keeps its starting scope and scan id through delayed HTTP and terminal
 outcomes. Zero scan means no explicit scope began. There are no extra
 requests; incomplete transports have no HTTP status, and records contain
 no IPs, URLs, payloads, names, or identifiers from devices.
+
+For the active scan only, `endDiagnosticScan` also emits one
+`ssdp_transport_summary` synchronously, with `candidate:0` and no
+candidate outcome. Keep the handler and scan filter active until the call
+returns. `search_calls` counts explicit searches, not automatic interface
+refreshes. Available `send_attempted`, `send_succeeded`, and `send_failed`
+counters refer to native send operations, including retries; acceptance
+by the operating system is not proof of an on-wire datagram. The send
+counters can be absent on unsupported backends or when collection ends
+mid-search. `responses_observed` counts positive-length receives on this
+controller's response sockets before SSDP parsing, not distinct devices
+or confirmed replies to a particular search. `listener_state` reports
+`ready` when at least one worker entered receive, or `failed`,
+`not_started`, or `unknown`. If no controller exists or the summary is
+missing, transport evidence is unavailable, not zero.
