@@ -1,3 +1,16 @@
+2026-12-20 Satoshi Konno <skonno@cybergarage.org>
+	* 3.2.0
+	* Discovery (PRs #66, #68, #70 and #73)
+	  - Native POSIX control points separate SSDP receipt from description/SCPD HTTP work, with up to two workers and a bounded queue. Duplicate advertisements coalesce; obsolete fetches cannot publish after byebye, a newer LOCATION, or stop. Cached announcements can refresh a current LOCATION without canceling an alternate already being fetched.
+	  - The legacy Windows, ESP-IDF and libcurl discovery paths keep synchronous fetching. POSIX socket waits shut down cooperatively; system DNS lookup can still delay completion.
+	  - Resolve SCPD, control and event URLs relative to the description using RFC 3986. Optional discovery policy retains devices whose optional service descriptions are unavailable; passive SCPD fetch metadata distinguishes HTTP status, transport and parse failures from success with no actions.
+	* Logging and discovery diagnosis (PRs #71, #72 and #73)
+	  - Runtime severity selection and JSON Lines handlers for stdout, stderr, files and client callbacks; debug logging no longer requires compile-time switches. No registered handler means no output.
+	  - Opt-in, share-safe scan-scoped diagnostics report SSDP listener/send/receive outcomes, distinguish NOTIFY from search responses, and correlate description, SCPD and registration outcomes without wire identifiers or addresses. Successful socket sends are not proof of delivery.
+	* AV and Objective-C (PRs #65 and #69)
+	  - Add the C MediaRenderer service foundation and iOS wrapper, plus Objective-C constants for standard SSDP and UPnP AV vocabulary.
+	* Compatibility: rebuild consumers against the updated headers and native library because the public control-point struct has gained fields. The injected C add call remains synchronous. This release does not imply additional physical-device or ESP32 hardware validation.
+
 2026-10-19 Satoshi Konno <skonno@cybergarage.org>
 	* 3.1.4
 	* Control point description-fetch lifecycle (PR #59)

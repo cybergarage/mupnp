@@ -20,7 +20,7 @@ extern "C" {
  * Define
  ****************************************/
 
-#define MUPNP_VER "3.1.4"
+#define MUPNP_VER "3.2.0"
 
 #ifdef __cplusplus
 } /* extern C */
