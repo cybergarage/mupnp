@@ -12,6 +12,8 @@
 #include <mupnp/event/event.h>
 #include <mupnp/util/log.h>
 
+#include "../util/list_internal.h"
+
 #include <string.h>
 
 /**
@@ -92,7 +94,7 @@ void mupnp_eventlistenerlist_add(mUpnpEventListenerList* eventListenerList, MUPN
 
   mupnp_log_debug_l4("Entering...\n");
 
-  if (listener == NULL)
+  if (!listener || !mupnp_list_header_is_ready((mUpnpList*)eventListenerList))
     return;
 
   listNode = (mUpnpEventListenerList*)malloc(sizeof(mUpnpEventListenerList));
@@ -101,7 +103,8 @@ void mupnp_eventlistenerlist_add(mUpnpEventListenerList* eventListenerList, MUPN
     memset(listNode, 0, sizeof(mUpnpEventListenerList));
     listNode->listener = listener;
     mupnp_list_node_init((mUpnpList*)listNode);
-    mupnp_list_add((mUpnpList*)eventListenerList, (mUpnpList*)listNode);
+    if (!mupnp_list_append_detached((mUpnpList*)eventListenerList, (mUpnpList*)listNode))
+      free(listNode);
   }
   else
     mupnp_log_debug_s("Memory allocation failure!\n");

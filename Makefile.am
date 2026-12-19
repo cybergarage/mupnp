@@ -35,6 +35,7 @@ EXTRA_DIST = config/coverage.mk \
 	examples/upnpavchk/CMakeLists.txt \
 	examples/upnpavchk/upnpavchk.c \
 	src/mupnp/std/av/renderer_internal.h \
+	src/mupnp/util/list_internal.h \
 	src/mupnp/std/av/cmediarenderer.c \
 	std/av/renderer/README.md \
 	test/platform-smoke.c.in \

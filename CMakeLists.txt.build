@@ -91,6 +91,22 @@ endif(MSVC)
 
 include_directories(include)
 add_library(MUPNP STATIC ${MUPNP_SRCS})
+include(CheckCSourceCompiles)
+check_c_source_compiles([=[
+#ifndef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#endif
+#include <stdio.h>
+int main(void)
+{
+  FILE *file = NULL;
+  int (*open_file)(FILE **, const char *, const char *) = &fopen_s;
+  return open_file(&file, "conftest", "r");
+}
+]=] MUPNP_HAVE_FOPEN_S FAIL_REGEX "incompatible pointer|different types|C4028|C4047|C4113")
+if(MUPNP_HAVE_FOPEN_S)
+  target_compile_definitions(MUPNP PRIVATE HAVE_FOPEN_S=1)
+endif()
 if(WIN32)
   target_link_libraries(MUPNP PUBLIC ws2_32 iphlpapi rpcrt4)
 endif()

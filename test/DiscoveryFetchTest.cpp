@@ -1,17 +1,31 @@
 /* Deterministic loopback-only SSDP description-fetch regressions. */
 #include "TestDevice.h"
 #include <boost/test/unit_test.hpp>
+#include <mupnp/util/log.h>
+#include <cstdio>
+#include <vector>
 #if !defined(WIN32)
 #include <arpa/inet.h>
+#include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <future>
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
+#include <fcntl.h>
+#include <fstream>
+#include <iterator>
+#include <system_error>
 #include <mutex>
 #include <poll.h>
 #include <string>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <thread>
+#include <utility>
 #include <unistd.h>
 
 namespace {
@@ -46,8 +60,8 @@ struct FetchServer {
         int client = accept(socketFd, nullptr, nullptr);
         if (client < 0)
           continue;
-        int noSignal = 1;
 #ifdef SO_NOSIGPIPE
+        const int noSignal = 1;
         setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, sizeof(noSignal));
 #endif
         requests++;
@@ -55,14 +69,14 @@ struct FetchServer {
           std::unique_lock<std::mutex> lock(mutex);
           cond.wait(lock, [this] { return released || stopped; });
         }
-        char request[4096];
+        std::array<char, 4096> request {};
         std::string body(description);
         std::string status = "200 OK";
         if (scpdFixture) {
           timeval timeout { 1, 0 };
           setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-          auto n = recv(client, request, sizeof(request), 0);
-          auto methodLine = n > 0 ? std::string(request, n) : std::string();
+          auto n = recv(client, request.data(), request.size(), 0);
+          auto methodLine = n > 0 ? std::string(request.data(), static_cast<std::size_t>(n)) : std::string();
           if (methodLine.find("GET /incomplete-scpd.xml ") == 0) {
             close(client);
             continue;
@@ -90,7 +104,7 @@ struct FetchServer {
                 "</serviceList>");
           }
         } else {
-          recv(client, request, sizeof(request), MSG_DONTWAIT);
+          recv(client, request.data(), request.size(), MSG_DONTWAIT);
         }
         std::string response = "HTTP/1.1 " + status + "\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
 #ifdef MSG_NOSIGNAL
@@ -117,6 +131,46 @@ struct FetchServer {
   }
   std::string url(const char* path = "/description.xml") { return "http://127.0.0.1:" + std::to_string(port) + path; }
 };
+// The gate must open before joining on exceptional exits, including when
+// a test assertion unwinds before the test explicitly releases the server.
+template <typename Result>
+class FetchTask {
+  FetchServer& gate;
+  std::future<Result> completion;
+  std::thread worker;
+
+public:
+  template <typename Callback>
+  FetchTask(FetchServer& gate, Callback callback)
+      : gate(gate)
+  {
+    std::packaged_task<Result()> task(std::move(callback));
+    completion = task.get_future();
+    worker = std::thread(std::move(task));
+  }
+
+  ~FetchTask() noexcept
+  {
+    if (worker.joinable()) {
+      gate.release();
+      worker.join();
+    }
+  }
+
+  template <typename Rep, typename Period>
+  std::future_status wait_for(const std::chrono::duration<Rep, Period>& duration) const
+  {
+    return completion.wait_for(duration);
+  }
+
+  Result get()
+  {
+    completion.wait();
+    worker.join();
+    return completion.get();
+  }
+};
+
 struct FetchPacket {
   mUpnpSSDPPacket* packet = mupnp_ssdp_packet_new();
   FetchPacket(const std::string& url, const char* udn = "uuid:fetch-root")
@@ -140,9 +194,9 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchDoesNotLockCacheAndDeduplicates)
   FetchServer server;
   auto cp = mupnp_controlpoint_new();
   FetchPacket packet(server.url());
-  auto fetch = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
+  FetchTask<void> fetch(server, [cp, &packet] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
   waitForRequest(server);
-  auto cacheRead = std::async(std::launch::async, [&] {
+  FetchTask<int> cacheRead(server, [cp] {
     mupnp_controlpoint_lock(cp);
     int count = mupnp_controlpoint_getndevices(cp);
     mupnp_controlpoint_unlock(cp);
@@ -170,7 +224,7 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchByebyeDiscardsPendingCandidate)
   FetchServer server;
   auto cp = mupnp_controlpoint_new();
   FetchPacket packet(server.url());
-  auto fetch = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
+  FetchTask<void> fetch(server, [cp, &packet] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
   waitForRequest(server);
   mupnp_controlpoint_removedevicebyssdppacket(cp, packet.packet);
   server.release();
@@ -186,9 +240,9 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchStopJoinsAndRejectsPublication)
   FetchServer server;
   auto cp = mupnp_controlpoint_new();
   FetchPacket packet(server.url());
-  auto fetch = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
+  FetchTask<void> fetch(server, [cp, &packet] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
   waitForRequest(server);
-  auto stop = std::async(std::launch::async, [&] { mupnp_controlpoint_stop(cp); });
+  FetchTask<void> stop(server, [cp] { mupnp_controlpoint_stop(cp); });
   BOOST_CHECK(stop.wait_for(std::chrono::milliseconds(100)) == std::future_status::timeout);
   server.release();
   fetch.get();
@@ -209,9 +263,9 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchAlternateLocationPreservesOwnedTree)
   mupnp_controlpoint_adddevice(cp, cached);
   auto child = mupnp_controlpoint_getdevicebyudn(cp, "uuid:fetch-child");
   FetchPacket alternate(server.url(), "uuid:fetch-child");
-  auto fetch = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, alternate.packet); });
+  FetchTask<void> fetch(server, [cp, &alternate] { mupnp_controlpoint_adddevicebyssdppacket(cp, alternate.packet); });
   waitForRequest(server);
-  auto read = std::async(std::launch::async, [&] {
+  FetchTask<bool> read(server, [cp, cached] {
     mupnp_controlpoint_lock(cp);
     bool retained = mupnp_controlpoint_getdevicebyudn(cp, "uuid:fetch-root") == cached;
     mupnp_controlpoint_unlock(cp);
@@ -244,10 +298,10 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchOlderLocationCannotReplaceNewerRoot)
   mupnp_device_setssdppacket(cached, original.packet);
   mupnp_controlpoint_adddevice(cp, cached);
   FetchPacket first(slow.url());
-  auto fetch = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, first.packet); });
+  FetchTask<void> fetch(slow, [cp, &first] { mupnp_controlpoint_adddevicebyssdppacket(cp, first.packet); });
   waitForRequest(slow);
   FetchPacket second(newer.url(), "uuid:fetch-child");
-  auto update = std::async(std::launch::async, [&] { mupnp_controlpoint_adddevicebyssdppacket(cp, second.packet); });
+  FetchTask<void> update(slow, [cp, &second] { mupnp_controlpoint_adddevicebyssdppacket(cp, second.packet); });
   /* Native HTTP can finish the second request while the first stalls. Curl's
      existing persistent-connection mutex serializes HTTP, so release the
      first response after giving the newer reservation time to enter. */
@@ -302,6 +356,176 @@ BOOST_AUTO_TEST_CASE(DiscoveryFetchCooperativeCancellationAndRetry)
 }
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
+namespace {
+class LogFixtureFile {
+public:
+  LogFixtureFile()
+  {
+    // mkdtemp atomically creates a private (0700) directory.
+    if (!mkdtemp(&directory.front()))
+      throw std::system_error(errno, std::generic_category(), "create private JSONL fixture directory");
+    std::memcpy(&filename.front(), directory.data(), directory.size());
+  }
+
+  ~LogFixtureFile()
+  {
+    unlink(filename.c_str());
+    rmdir(directory.c_str());
+  }
+
+  LogFixtureFile(const LogFixtureFile&) = delete;
+  LogFixtureFile& operator=(const LogFixtureFile&) = delete;
+
+  char* path() { return &filename.front(); }
+
+private:
+  static std::string directoryTemplate()
+  {
+    // Use this test's working directory only after checking that other
+    // users cannot replace the per-run directory being created in it.
+    struct stat info {};
+    if (stat(".", &info) != 0 || !S_ISDIR(info.st_mode) || info.st_uid != geteuid()
+        || (info.st_mode & (S_IWGRP | S_IWOTH)) != 0)
+      throw std::system_error(std::make_error_code(std::errc::permission_denied),
+          "JSONL fixture requires a user-owned, non-publicly-writable working directory");
+    return "mupnp-jsonl-XXXXXX";
+  }
+
+  std::string directory = directoryTemplate();
+  std::string filename = directory + "/capture.jsonl";
+};
+
+struct LogRegistrationCleanup {
+  LogRegistrationCleanup() = default;
+  LogRegistrationCleanup(const LogRegistrationCleanup&) = delete;
+  LogRegistrationCleanup& operator=(const LogRegistrationCleanup&) = delete;
+
+  ~LogRegistrationCleanup()
+  {
+    mupnp_log_clear_targets();
+    mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+  }
+};
+
+struct LogCapture {
+  std::vector<std::string> lines;
+  int released = 0;
+  bool clearFromCallback = false;
+  void append(const char* line, std::size_t size)
+  {
+    lines.emplace_back(line, size);
+    if (clearFromCallback) {
+      mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+      BOOST_CHECK_EQUAL(released, 0);
+      mupnp_log_info("nested logger event");
+    }
+  }
+
+  int install(int severity, bool shareSafeOnly)
+  {
+    return mupnp_log_set_jsonl_handler(appendFromC, this, releaseFromC, severity, shareSafeOnly);
+  }
+
+private:
+  // Context is deduced from the C callback signature; the rest of the
+  // fixture works with LogCapture rather than an untyped context pointer.
+  template <typename Context>
+  static void appendFromC(const char* line, std::size_t size, Context* context)
+  {
+    static_cast<LogCapture*>(context)->append(line, size);
+  }
+
+  template <typename Context>
+  static void releaseFromC(Context* context)
+  {
+    static_cast<LogCapture*>(context)->released++;
+  }
+};
+}
+
+BOOST_AUTO_TEST_CASE(LoggerRuntimeJSONLFiltersAndReentrantRemoval)
+{
+  LogCapture capture;
+  int evaluated = 0;
+  mupnp_log_debug("%d", ++evaluated);
+  BOOST_CHECK_EQUAL(evaluated, 0);
+  LogFixtureFile logfile;
+  LogRegistrationCleanup cleanup;
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(logfile.path(), SEV_DEBUG_L1), 1);
+  BOOST_REQUIRE_EQUAL(mupnp_log_add_target(logfile.path(), SEV_DEBUG_L1), 1);
+  BOOST_REQUIRE_EQUAL(capture.install(SEV_DEBUG_L1, false), 1);
+  mupnp_log_info("ineligible");
+  mupnp_log_debug("%d%c%c%c%c", ++evaluated, 10, 34, 255, 0);
+  BOOST_CHECK_EQUAL(evaluated, 1);
+  mupnp_log_clear_targets();
+  std::ifstream file(logfile.path());
+  BOOST_REQUIRE(file.is_open());
+  const std::string contents { std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>() };
+  BOOST_REQUIRE_EQUAL(capture.lines.size(), 1u);
+  BOOST_CHECK_EQUAL(capture.lines[0], contents);
+  BOOST_CHECK(capture.lines[0].find("\\u000a") != std::string::npos);
+  BOOST_CHECK(capture.lines[0].find("\\ufffd") != std::string::npos);
+  BOOST_CHECK(capture.lines[0].find("\\u0000") != std::string::npos);
+
+  std::array<char, 7> standardOut {{ 's', 't', 'd', 'o', 'u', 't', '\0' }};
+  std::array<char, 7> standardError {{ 's', 't', 'd', 'e', 'r', 'r', '\0' }};
+  BOOST_CHECK_EQUAL(mupnp_log_add_target(standardOut.data(), SEV_ERROR), 1);
+  BOOST_CHECK_EQUAL(mupnp_log_add_target(standardError.data(), SEV_WARNING), 1);
+  mupnp_log_clear_targets();
+  BOOST_CHECK_EQUAL(fcntl(STDOUT_FILENO, F_GETFD) >= 0, true);
+  BOOST_CHECK_EQUAL(fcntl(STDERR_FILENO, F_GETFD) >= 0, true);
+
+  capture.clearFromCallback = true;
+  mupnp_log_debug("clear");
+  BOOST_CHECK_EQUAL(capture.released, 1);
+  mupnp_log_debug("%d", ++evaluated);
+  BOOST_CHECK_EQUAL(evaluated, 1);
+}
+
+BOOST_AUTO_TEST_CASE(DiscoveryJSONLRedactsAndCorrelatesScan)
+{
+  LogCapture capture;
+  auto cp = mupnp_controlpoint_new();
+  BOOST_REQUIRE(cp);
+  auto first = mupnp_controlpoint_begindiagnosticscan(cp);
+  BOOST_REQUIRE_EQUAL(capture.install(SEV_ALL, true), 1);
+  mupnp_log_info("private fixture must never enter share-safe diagnostics");
+  FetchServer server;
+  FetchPacket packet(server.url());
+  FetchTask<void> work(server, [cp, &packet] { mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet); });
+  waitForRequest(server);
+  auto second = mupnp_controlpoint_begindiagnosticscan(cp);
+  BOOST_CHECK_NE(first, second);
+  mupnp_controlpoint_enddiagnosticscan(cp, first);
+  server.release();
+  work.get();
+  // Same cached object refreshes without new HTTP on the new scan.
+  mupnp_controlpoint_adddevicebyssdppacket(cp, packet.packet);
+  mupnp_log_set_jsonl_handler(nullptr, nullptr, nullptr, 0, 0);
+  BOOST_CHECK_EQUAL(capture.released, 1);
+  BOOST_REQUIRE_EQUAL(capture.lines.size(), 5u);
+  std::string candidate;
+  for (size_t i = 0; i < capture.lines.size(); ++i) {
+    const auto& record = capture.lines[i];
+    BOOST_CHECK(record.find(R"("scan":)" + std::to_string(i < 3 ? first : second)) != std::string::npos);
+    BOOST_CHECK(record.find(R"("scope":)" + std::to_string(mupnp_controlpoint_getdiagnosticscope(cp))) != std::string::npos);
+    BOOST_CHECK(record.find("127.0.0.1") == std::string::npos);
+    BOOST_CHECK(record.find("fetch-root") == std::string::npos);
+    BOOST_CHECK(record.find("Loopback") == std::string::npos);
+    auto pos = record.find(R"("candidate":)");
+    BOOST_REQUIRE(pos != std::string::npos);
+    auto id = record.substr(pos, record.find(',', pos) - pos);
+    if (i == 0 || i == 3) candidate = id;
+    else BOOST_CHECK_EQUAL(id, candidate);
+  }
+  BOOST_CHECK(capture.lines[0].find("ssdp_ingress") != std::string::npos);
+  BOOST_CHECK(capture.lines[1].find(R"("http_status":200)") != std::string::npos);
+  BOOST_CHECK(capture.lines[2].find(R"("outcome":"registered")") != std::string::npos);
+  BOOST_CHECK(capture.lines[4].find(R"("outcome":"existing")") != std::string::npos);
+  BOOST_CHECK_EQUAL(server.requests.load(), 1);
+  mupnp_controlpoint_delete(cp);
+}
+
 BOOST_AUTO_TEST_CASE(ServiceReportsLastSCPDFetchWithoutChangingParsing)
 {
   FetchServer server(true);
