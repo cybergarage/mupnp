@@ -1,5 +1,6 @@
 var dir_c0435e927889cc2812e8954e5c3d96ba =
 [
+    [ "diagnostics_internal.h", "diagnostics__internal_8h.html", "diagnostics__internal_8h" ],
     [ "httpmu_socket.c", "httpmu__socket_8c.html", "httpmu__socket_8c" ],
     [ "httpu_socket.c", "httpu__socket_8c.html", "httpu__socket_8c" ],
     [ "ssdp.c", "ssdp_8c.html", "ssdp_8c" ],

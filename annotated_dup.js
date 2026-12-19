@@ -62,7 +62,9 @@ var annotated_dup =
     [ "mUPnP4ObjCTests", "interfacemUPnP4ObjCTests.html", null ],
     [ "mUpnpDiscoveryTrace", "structmUpnpDiscoveryTrace.html", "structmUpnpDiscoveryTrace" ],
     [ "mUpnpLogDiscoveryEvent", "structmUpnpLogDiscoveryEvent.html", "structmUpnpLogDiscoveryEvent" ],
+    [ "mUpnpLogSsdpTransportSummary", "structmUpnpLogSsdpTransportSummary.html", "structmUpnpLogSsdpTransportSummary" ],
     [ "mUpnpScpdFetchResult", "structmUpnpScpdFetchResult.html", "structmUpnpScpdFetchResult" ],
+    [ "mUpnpSsdpSendCounters", "structmUpnpSsdpSendCounters.html", "structmUpnpSsdpSendCounters" ],
     [ "MupnpUriReference", "structMupnpUriReference.html", "structMupnpUriReference" ],
     [ "MupnpUriSpan", "structMupnpUriSpan.html", "structMupnpUriSpan" ],
     [ "tm", "structtm.html", "structtm" ]

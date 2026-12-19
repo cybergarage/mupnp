@@ -73,15 +73,18 @@ $(function(){initNavTree('httpu__socket_8c.html',''); initResizable(true); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="ssdp__server_8h.html">mupnp/ssdp/ssdp_server.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="diagnostics__internal_8h.html">diagnostics_internal.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aefcfb3c225eae6b770a5e1d4d5199d0c" id="r_aefcfb3c225eae6b770a5e1d4d5199d0c"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefcfb3c225eae6b770a5e1d4d5199d0c">mupnp_httpu_socket_recv</a> (<a class="el" href="ssdp__server_8h.html#a9e3e603804ae6c78154581fb0a33a731">mUpnpHttpMuSocket</a> *sock, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt)</td></tr>
-<tr class="separator:aefcfb3c225eae6b770a5e1d4d5199d0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ec3b7278ceeda3b8d2f42454b941ae5" id="r_a8ec3b7278ceeda3b8d2f42454b941ae5"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ec3b7278ceeda3b8d2f42454b941ae5">mupnp_httpu_socket_recv</a> (<a class="el" href="ssdp__server_8h.html#a7c34359f09a2e989816db8b6e1ccd291">mUpnpHttpUSocket</a> *sock, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt)</td></tr>
+<tr class="separator:a8ec3b7278ceeda3b8d2f42454b941ae5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cced20f50177414c46f55594ed055dc" id="r_a8cced20f50177414c46f55594ed055dc"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cced20f50177414c46f55594ed055dc">mupnp_httpu_socket_recv_observed</a> (<a class="el" href="ssdp__server_8h.html#a7c34359f09a2e989816db8b6e1ccd291">mUpnpHttpUSocket</a> *sock, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt, <a class="el" href="diagnostics__internal_8h.html#ad4017a621e92126fcec723f7928faa78">mUpnpSsdpDiagnosticObserver</a> observer, void *owner)</td></tr>
+<tr class="separator:a8cced20f50177414c46f55594ed055dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="aefcfb3c225eae6b770a5e1d4d5199d0c" name="aefcfb3c225eae6b770a5e1d4d5199d0c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aefcfb3c225eae6b770a5e1d4d5199d0c">&#9670;&#160;</a></span>mupnp_httpu_socket_recv()</h2>
+<a id="a8ec3b7278ceeda3b8d2f42454b941ae5" name="a8ec3b7278ceeda3b8d2f42454b941ae5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ec3b7278ceeda3b8d2f42454b941ae5">&#9670;&#160;</a></span>mupnp_httpu_socket_recv()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -89,12 +92,43 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">ssize_t mupnp_httpu_socket_recv </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a9e3e603804ae6c78154581fb0a33a731">mUpnpHttpMuSocket</a> *</td>          <td class="paramname"><span class="paramname"><em>sock</em></span>, </td>
+          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a7c34359f09a2e989816db8b6e1ccd291">mUpnpHttpUSocket</a> *</td>          <td class="paramname"><span class="paramname"><em>sock</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpPkt</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8cced20f50177414c46f55594ed055dc" name="a8cced20f50177414c46f55594ed055dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cced20f50177414c46f55594ed055dc">&#9670;&#160;</a></span>mupnp_httpu_socket_recv_observed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ssize_t mupnp_httpu_socket_recv_observed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a7c34359f09a2e989816db8b6e1ccd291">mUpnpHttpUSocket</a> *</td>          <td class="paramname"><span class="paramname"><em>sock</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpPkt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="diagnostics__internal_8h.html#ad4017a621e92126fcec723f7928faa78">mUpnpSsdpDiagnosticObserver</a></td>          <td class="paramname"><span class="paramname"><em>observer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>owner</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

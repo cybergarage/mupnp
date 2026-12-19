@@ -22,6 +22,8 @@ var log_8c =
     [ "mupnp_log_release_handler", "log_8c.html#adcd849a9c395eb0031d1d0e9aeab312c", null ],
     [ "mupnp_log_set_jsonl_handler", "log_8c.html#a43c04eb46869d150bfca905c0cde809c", null ],
     [ "mupnp_log_set_separator", "log_8c.html#a9dd2473a4510103c38f364b8654f822e", null ],
+    [ "mupnp_log_ssdp_listener_state", "log_8c.html#ad1e8a11a6956d0e79a7690c99b9bb15a", null ],
+    [ "mupnp_log_ssdp_transport_summary", "log_8c.html#a6c07120f3b3c6a7df9025b5d44e59873", null ],
     [ "mupnp_log_target_enabled", "log_8c.html#a3a4c4f3f6de64458643eec17095d1f50", null ],
     [ "mupnp_log_utc_time", "log_8c.html#a54c19de47ba08beda92874868924e56c", null ],
     [ "mupnp_log_utc_timestamp", "log_8c.html#a83a5f53cb798f26d9491677eeadea514", null ],

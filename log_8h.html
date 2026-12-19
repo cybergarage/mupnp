@@ -70,6 +70,7 @@ $(function(){initNavTree('log_8h.html',''); initResizable(true); });
 <a href="#nested-classes">Data Structures</a> &#124;
 <a href="#define-members">Macros</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">log.h File Reference</div></div>
 </div><!--header-->
@@ -80,6 +81,8 @@ $(function(){initNavTree('log_8h.html',''); initResizable(true); });
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmUpnpLogSsdpTransportSummary.html">mUpnpLogSsdpTransportSummary</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -148,6 +151,15 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a633faa6e2f15d009c259332b35164065" id="r_a633faa6e2f15d009c259332b35164065"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a633faa6e2f15d009c259332b35164065">mUpnpLogContextRelease</a>) (void *context)</td></tr>
 <tr class="separator:a633faa6e2f15d009c259332b35164065"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a56a5f4dc03c0945b5148a7343cb34e1f" id="r_a56a5f4dc03c0945b5148a7343cb34e1f"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1f">mUpnpLogSsdpListenerState</a> { <a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1fadd2c16cfc257ecb50dfb3530e35d5265">MUPNP_SSDP_LISTENER_NOT_STARTED</a>
+, <a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1fa712989c74626e423ece4ebd6697b4632">MUPNP_SSDP_LISTENER_UNKNOWN</a>
+, <a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1fa07c83963b4566bda97678212ac067a1f">MUPNP_SSDP_LISTENER_FAILED</a>
+, <a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1fa9140d1bba48c1a14ab048348dfe9dace">MUPNP_SSDP_LISTENER_READY</a>
+ }</td></tr>
+<tr class="separator:a56a5f4dc03c0945b5148a7343cb34e1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3b7cd2fe8361b8b08bf0c36449535741" id="r_a3b7cd2fe8361b8b08bf0c36449535741"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a> (int severity, const char *file, int lineN, const char *function, const char *format,...)</td></tr>
@@ -166,6 +178,8 @@ Functions</h2></td></tr>
 <tr class="separator:adb98e14d2e2a6b576ff089d96b68bdeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2f3f0ad946be67fee0d933bd67ad3d5" id="r_aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f3f0ad946be67fee0d933bd67ad3d5">mupnp_log_discovery_event</a> (int severity, const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *event)</td></tr>
 <tr class="separator:aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c07120f3b3c6a7df9025b5d44e59873" id="r_a6c07120f3b3c6a7df9025b5d44e59873"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c07120f3b3c6a7df9025b5d44e59873">mupnp_log_ssdp_transport_summary</a> (const <a class="el" href="structmUpnpLogSsdpTransportSummary.html">mUpnpLogSsdpTransportSummary</a> *summary)</td></tr>
+<tr class="separator:a6c07120f3b3c6a7df9025b5d44e59873"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae0d12e189385878613f5541058f0c50a" id="r_ae0d12e189385878613f5541058f0c50a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0d12e189385878613f5541058f0c50a">mupnp_log_is_enabled</a> (int severity)</td></tr>
 <tr class="separator:ae0d12e189385878613f5541058f0c50a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -225,7 +239,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a>, __VA_ARGS__)</div>
-<div class="ttc" id="alog_8h_html_a1fa89063f6efd128f846fa56e0189552"><div class="ttname"><a href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a></div><div class="ttdeci">#define MUPNP_LOG_AT(severity,...)</div><div class="ttdef"><b>Definition</b> log.h:96</div></div>
+<div class="ttc" id="alog_8h_html_a1fa89063f6efd128f846fa56e0189552"><div class="ttname"><a href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a></div><div class="ttdeci">#define MUPNP_LOG_AT(severity,...)</div><div class="ttdef"><b>Definition</b> log.h:117</div></div>
 <div class="ttc" id="alog_8h_html_aff1956c487b962b6abc2a145856f5e6e"><div class="ttname"><a href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a></div><div class="ttdeci">#define SEV_DEBUG_L1</div><div class="ttdef"><b>Definition</b> log.h:36</div></div>
 </div><!-- fragment -->
 </div>
@@ -644,6 +658,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a56a5f4dc03c0945b5148a7343cb34e1f" name="a56a5f4dc03c0945b5148a7343cb34e1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56a5f4dc03c0945b5148a7343cb34e1f">&#9670;&#160;</a></span>mUpnpLogSsdpListenerState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a56a5f4dc03c0945b5148a7343cb34e1f">mUpnpLogSsdpListenerState</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a56a5f4dc03c0945b5148a7343cb34e1fadd2c16cfc257ecb50dfb3530e35d5265" name="a56a5f4dc03c0945b5148a7343cb34e1fadd2c16cfc257ecb50dfb3530e35d5265"></a>MUPNP_SSDP_LISTENER_NOT_STARTED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56a5f4dc03c0945b5148a7343cb34e1fa712989c74626e423ece4ebd6697b4632" name="a56a5f4dc03c0945b5148a7343cb34e1fa712989c74626e423ece4ebd6697b4632"></a>MUPNP_SSDP_LISTENER_UNKNOWN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56a5f4dc03c0945b5148a7343cb34e1fa07c83963b4566bda97678212ac067a1f" name="a56a5f4dc03c0945b5148a7343cb34e1fa07c83963b4566bda97678212ac067a1f"></a>MUPNP_SSDP_LISTENER_FAILED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a56a5f4dc03c0945b5148a7343cb34e1fa9140d1bba48c1a14ab048348dfe9dace" name="a56a5f4dc03c0945b5148a7343cb34e1fa9140d1bba48c1a14ab048348dfe9dace"></a>MUPNP_SSDP_LISTENER_READY&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a8e40b098662def46a8feee3e3b42357e" name="a8e40b098662def46a8feee3e3b42357e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e40b098662def46a8feee3e3b42357e">&#9670;&#160;</a></span>mupnp_log_add_target()</h2>
@@ -842,6 +877,23 @@ Functions</h2></td></tr>
           <td class="memname">void mupnp_log_set_separator </td>
           <td>(</td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6c07120f3b3c6a7df9025b5d44e59873" name="a6c07120f3b3c6a7df9025b5d44e59873"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c07120f3b3c6a7df9025b5d44e59873">&#9670;&#160;</a></span>mupnp_log_ssdp_transport_summary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_log_ssdp_transport_summary </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structmUpnpLogSsdpTransportSummary.html">mUpnpLogSsdpTransportSummary</a> *</td>          <td class="paramname"><span class="paramname"><em>summary</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

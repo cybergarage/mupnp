@@ -1,6 +1,7 @@
 var log_8h =
 [
     [ "mUpnpLogDiscoveryEvent", "structmUpnpLogDiscoveryEvent.html", "structmUpnpLogDiscoveryEvent" ],
+    [ "mUpnpLogSsdpTransportSummary", "structmUpnpLogSsdpTransportSummary.html", "structmUpnpLogSsdpTransportSummary" ],
     [ "MAX_LOG_STRING", "log_8h.html#acc21c0a19963ec7e1e317eeddb9ff375", null ],
     [ "MUPNP_LOG_AT", "log_8h.html#a1fa89063f6efd128f846fa56e0189552", null ],
     [ "mupnp_log_debug", "log_8h.html#a3b3c03bb2330b699d344fd586a878bc1", null ],
@@ -31,6 +32,12 @@ var log_8h =
     [ "SEV_WARNING_S", "log_8h.html#a064503558a3182afab32314167322937", null ],
     [ "mUpnpLogContextRelease", "log_8h.html#a633faa6e2f15d009c259332b35164065", null ],
     [ "mUpnpLogJSONLHandler", "log_8h.html#ab218d28a9eb2651874988a36450eabde", null ],
+    [ "mUpnpLogSsdpListenerState", "log_8h.html#a56a5f4dc03c0945b5148a7343cb34e1f", [
+      [ "MUPNP_SSDP_LISTENER_NOT_STARTED", "log_8h.html#a56a5f4dc03c0945b5148a7343cb34e1fadd2c16cfc257ecb50dfb3530e35d5265", null ],
+      [ "MUPNP_SSDP_LISTENER_UNKNOWN", "log_8h.html#a56a5f4dc03c0945b5148a7343cb34e1fa712989c74626e423ece4ebd6697b4632", null ],
+      [ "MUPNP_SSDP_LISTENER_FAILED", "log_8h.html#a56a5f4dc03c0945b5148a7343cb34e1fa07c83963b4566bda97678212ac067a1f", null ],
+      [ "MUPNP_SSDP_LISTENER_READY", "log_8h.html#a56a5f4dc03c0945b5148a7343cb34e1fa9140d1bba48c1a14ab048348dfe9dace", null ]
+    ] ],
     [ "mupnp_log_add_target", "log_8h.html#a8e40b098662def46a8feee3e3b42357e", null ],
     [ "mupnp_log_clear_targets", "log_8h.html#a83f46c163fbb131b8efb84ad36de3d9a", null ],
     [ "mupnp_log_discovery_enabled", "log_8h.html#adb98e14d2e2a6b576ff089d96b68bdeb", null ],
@@ -39,5 +46,6 @@ var log_8h =
     [ "mupnp_log_next_diagnostic_id", "log_8h.html#a6eae2dcdbb61883890f6da378a9d7825", null ],
     [ "mupnp_log_print", "log_8h.html#a3b7cd2fe8361b8b08bf0c36449535741", null ],
     [ "mupnp_log_set_jsonl_handler", "log_8h.html#a36035714088f090cf01b7c76882ca96a", null ],
-    [ "mupnp_log_set_separator", "log_8h.html#a39d4d44871a0fe9e26b780a39f113be3", null ]
+    [ "mupnp_log_set_separator", "log_8h.html#a39d4d44871a0fe9e26b780a39f113be3", null ],
+    [ "mupnp_log_ssdp_transport_summary", "log_8h.html#a6c07120f3b3c6a7df9025b5d44e59873", null ]
 ];

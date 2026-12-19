@@ -74,6 +74,7 @@ $(function(){initNavTree('ssdp__response__server__list_8c.html',''); initResizab
 <div class="textblock"><code>#include &lt;<a class="el" href="interface_8h.html">mupnp/net/interface.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="ssdp__server_8h.html">mupnp/ssdp/ssdp_server.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="diagnostics__internal_8h.html">diagnostics_internal.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -87,6 +88,8 @@ Functions</h2></td></tr>
 <tr class="separator:a194d1afd9549b3255b03f275b4b30595"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76161c405847b8073065da48c7be5b05" id="r_a76161c405847b8073065da48c7be5b05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76161c405847b8073065da48c7be5b05">mupnp_ssdpresponse_serverlist_start</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList)</td></tr>
 <tr class="separator:a76161c405847b8073065da48c7be5b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a498bd7ef7d88c3f2d9381147fd3a7eae" id="r_a498bd7ef7d88c3f2d9381147fd3a7eae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a498bd7ef7d88c3f2d9381147fd3a7eae">mupnp_ssdpresponse_serverlist_start_observed</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList, unsigned *launched)</td></tr>
+<tr class="separator:a498bd7ef7d88c3f2d9381147fd3a7eae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b0f70dd1df54bf94f38076b628bc037" id="r_a4b0f70dd1df54bf94f38076b628bc037"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b0f70dd1df54bf94f38076b628bc037">mupnp_ssdpresponse_serverlist_stop</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList)</td></tr>
 <tr class="separator:a4b0f70dd1df54bf94f38076b628bc037"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae467d0c8758fe5340aaf8733f8e21a0d" id="r_ae467d0c8758fe5340aaf8733f8e21a0d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae467d0c8758fe5340aaf8733f8e21a0d">mupnp_ssdpresponse_serverlist_setlistener</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList, <a class="el" href="ssdp__server_8h.html#a0827449cf219895b057651d35f032b63">MUPNP_SSDP_LISTNER</a> listener)</td></tr>
@@ -95,6 +98,8 @@ Functions</h2></td></tr>
 <tr class="separator:acc6f1db0af9d834df33469a27f54ddcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a25b851568db3188047c3e87176d2c2c3" id="r_a25b851568db3188047c3e87176d2c2c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25b851568db3188047c3e87176d2c2c3">mupnp_ssdpresponse_serverlist_post</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList, <a class="el" href="ssdp_8h.html#a602627a41c0a2a01631a3142bdaae942">mUpnpSSDPRequest</a> *ssdpReq)</td></tr>
 <tr class="separator:a25b851568db3188047c3e87176d2c2c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f81e97223b1b67f0b3ee7c45fa56bcc" id="r_a0f81e97223b1b67f0b3ee7c45fa56bcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f81e97223b1b67f0b3ee7c45fa56bcc">mupnp_ssdpresponse_serverlist_post_observed</a> (<a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *ssdpServerList, <a class="el" href="ssdp_8h.html#a602627a41c0a2a01631a3142bdaae942">mUpnpSSDPRequest</a> *ssdpReq, <a class="el" href="structmUpnpSsdpSendCounters.html">mUpnpSsdpSendCounters</a> *counters)</td></tr>
+<tr class="separator:a0f81e97223b1b67f0b3ee7c45fa56bcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a194d1afd9549b3255b03f275b4b30595" name="a194d1afd9549b3255b03f275b4b30595"></a>
@@ -190,6 +195,32 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a0f81e97223b1b67f0b3ee7c45fa56bcc" name="a0f81e97223b1b67f0b3ee7c45fa56bcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f81e97223b1b67f0b3ee7c45fa56bcc">&#9670;&#160;</a></span>mupnp_ssdpresponse_serverlist_post_observed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> mupnp_ssdpresponse_serverlist_post_observed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpServerList</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ssdp_8h.html#a602627a41c0a2a01631a3142bdaae942">mUpnpSSDPRequest</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpReq</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmUpnpSsdpSendCounters.html">mUpnpSsdpSendCounters</a> *</td>          <td class="paramname"><span class="paramname"><em>counters</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ae467d0c8758fe5340aaf8733f8e21a0d" name="ae467d0c8758fe5340aaf8733f8e21a0d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae467d0c8758fe5340aaf8733f8e21a0d">&#9670;&#160;</a></span>mupnp_ssdpresponse_serverlist_setlistener()</h2>
 
@@ -243,6 +274,27 @@ Functions</h2></td></tr>
           <td>(</td>
           <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpServerList</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a498bd7ef7d88c3f2d9381147fd3a7eae" name="a498bd7ef7d88c3f2d9381147fd3a7eae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a498bd7ef7d88c3f2d9381147fd3a7eae">&#9670;&#160;</a></span>mupnp_ssdpresponse_serverlist_start_observed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> mupnp_ssdpresponse_serverlist_start_observed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ssdp__server_8h.html#a872d4079fc75c85b910a271e8359ff57">mUpnpSSDPResponseServerList</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpServerList</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned *</td>          <td class="paramname"><span class="paramname"><em>launched</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

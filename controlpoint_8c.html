@@ -78,6 +78,7 @@ $(function(){initNavTree('controlpoint_8c.html',''); initResizable(true); });
 <code>#include &lt;<a class="el" href="uri_8h.html">mupnp/net/uri.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="upnp__limit_8h.html">mupnp/upnp_limit.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="diagnostics__internal_8h.html">ssdp/diagnostics_internal.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
@@ -105,6 +106,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a13ca075e0efce9811bcd2621036b5e74" id="r_a13ca075e0efce9811bcd2621036b5e74"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
 <tr class="memdesc:a13ca075e0efce9811bcd2621036b5e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a control point and free all associated resources.  <br /></td></tr>
 <tr class="separator:a13ca075e0efce9811bcd2621036b5e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaff3469c3c099c316d96862e26f3f7bb" id="r_aaff3469c3c099c316d96862e26f3f7bb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaff3469c3c099c316d96862e26f3f7bb">mupnp_controlpoint_observe_ssdp</a> (void *context, int event)</td></tr>
+<tr class="separator:aaff3469c3c099c316d96862e26f3f7bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a896dbc8ead4ecfafc3802bae865621b6" id="r_a896dbc8ead4ecfafc3802bae865621b6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a896dbc8ead4ecfafc3802bae865621b6">mupnp_controlpoint_start_core</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:a896dbc8ead4ecfafc3802bae865621b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a528c2288f76436f5d1ba619b45b2d357" id="r_a528c2288f76436f5d1ba619b45b2d357"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a528c2288f76436f5d1ba619b45b2d357">mupnp_controlpoint_start</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
 <tr class="memdesc:a528c2288f76436f5d1ba619b45b2d357"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate the control point and start network listeners.  <br /></td></tr>
 <tr class="separator:a528c2288f76436f5d1ba619b45b2d357"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -157,6 +162,12 @@ Functions</h2></td></tr>
 <tr class="separator:a95e28779f64cd90a8867daeb97deaf3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a020d02824724feaae6ebda1beb414d3f" id="r_a020d02824724feaae6ebda1beb414d3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a020d02824724feaae6ebda1beb414d3f">mupnp_controlpoint_removedevicebyssdppacket</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt)</td></tr>
 <tr class="separator:a020d02824724feaae6ebda1beb414d3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af44bf4c8941cc7389617519162219436" id="r_af44bf4c8941cc7389617519162219436"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af44bf4c8941cc7389617519162219436">mupnp_controlpoint_begin_ssdp_search</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:af44bf4c8941cc7389617519162219436"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a935ca788a49ded109d7c9c3a8f5c897f" id="r_a935ca788a49ded109d7c9c3a8f5c897f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a935ca788a49ded109d7c9c3a8f5c897f">mupnp_controlpoint_finish_ssdp_search</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, uint64_t scan, const <a class="el" href="structmUpnpSsdpSendCounters.html">mUpnpSsdpSendCounters</a> *counters)</td></tr>
+<tr class="separator:a935ca788a49ded109d7c9c3a8f5c897f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2c73252236700d92cc5f9aec28c7559" id="r_ae2c73252236700d92cc5f9aec28c7559"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2c73252236700d92cc5f9aec28c7559">mupnp_controlpoint_search_core</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, const char *target, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> reportSearch)</td></tr>
+<tr class="separator:ae2c73252236700d92cc5f9aec28c7559"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d38299a5e04b7c42a4715d58cd13677" id="r_a3d38299a5e04b7c42a4715d58cd13677"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, const char *target)</td></tr>
 <tr class="memdesc:a3d38299a5e04b7c42a4715d58cd13677"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send an M-SEARCH multicast message to discover UPnP devices.  <br /></td></tr>
 <tr class="separator:a3d38299a5e04b7c42a4715d58cd13677"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -202,6 +213,39 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">ctrlPoint</td><td>The control point, whose device list to handle </td></tr>
     <tr><td class="paramname">ssdpPkt</td><td>The received SSDP packet </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af44bf4c8941cc7389617519162219436" name="af44bf4c8941cc7389617519162219436"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af44bf4c8941cc7389617519162219436">&#9670;&#160;</a></span>mupnp_controlpoint_begin_ssdp_search()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint64_t mupnp_controlpoint_begin_ssdp_search </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Do an M-SEARCH to look for devices in the network.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctrlPoint</td><td>The control point in question </td></tr>
+    <tr><td class="paramname">target</td><td>The Search Target parameter (ex. "ssdp:all") </td></tr>
   </table>
   </dd>
 </dl>
@@ -363,6 +407,40 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *</td>          <td class="paramname"><span class="paramname"><em>ssdpPkt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a935ca788a49ded109d7c9c3a8f5c897f" name="a935ca788a49ded109d7c9c3a8f5c897f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935ca788a49ded109d7c9c3a8f5c897f">&#9670;&#160;</a></span>mupnp_controlpoint_finish_ssdp_search()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_controlpoint_finish_ssdp_search </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>scan</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structmUpnpSsdpSendCounters.html">mUpnpSsdpSendCounters</a> *</td>          <td class="paramname"><span class="paramname"><em>counters</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -653,6 +731,43 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aaff3469c3c099c316d96862e26f3f7bb" name="aaff3469c3c099c316d96862e26f3f7bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaff3469c3c099c316d96862e26f3f7bb">&#9670;&#160;</a></span>mupnp_controlpoint_observe_ssdp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_controlpoint_observe_ssdp </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Activate the control point. Starts listening for SSDP messages etc. You must call this function before you can actually use a control point.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctrlPoint</td><td>The control point to start</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if successful; otherwise false </dd></dl>
+
+</div>
+</div>
 <a id="a2ff6aeb3dd9eca6612747c3a7bc3c1ad" name="a2ff6aeb3dd9eca6612747c3a7bc3c1ad"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2ff6aeb3dd9eca6612747c3a7bc3c1ad">&#9670;&#160;</a></span>mupnp_controlpoint_parsescservicescpd()</h2>
 
@@ -793,14 +908,94 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send an M-SEARCH multicast message to discover UPnP devices. </p>
-<p>Do an M-SEARCH to look for devices in the network.</p>
+<p>Broadcasts an SSDP M-SEARCH request on all network interfaces to discover UPnP devices matching the specified search target. Devices that match will respond with unicast M-SEARCH responses, which are processed asynchronously.</p>
+<p>The control point must be started (<a class="el" href="controlpoint_8h.html#a528c2288f76436f5d1ba619b45b2d357" title="Activate the control point and start network listeners.">mupnp_controlpoint_start()</a>) before calling this function. Discovered devices trigger the device listener callback if set.</p>
+<p>Common search targets:</p><ul>
+<li>"ssdp:all" - All devices and services</li>
+<li>"upnp:rootdevice" - Root devices only</li>
+<li>"urn:schemas-upnp-org:device:&lt;deviceType&gt;:&lt;version&gt;" - Specific device type</li>
+<li>"urn:schemas-upnp-org:service:&lt;serviceType&gt;:&lt;version&gt;" - Specific service type</li>
+<li>"uuid:&lt;device-UUID&gt;" - Specific device by UUID</li>
+</ul>
+<p>The MX (Maximum Wait) header determines how long devices should wait before responding (default: 3 seconds). Set with <a class="el" href="controlpoint_8h.html#aab38b9740e1424811cce9e92c71f948f">mupnp_controlpoint_setssdpsearchmx()</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ctrlPoint</td><td>The control point in question </td></tr>
-    <tr><td class="paramname">target</td><td>The Search Target parameter (ex. "ssdp:all") </td></tr>
+    <tr><td class="paramname">ctrlPoint</td><td>The control point to use. Must not be NULL and must be running. </td></tr>
+    <tr><td class="paramname">target</td><td>The Search Target (ST) string. Must not be NULL or empty. See UPnP Device Architecture specification for valid values.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>M-SEARCH successfully sent on at least one interface </td></tr>
+    <tr><td class="paramname">false</td><td>Failed to send (ctrlPoint is NULL, not running, or network error)</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Thread-safe: Can be called from any thread. </dd>
+<dd>
+Devices may take up to MX seconds to respond. Responses are handled asynchronously via the device listener callback. </dd>
+<dd>
+Multiple M-SEARCH requests can be sent without waiting for responses. </dd>
+<dd>
+Not all devices respond to M-SEARCH; some only advertise via periodic ssdp:alive messages.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="controlpoint_8h.html#af3e636fd8b3f20ef225fc717da2142a8">mupnp_controlpoint_setdevicelistener()</a> </dd>
+<dd>
+<a class="el" href="controlpoint_8h.html#aab38b9740e1424811cce9e92c71f948f">mupnp_controlpoint_setssdpsearchmx()</a> </dd>
+<dd>
+<a class="el" href="controlpoint_8h.html#a528c2288f76436f5d1ba619b45b2d357" title="Activate the control point and start network listeners.">mupnp_controlpoint_start()</a></dd></dl>
+<div class="fragment"><div class="line"><span class="comment">// Example: Discover all devices</span></div>
+<div class="line"><a class="code hl_struct" href="struct__mUpnpControlPoint.html">mUpnpControlPoint</a>* cp = <a class="code hl_function" href="#aa5ebe8ac088296517392651ed4937e51">mupnp_controlpoint_new</a>();</div>
+<div class="line"><a class="code hl_define" href="controlpoint_8h.html#af3e636fd8b3f20ef225fc717da2142a8">mupnp_controlpoint_setdevicelistener</a>(cp, my_device_listener);</div>
+<div class="line"><a class="code hl_function" href="#a528c2288f76436f5d1ba619b45b2d357">mupnp_controlpoint_start</a>(cp);</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Search for all devices</span></div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a>(cp, <span class="stringliteral">&quot;ssdp:all&quot;</span>)) {</div>
+<div class="line">    printf(<span class="stringliteral">&quot;M-SEARCH sent, waiting for responses...\n&quot;</span>);</div>
+<div class="line">    sleep(5); <span class="comment">// Wait for devices to respond</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Search for specific device type</span></div>
+<div class="line"><a class="code hl_function" href="#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a>(cp, <span class="stringliteral">&quot;urn:schemas-upnp-org:device:MediaRenderer:1&quot;</span>);</div>
+<div class="ttc" id="acontrolpoint_8c_html_a3d38299a5e04b7c42a4715d58cd13677"><div class="ttname"><a href="#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a></div><div class="ttdeci">bool mupnp_controlpoint_search(mUpnpControlPoint *ctrlPoint, const char *target)</div><div class="ttdoc">Send an M-SEARCH multicast message to discover UPnP devices.</div><div class="ttdef"><b>Definition</b> controlpoint.c:1174</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a528c2288f76436f5d1ba619b45b2d357"><div class="ttname"><a href="#a528c2288f76436f5d1ba619b45b2d357">mupnp_controlpoint_start</a></div><div class="ttdeci">bool mupnp_controlpoint_start(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Activate the control point and start network listeners.</div><div class="ttdef"><b>Definition</b> controlpoint.c:340</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_aa5ebe8ac088296517392651ed4937e51"><div class="ttname"><a href="#aa5ebe8ac088296517392651ed4937e51">mupnp_controlpoint_new</a></div><div class="ttdeci">mUpnpControlPoint * mupnp_controlpoint_new(void)</div><div class="ttdoc">Create a new control point instance.</div><div class="ttdef"><b>Definition</b> controlpoint.c:80</div></div>
+<div class="ttc" id="acontrolpoint_8h_html_af3e636fd8b3f20ef225fc717da2142a8"><div class="ttname"><a href="controlpoint_8h.html#af3e636fd8b3f20ef225fc717da2142a8">mupnp_controlpoint_setdevicelistener</a></div><div class="ttdeci">#define mupnp_controlpoint_setdevicelistener(ctrlPoint, func)</div><div class="ttdef"><b>Definition</b> controlpoint.h:559</div></div>
+<div class="ttc" id="astruct__mUpnpControlPoint_html"><div class="ttname"><a href="struct__mUpnpControlPoint.html">_mUpnpControlPoint</a></div><div class="ttdef"><b>Definition</b> controlpoint.h:89</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ae2c73252236700d92cc5f9aec28c7559" name="ae2c73252236700d92cc5f9aec28c7559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2c73252236700d92cc5f9aec28c7559">&#9670;&#160;</a></span>mupnp_controlpoint_search_core()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> mupnp_controlpoint_search_core </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a></td>          <td class="paramname"><span class="paramname"><em>reportSearch</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -892,14 +1087,39 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Activate the control point and start network listeners. </p>
-<p>Activate the control point. Starts listening for SSDP messages etc. You must call this function before you can actually use a control point.</p>
+<p>Stop the control point. Stops sending/receiveing/responding to any messages.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ctrlPoint</td><td>The control point to start</td></tr>
+    <tr><td class="paramname">ctrlPoint</td><td>The control point to stop</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if successful; otherwise false </dd></dl>
+
+</div>
+</div>
+<a id="a896dbc8ead4ecfafc3802bae865621b6" name="a896dbc8ead4ecfafc3802bae865621b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a896dbc8ead4ecfafc3802bae865621b6">&#9670;&#160;</a></span>mupnp_controlpoint_start_core()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> mupnp_controlpoint_start_core </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -919,14 +1139,43 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Stop the control point and shut down network listeners. </p>
-<p>Stop the control point. Stops sending/receiveing/responding to any messages.</p>
+<p>Gracefully shuts down all network services:</p><ul>
+<li>Closes all SSDP multicast listeners</li>
+<li>Closes SSDP unicast response servers</li>
+<li>Closes HTTP event notification servers</li>
+<li>Terminates the device expiration monitoring thread</li>
+</ul>
+<p>After stopping, the control point will no longer:</p><ul>
+<li>Receive SSDP advertisements or M-SEARCH requests</li>
+<li>Accept event notifications</li>
+<li>Monitor device expirations</li>
+</ul>
+<p>However, the device list is retained and can be accessed after stopping. The control point can be restarted with <a class="el" href="controlpoint_8h.html#a528c2288f76436f5d1ba619b45b2d357" title="Activate the control point and start network listeners.">mupnp_controlpoint_start()</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ctrlPoint</td><td>The control point to stop</td></tr>
+    <tr><td class="paramname">ctrlPoint</td><td>The control point to stop. Must not be NULL.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if successful; otherwise false </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Successfully stopped all services </td></tr>
+    <tr><td class="paramname">false</td><td>Failed to stop (unlikely), or ctrlPoint is NULL</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function blocks until all listener threads have terminated. This may take up to a few seconds. </dd>
+<dd>
+Calling this function on an already-stopped control point has no effect and returns true. </dd>
+<dd>
+Thread-safe: Can be called from any thread, but must not be called concurrently on the same control point. </dd>
+<dd>
+Active event subscriptions are not automatically cancelled. The application should explicitly unsubscribe before stopping if cleanup is required.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="controlpoint_8h.html#a528c2288f76436f5d1ba619b45b2d357" title="Activate the control point and start network listeners.">mupnp_controlpoint_start()</a> </dd>
+<dd>
+<a class="el" href="controlpoint_8h.html#aef4c7d1c09e6e94e3d356872af44c7b2" title="Check if the control point is currently active.">mupnp_controlpoint_isrunning()</a> </dd>
+<dd>
+<a class="el" href="controlpoint_8h.html#a13ca075e0efce9811bcd2621036b5e74" title="Destroy a control point and free all associated resources.">mupnp_controlpoint_delete()</a> </dd></dl>
 
 </div>
 </div>

@@ -50,7 +50,9 @@ var hierarchy =
     [ "Handler", "structHandler.html", null ],
     [ "mUpnpDiscoveryTrace", "structmUpnpDiscoveryTrace.html", null ],
     [ "mUpnpLogDiscoveryEvent", "structmUpnpLogDiscoveryEvent.html", null ],
+    [ "mUpnpLogSsdpTransportSummary", "structmUpnpLogSsdpTransportSummary.html", null ],
     [ "mUpnpScpdFetchResult", "structmUpnpScpdFetchResult.html", null ],
+    [ "mUpnpSsdpSendCounters", "structmUpnpSsdpSendCounters.html", null ],
     [ "MupnpUriReference", "structMupnpUriReference.html", null ],
     [ "MupnpUriSpan", "structMupnpUriSpan.html", null ],
     [ "NSObject", null, [
