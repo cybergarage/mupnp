@@ -55,16 +55,15 @@ extern "C" {
 /* Mask for all message types */
 #define SEV_ALL (SEV_ERROR | SEV_WARNING | SEV_INFO | SEV_DEBUG_L1 | SEV_DEBUG_L2 | SEV_DEBUG_L3 | SEV_DEBUG_L4 | SEV_DEBUG_L5)
 
-/* Filename, line_n and unique build number can be used to give unique id tag
- * to all messages.
- */
+/* Source-location arguments are retained for C ABI compatibility.
+ * JSONL output does not include source-location information. */
 void mupnp_log_print(int severity, const char* file, int lineN, const char* function, const char* format, ...);
-void mupnp_log_set_separator(char* s);
+void mupnp_log_set_separator(const char* s);
 
 /* Target defines a file or stdout/stderr, in future it may also
  * contain special targets like network addresses etc.
  */
-int mupnp_log_add_target(char* target, int severityMask);
+int mupnp_log_add_target(const char* target, int severityMask);
 int mupnp_log_clear_targets(void);
 /* One process-wide JSONL callback. On success, the logger owns context and
  * calls release after this target is replaced/cleared and callbacks finish.
@@ -79,15 +78,24 @@ int mupnp_log_set_jsonl_handler(mUpnpLogJSONLHandler handler, void* context,
 /* Internal discovery trace; arguments other than ids/status are library literals. */
 uint64_t mupnp_log_next_diagnostic_id(void);
 int mupnp_log_discovery_enabled(void);
-void mupnp_log_discovery_event(int severity, uint64_t scope, uint64_t scan,
-    uint64_t candidate, const char* event, const char* outcome, const char* reason, int httpStatus);
+typedef struct {
+  uint64_t scope;
+  uint64_t scan;
+  uint64_t candidate;
+  const char* event;
+  const char* outcome;
+  const char* reason;
+  int httpStatus;
+} mUpnpLogDiscoveryEvent;
+void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event);
 
 
-/* Runtime target masks, independent of CLOG_DEBUG* build flags. */
+/* The macro checks the runtime target mask before evaluating message
+ * arguments. This works in both C and C++ without source-location support. */
 int mupnp_log_is_enabled(int severity);
 #define MUPNP_LOG_AT(severity, ...) do { \
   if (mupnp_log_is_enabled(severity)) \
-    mupnp_log_print((severity), __FILE__, __LINE__, __func__, __VA_ARGS__); \
+    mupnp_log_print((severity), NULL, 0, NULL, __VA_ARGS__); \
 } while (0)
 #define mupnp_log_error(...) MUPNP_LOG_AT(SEV_ERROR, __VA_ARGS__)
 #define mupnp_log_warning(...) MUPNP_LOG_AT(SEV_WARNING, __VA_ARGS__)

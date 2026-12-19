@@ -18,8 +18,13 @@
 #include <mupnp/util/log.h>
 #include <mupnp/util/mutex.h>
 
-#if defined(WIN32) || defined(WINCE)
+#if defined(_MSC_VER) && (defined(WIN32) || defined(WINCE))
+#include <Windows.h>
+#elif defined(WIN32) || defined(WINCE)
 #include <windows.h>
+#endif
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WINCE)
+#include <share.h>
 #endif
 
 #if defined(WIN32)
@@ -34,7 +39,12 @@ static SRWLOCK logMutex = SRWLOCK_INIT;
 #elif defined(WINCE) || defined(BTRON) || defined(ITRON) || defined(TENGINE)
 #include <stdatomic.h>
 static atomic_flag logMutex = ATOMIC_FLAG_INIT;
-static void mupnp_log_lock(void) { while (atomic_flag_test_and_set(&logMutex)) {} }
+static void mupnp_log_lock(void)
+{
+  while (atomic_flag_test_and_set(&logMutex)) {
+    /* Only the current owner can release the lock. */
+  }
+}
 #define mupnp_log_unlock() atomic_flag_clear(&logMutex)
 #else
 static pthread_mutex_t logMutex = PTHREAD_MUTEX_INITIALIZER;
@@ -156,7 +166,22 @@ static void mupnp_log_close_file(void* context)
   fclose(context);
 }
 
-int mupnp_log_add_target(char* name, int mask)
+static FILE* mupnp_log_open_target(const char* name)
+{
+  if (strcmp(name, "stdout") == 0)
+    return stdout;
+  if (strcmp(name, "stderr") == 0)
+    return stderr;
+
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WINCE)
+  /* Keep the log readable by other processes while the target is active. */
+  return _fsopen(name, "w", _SH_DENYNO);
+#else
+  return fopen(name, "w");
+#endif
+}
+
+int mupnp_log_add_target(const char* name, int mask)
 {
   if (!name || !*name)
     return -1;
@@ -180,7 +205,7 @@ int mupnp_log_add_target(char* name, int mask)
       return 1;
     }
   }
-  FILE* file = strcmp(name, "stdout") == 0 ? stdout : strcmp(name, "stderr") == 0 ? stderr : fopen(name, "w");
+  FILE* file = mupnp_log_open_target(name);
   if (!file) {
     mupnp_log_unlock();
     free(target->fileName);
@@ -189,7 +214,7 @@ int mupnp_log_add_target(char* name, int mask)
   }
   target->context = file;
   target->callback = mupnp_log_file_line;
-  target->release = (file == stdout || file == stderr) ? NULL : mupnp_log_close_file;
+  target->release = (file == stdout || file == stderr) ? NULL : &mupnp_log_close_file;
   target->refs = 1;
   target->mask = mask;
   target->next = targets;
@@ -223,7 +248,7 @@ int mupnp_log_clear_targets(void)
 }
 
 /* Deprecated text-format setting; JSONL has fixed framing. */
-void mupnp_log_set_separator(char* separator)
+void mupnp_log_set_separator(const char* separator)
 {
   (void)separator;
 }
@@ -277,7 +302,7 @@ static void mupnp_log_emit_line(int severity, int safe, const char* line)
   for (struct Handler* target = targets; target; target = target->next)
     if (mupnp_log_target_enabled(target, severity, safe))
       ++count;
-  if (count > sizeof(local) / sizeof(*local)) {
+  if (count > sizeof(local) / sizeof(local[0])) {
     captured = calloc(count, sizeof(*captured));
     if (!captured) {
       mupnp_log_unlock();
@@ -306,11 +331,21 @@ static void mupnp_log_emit_line(int severity, int safe, const char* line)
     free(captured);
 }
 
+static size_t mupnp_log_utf8_leader_width(unsigned char byte)
+{
+  if (byte >= 0xC2 && byte <= 0xDF)
+    return 2;
+  if (byte >= 0xE0 && byte <= 0xEF)
+    return 3;
+  if (byte >= 0xF0 && byte <= 0xF4)
+    return 4;
+  return 0;
+}
+
 static size_t mupnp_log_utf8_width(const unsigned char* bytes, size_t remaining)
 {
   unsigned char c = bytes[0];
-  size_t width = c >= 0xC2 && c <= 0xDF ? 2 :
-      c >= 0xE0 && c <= 0xEF ? 3 : c >= 0xF0 && c <= 0xF4 ? 4 : 0;
+  size_t width = mupnp_log_utf8_leader_width(c);
   if (width > remaining)
     return 0;
   for (size_t i = 1; i < width; ++i)
@@ -364,7 +399,8 @@ void mupnp_log_print(int severity, const char* file, int lineN, const char* func
     return;
   if (!mupnp_log_is_enabled(severity))
     return;
-  char message[MAX_LOG_STRING], timestamp[21];
+  char message[MAX_LOG_STRING];
+  char timestamp[21];
   va_list args;
   va_start(args, format);
   message[0] = '\0';
@@ -402,57 +438,63 @@ static int mupnp_log_is_allowed_literal(const char* value, const char* const* al
   return 0;
 }
 
-void mupnp_log_discovery_event(int severity, uint64_t scope, uint64_t scan,
-    uint64_t candidate, const char* event, const char* outcome, const char* reason, int httpStatus)
+void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event)
 {
-  char timestamp[21], json[512], detail[100] = "";
+  if (!event)
+    return;
+  char timestamp[21];
+  char json[512];
+  char detail[100] = "";
   static const char* const events[] = { "ssdp_ingress", "device_description", "service_description", "candidate_terminal", NULL };
   static const char* const outcomes[] = { "received", "unavailable_url", "transport_failure", "http_failure", "parse_failure", "parsed",
     "registered", "updated", "existing", "skipped", NULL };
   static const char* const reasons[] = { "incomplete_advertisement", "stopping", "duplicate_pending", "allocation_failed",
     "description_failed", "scpd_failed", "identity_mismatch", "superseded", "duplicate_root", NULL };
-  if (!mupnp_log_is_allowed_literal(event, events) || !mupnp_log_is_allowed_literal(outcome, outcomes) || (reason && !mupnp_log_is_allowed_literal(reason, reasons)))
+  if (!mupnp_log_is_allowed_literal(event->event, events)
+      || !mupnp_log_is_allowed_literal(event->outcome, outcomes)
+      || (event->reason && !mupnp_log_is_allowed_literal(event->reason, reasons)))
     return;
   mupnp_log_utc_timestamp(timestamp);
-  if (httpStatus >= 100 && httpStatus <= 599)
-    snprintf(detail, sizeof(detail), ",\"http_status\":%d", httpStatus);
-  if (reason)
-    snprintf(detail + strlen(detail), sizeof(detail) - strlen(detail), ",\"reason\":\"%s\"", reason);
+  if (event->httpStatus >= 100 && event->httpStatus <= 599)
+    snprintf(detail, sizeof(detail), ",\"http_status\":%d", event->httpStatus);
+  if (event->reason) {
+    size_t used = strlen(detail);
+    snprintf(detail + used, sizeof(detail) - used, ",\"reason\":\"%s\"", event->reason);
+  }
   snprintf(json, sizeof(json), "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"scope\":%llu,\"scan\":%llu,\"candidate\":%llu,\"event\":\"%s\",\"outcome\":\"%s\"%s}\n",
-      timestamp, severity, (unsigned long long)scope, (unsigned long long)scan,
-      (unsigned long long)candidate, event, outcome, detail);
+      timestamp, severity, (unsigned long long)event->scope, (unsigned long long)event->scan,
+      (unsigned long long)event->candidate, event->event, event->outcome, detail);
   mupnp_log_emit_line(severity, 1, json);
 }
 
 #if defined(WIN32) || defined(WINCE)
-/* Retain the former exported functions for binary clients. New clients use
- * the same runtime-filtered macros on every platform. */
-#undef mupnp_log_error
-#undef mupnp_log_warning
-#undef mupnp_log_info
-#undef mupnp_log_debug
-#undef mupnp_log_debug_l4
-#undef mupnp_log_debug_l5
-#undef mupnp_log_debug_s
-#undef mupnp_log_debug_a
-#define WINDOWS_LOG(name, severity) \
-  void name(const char* format, ...) \
+static void mupnp_log_legacy_vprint(int severity, const char* format, va_list args)
+{
+  char buffer[MAX_LOG_STRING] = "";
+  vsnprintf(buffer, sizeof(buffer), format, args);
+  buffer[sizeof(buffer) - 1] = '\0';
+  mupnp_log_print(severity, "", 0, "", "%s", buffer);
+}
+
+/* Each symbol remains exported. Parenthesized declarators prevent the
+ * function-like logging macros from expanding in these definitions. */
+#define MUPNP_LOG_DEFINE_LEGACY_FUNCTION(name, severity) \
+  void (name)(const char* format, ...) \
   { \
-    if (!format || !mupnp_log_is_enabled(severity)) return; \
-    char buffer[MAX_LOG_STRING] = ""; \
+    if (!format || !mupnp_log_is_enabled(severity)) \
+      return; \
     va_list args; \
     va_start(args, format); \
-    vsnprintf(buffer, sizeof(buffer), format, args); \
+    mupnp_log_legacy_vprint(severity, format, args); \
     va_end(args); \
-    buffer[sizeof(buffer) - 1] = '\0'; \
-    mupnp_log_print(severity, "", 0, "", "%s", buffer); \
   }
-WINDOWS_LOG(mupnp_log_error, SEV_ERROR)
-WINDOWS_LOG(mupnp_log_warning, SEV_WARNING)
-WINDOWS_LOG(mupnp_log_info, SEV_INFO)
-WINDOWS_LOG(mupnp_log_debug, SEV_DEBUG_L1)
-WINDOWS_LOG(mupnp_log_debug_l4, SEV_DEBUG_L4)
-WINDOWS_LOG(mupnp_log_debug_l5, SEV_DEBUG_L5)
-WINDOWS_LOG(mupnp_log_debug_s, SEV_DEBUG_L2)
-WINDOWS_LOG(mupnp_log_debug_a, SEV_DEBUG_L3)
+
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_error, SEV_ERROR)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_warning, SEV_WARNING)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_info, SEV_INFO)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_debug, SEV_DEBUG_L1)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_debug_l4, SEV_DEBUG_L4)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_debug_l5, SEV_DEBUG_L5)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_debug_s, SEV_DEBUG_L2)
+MUPNP_LOG_DEFINE_LEGACY_FUNCTION(mupnp_log_debug_a, SEV_DEBUG_L3)
 #endif

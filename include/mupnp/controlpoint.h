@@ -177,7 +177,7 @@ typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* 
  */
 mUpnpControlPoint* mupnp_controlpoint_new(void);
 /* Diagnostic ids are opaque and never influence discovery. */
-uint64_t mupnp_controlpoint_getdiagnosticscope(mUpnpControlPoint* ctrlPoint);
+uint64_t mupnp_controlpoint_getdiagnosticscope(const mUpnpControlPoint* ctrlPoint);
 uint64_t mupnp_controlpoint_begindiagnosticscan(mUpnpControlPoint* ctrlPoint);
 void mupnp_controlpoint_enddiagnosticscan(mUpnpControlPoint* ctrlPoint, uint64_t scan);
 

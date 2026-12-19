@@ -300,10 +300,28 @@ bool mupnp_xml_node_removeattribute(mUpnpXmlNode* node, const char* name)
  * mupnp_xml_node_copy
  ****************************************/
 
+static bool mupnp_xml_node_copychild(mUpnpXmlNode* parent, mUpnpXmlNode* source)
+{
+  if (!mupnp_list_header_is_ready((mUpnpList*)parent->nodeList))
+    return false;
+
+  mUpnpXmlNode* child = mupnp_xml_node_new();
+  if (!child)
+    return false;
+
+  /* Copy before linking so the child being created isn't part of the source tree. */
+  mupnp_xml_node_copy(child, source);
+  if (!mupnp_list_append_detached((mUpnpList*)parent->nodeList, (mUpnpList*)child)) {
+    mupnp_xml_node_delete(child);
+    return false;
+  }
+  mupnp_xml_node_setparentnode(child, parent);
+  return true;
+}
+
 void mupnp_xml_node_copy(mUpnpXmlNode* dstNode, mUpnpXmlNode* srcNode)
 {
   mUpnpXmlAttribute* attr;
-  mUpnpXmlNode* dstChildNode;
   mUpnpXmlNode* srcChildNode;
 
   mupnp_log_debug_l4("Entering...\n");
@@ -318,17 +336,8 @@ void mupnp_xml_node_copy(mUpnpXmlNode* dstNode, mUpnpXmlNode* srcNode)
     mupnp_xml_node_setattribute(dstNode, mupnp_xml_attribute_getname(attr), mupnp_xml_attribute_getvalue(attr));
 
   for (srcChildNode = mupnp_xml_node_getchildnodes(srcNode); srcChildNode != NULL; srcChildNode = mupnp_xml_node_next(srcChildNode)) {
-    if (!mupnp_list_header_is_ready((mUpnpList*)dstNode->nodeList))
+    if (!mupnp_xml_node_copychild(dstNode, srcChildNode))
       break;
-    dstChildNode = mupnp_xml_node_new();
-    if (!dstChildNode)
-      break;
-    mupnp_xml_node_copy(dstChildNode, srcChildNode);
-    if (!mupnp_list_append_detached((mUpnpList*)dstNode->nodeList, (mUpnpList*)dstChildNode)) {
-      mupnp_xml_node_delete(dstChildNode);
-      break;
-    }
-    mupnp_xml_node_setparentnode(dstChildNode, dstNode);
   }
 
   mupnp_log_debug_l4("Leaving...\n");

@@ -677,7 +677,7 @@ void mupnp_controlpoint_setretaindeviceonscpdfailure(mUpnpControlPoint* ctrlPoin
   mupnp_controlpoint_unlock(ctrlPoint);
 }
 
-uint64_t mupnp_controlpoint_getdiagnosticscope(mUpnpControlPoint* ctrlPoint)
+uint64_t mupnp_controlpoint_getdiagnosticscope(const mUpnpControlPoint* ctrlPoint)
 {
   return ctrlPoint ? ctrlPoint->diagnosticScope : 0;
 }
@@ -704,13 +704,26 @@ void mupnp_controlpoint_enddiagnosticscan(mUpnpControlPoint* ctrlPoint, uint64_t
 }
 
 typedef struct {
-  uint64_t scope, scan, candidate;
+  uint64_t scope;
+  uint64_t scan;
+  uint64_t candidate;
 } mUpnpDiscoveryTrace;
 
 static void mupnp_controlpoint_trace(mUpnpDiscoveryTrace id, const char* event, const char* outcome, const char* reason, int status)
 {
-  if (id.candidate)
-    mupnp_log_discovery_event(SEV_INFO, id.scope, id.scan, id.candidate, event, outcome, reason, status);
+  if (!id.candidate)
+    return;
+
+  const mUpnpLogDiscoveryEvent record = {
+    .scope = id.scope,
+    .scan = id.scan,
+    .candidate = id.candidate,
+    .event = event,
+    .outcome = outcome,
+    .reason = reason,
+    .httpStatus = status,
+  };
+  mupnp_log_discovery_event(SEV_INFO, &record);
 }
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
@@ -736,6 +749,17 @@ static void mupnp_controlpoint_tracescpd(mUpnpDevice* dev, mUpnpDiscoveryTrace i
 }
 #endif
 
+static const char* mupnp_controlpoint_description_outcome(bool http, int httpStatus, bool parsed)
+{
+  if (!http)
+    return "unavailable_url";
+  if (!httpStatus)
+    return "transport_failure";
+  if (httpStatus < 200 || httpStatus >= 300)
+    return "http_failure";
+  return parsed ? "parsed" : "parse_failure";
+}
+
 static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacket* ssdpPkt, bool retainPartial, mUpnpDiscoveryTrace ids, const char** failure)
 {
 #ifdef MUPNP_OPTIMIZED_CP_MODE
@@ -759,9 +783,7 @@ static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacke
   int httpStatus = 0;
   bool http = mupnp_net_url_ishttpprotocol(url);
   parseSuccess = mupnp_device_parsedescriptionurlwithstatus(dev, url, ids.candidate ? &httpStatus : NULL);
-  const char* outcome = !http ? "unavailable_url" : !httpStatus ? "transport_failure"
-      : (httpStatus < 200 || httpStatus >= 300) ? "http_failure"
-      : parseSuccess ? "parsed" : "parse_failure";
+  const char* outcome = mupnp_controlpoint_description_outcome(http, httpStatus, parseSuccess);
   mupnp_controlpoint_trace(ids, "device_description", outcome, NULL, httpStatus);
   if (parseSuccess) {
     mupnp_device_sethttpport(dev, mupnp_net_url_getport(url));
