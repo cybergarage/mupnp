@@ -178,6 +178,8 @@ Functions</h2></td></tr>
 <tr class="separator:adb98e14d2e2a6b576ff089d96b68bdeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2f3f0ad946be67fee0d933bd67ad3d5" id="r_aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f3f0ad946be67fee0d933bd67ad3d5">mupnp_log_discovery_event</a> (int severity, const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *event)</td></tr>
 <tr class="separator:aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcb438fb03e944c9bface6aedd56e865" id="r_afcb438fb03e944c9bface6aedd56e865"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcb438fb03e944c9bface6aedd56e865">mupnp_log_discovery_event_with_origin</a> (int severity, const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *event, const char *origin)</td></tr>
+<tr class="separator:afcb438fb03e944c9bface6aedd56e865"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c07120f3b3c6a7df9025b5d44e59873" id="r_a6c07120f3b3c6a7df9025b5d44e59873"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c07120f3b3c6a7df9025b5d44e59873">mupnp_log_ssdp_transport_summary</a> (const <a class="el" href="structmUpnpLogSsdpTransportSummary.html">mUpnpLogSsdpTransportSummary</a> *summary)</td></tr>
 <tr class="separator:a6c07120f3b3c6a7df9025b5d44e59873"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae0d12e189385878613f5541058f0c50a" id="r_ae0d12e189385878613f5541058f0c50a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0d12e189385878613f5541058f0c50a">mupnp_log_is_enabled</a> (int severity)</td></tr>
@@ -239,7 +241,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a>, __VA_ARGS__)</div>
-<div class="ttc" id="alog_8h_html_a1fa89063f6efd128f846fa56e0189552"><div class="ttname"><a href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a></div><div class="ttdeci">#define MUPNP_LOG_AT(severity,...)</div><div class="ttdef"><b>Definition</b> log.h:117</div></div>
+<div class="ttc" id="alog_8h_html_a1fa89063f6efd128f846fa56e0189552"><div class="ttname"><a href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a></div><div class="ttdeci">#define MUPNP_LOG_AT(severity,...)</div><div class="ttdef"><b>Definition</b> log.h:118</div></div>
 <div class="ttc" id="alog_8h_html_aff1956c487b962b6abc2a145856f5e6e"><div class="ttname"><a href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a></div><div class="ttdeci">#define SEV_DEBUG_L1</div><div class="ttdef"><b>Definition</b> log.h:36</div></div>
 </div><!-- fragment -->
 </div>
@@ -750,6 +752,32 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *</td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afcb438fb03e944c9bface6aedd56e865" name="afcb438fb03e944c9bface6aedd56e865"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcb438fb03e944c9bface6aedd56e865">&#9670;&#160;</a></span>mupnp_log_discovery_event_with_origin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_log_discovery_event_with_origin </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>severity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *</td>          <td class="paramname"><span class="paramname"><em>event</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>origin</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

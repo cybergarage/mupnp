@@ -10,6 +10,7 @@ var log_8c =
     [ "mupnp_log_close_file", "log_8c.html#af5365e2013d9d551e192817b0341e05d", null ],
     [ "mupnp_log_discovery_enabled", "log_8c.html#adb98e14d2e2a6b576ff089d96b68bdeb", null ],
     [ "mupnp_log_discovery_event", "log_8c.html#aa2f3f0ad946be67fee0d933bd67ad3d5", null ],
+    [ "mupnp_log_discovery_event_with_origin", "log_8c.html#afcb438fb03e944c9bface6aedd56e865", null ],
     [ "mupnp_log_emit_line", "log_8c.html#a962f9a57593c83a3cfc3bcfc2fd921a7", null ],
     [ "mupnp_log_escape_message", "log_8c.html#a7e0cb14c11975dba4c8ce390e7d4b606", null ],
     [ "mupnp_log_file_line", "log_8c.html#a506a1c0ef1ccb774d15157786d0b7578", null ],

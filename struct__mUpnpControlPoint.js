@@ -14,6 +14,7 @@ var struct__mUpnpControlPoint =
     [ "diagnosticSendsFailed", "struct__mUpnpControlPoint.html#a7c5153b362834956318588424042c4f8", null ],
     [ "diagnosticSendsSucceeded", "struct__mUpnpControlPoint.html#a35a043112a6c977b166270302cad5908", null ],
     [ "discoveryEpoch", "struct__mUpnpControlPoint.html#ac42f2c596cb3bbf061b99a22e5024922", null ],
+    [ "discoveryWorkQueue", "struct__mUpnpControlPoint.html#a0b11a8bd18ac5dbf0c088cedb1999524", null ],
     [ "eventListeners", "struct__mUpnpControlPoint.html#a1b4bb5bef390e6b50601be316c60f402", null ],
     [ "expCond", "struct__mUpnpControlPoint.html#a45a48ddc445235c0153aef8c9cdb0ac9", null ],
     [ "expMutex", "struct__mUpnpControlPoint.html#adea96f4c3942a8da1fa6a608d0584b25", null ],
