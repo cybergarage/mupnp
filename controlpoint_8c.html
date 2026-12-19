@@ -83,6 +83,8 @@ $(function(){initNavTree('controlpoint_8c.html',''); initResizable(true); });
 Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__mUpnpControlPointFetch.html">_mUpnpControlPointFetch</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -135,8 +137,20 @@ Functions</h2></td></tr>
 <tr class="separator:afa98c7641125219d381d822b689d0b4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0db66e08ee43e7328b689e8152fd8fc3" id="r_a0db66e08ee43e7328b689e8152fd8fc3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0db66e08ee43e7328b689e8152fd8fc3">mupnp_controlpoint_setretaindeviceonscpdfailure</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> retain)</td></tr>
 <tr class="separator:a0db66e08ee43e7328b689e8152fd8fc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae9758afcf832f27d8e5b6743333840ce" id="r_ae9758afcf832f27d8e5b6743333840ce"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="device_8h.html#a65c75151ea2d517a2b378c4a37f127e3">mUpnpDevice</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9758afcf832f27d8e5b6743333840ce">mupnp_controlpoint_createdevicefromssdkpacket</a> (<a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> retainPartial)</td></tr>
-<tr class="separator:ae9758afcf832f27d8e5b6743333840ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a331a75f53969ba6e9173d2fe1e8b16ae" id="r_a331a75f53969ba6e9173d2fe1e8b16ae"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331a75f53969ba6e9173d2fe1e8b16ae">mupnp_controlpoint_getdiagnosticscope</a> (const <a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:a331a75f53969ba6e9173d2fe1e8b16ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a098f1e0d964ffe26389b8b4a7ad8b20e" id="r_a098f1e0d964ffe26389b8b4a7ad8b20e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a098f1e0d964ffe26389b8b4a7ad8b20e">mupnp_controlpoint_begindiagnosticscan</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:a098f1e0d964ffe26389b8b4a7ad8b20e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e154c79d0fd4ccbeb3f5f82eebc250f" id="r_a8e154c79d0fd4ccbeb3f5f82eebc250f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e154c79d0fd4ccbeb3f5f82eebc250f">mupnp_controlpoint_enddiagnosticscan</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, uint64_t scan)</td></tr>
+<tr class="separator:a8e154c79d0fd4ccbeb3f5f82eebc250f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aceac66efc8f5bca76f55f9db7c249653" id="r_aceac66efc8f5bca76f55f9db7c249653"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aceac66efc8f5bca76f55f9db7c249653">mupnp_controlpoint_trace</a> (<a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a> id, const char *event, const char *outcome, const char *reason, int status)</td></tr>
+<tr class="separator:aceac66efc8f5bca76f55f9db7c249653"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a022c7ba83ed0ecb0cdc714d31b6f13fc" id="r_a022c7ba83ed0ecb0cdc714d31b6f13fc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a022c7ba83ed0ecb0cdc714d31b6f13fc">mupnp_controlpoint_tracescpd</a> (<a class="el" href="device_8h.html#a65c75151ea2d517a2b378c4a37f127e3">mUpnpDevice</a> *dev, <a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a> ids)</td></tr>
+<tr class="separator:a022c7ba83ed0ecb0cdc714d31b6f13fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b08c9317a6c36e7849c7ea730b95d2f" id="r_a5b08c9317a6c36e7849c7ea730b95d2f"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b08c9317a6c36e7849c7ea730b95d2f">mupnp_controlpoint_description_outcome</a> (<a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> http, int httpStatus, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> parsed)</td></tr>
+<tr class="separator:a5b08c9317a6c36e7849c7ea730b95d2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a821b1266a12f8d48be28155dd47f973c" id="r_a821b1266a12f8d48be28155dd47f973c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="device_8h.html#a65c75151ea2d517a2b378c4a37f127e3">mUpnpDevice</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a821b1266a12f8d48be28155dd47f973c">mupnp_controlpoint_createdevicefromssdkpacket</a> (<a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> retainPartial, <a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a> ids, const char **failure)</td></tr>
+<tr class="separator:a821b1266a12f8d48be28155dd47f973c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4a302ad9c1c6616c92b82b1cc9ee32cf" id="r_a4a302ad9c1c6616c92b82b1cc9ee32cf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a302ad9c1c6616c92b82b1cc9ee32cf">mupnp_controlpoint_fetchdevice</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt)</td></tr>
 <tr class="separator:a4a302ad9c1c6616c92b82b1cc9ee32cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a95e28779f64cd90a8867daeb97deaf3e" id="r_a95e28779f64cd90a8867daeb97deaf3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95e28779f64cd90a8867daeb97deaf3e">mupnp_controlpoint_adddevicebyssdppacket</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, <a class="el" href="ssdp__server_8h.html#af6c745383baac796f372825da3b666d9">mUpnpSSDPPacket</a> *ssdpPkt)</td></tr>
@@ -194,8 +208,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae9758afcf832f27d8e5b6743333840ce" name="ae9758afcf832f27d8e5b6743333840ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9758afcf832f27d8e5b6743333840ce">&#9670;&#160;</a></span>mupnp_controlpoint_createdevicefromssdkpacket()</h2>
+<a id="a098f1e0d964ffe26389b8b4a7ad8b20e" name="a098f1e0d964ffe26389b8b4a7ad8b20e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a098f1e0d964ffe26389b8b4a7ad8b20e">&#9670;&#160;</a></span>mupnp_controlpoint_begindiagnosticscan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t mupnp_controlpoint_begindiagnosticscan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a821b1266a12f8d48be28155dd47f973c" name="a821b1266a12f8d48be28155dd47f973c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a821b1266a12f8d48be28155dd47f973c">&#9670;&#160;</a></span>mupnp_controlpoint_createdevicefromssdkpacket()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -211,7 +242,17 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a></td>          <td class="paramname"><span class="paramname"><em>retainPartial</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a></td>          <td class="paramname"><span class="paramname"><em>retainPartial</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a></td>          <td class="paramname"><span class="paramname"><em>ids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char **</td>          <td class="paramname"><span class="paramname"><em>failure</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -246,6 +287,61 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a5b08c9317a6c36e7849c7ea730b95d2f" name="a5b08c9317a6c36e7849c7ea730b95d2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b08c9317a6c36e7849c7ea730b95d2f">&#9670;&#160;</a></span>mupnp_controlpoint_description_outcome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char * mupnp_controlpoint_description_outcome </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a></td>          <td class="paramname"><span class="paramname"><em>http</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>httpStatus</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a></td>          <td class="paramname"><span class="paramname"><em>parsed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e154c79d0fd4ccbeb3f5f82eebc250f" name="a8e154c79d0fd4ccbeb3f5f82eebc250f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e154c79d0fd4ccbeb3f5f82eebc250f">&#9670;&#160;</a></span>mupnp_controlpoint_enddiagnosticscan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_controlpoint_enddiagnosticscan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>scan</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -368,6 +464,23 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a331a75f53969ba6e9173d2fe1e8b16ae" name="a331a75f53969ba6e9173d2fe1e8b16ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331a75f53969ba6e9173d2fe1e8b16ae">&#9670;&#160;</a></span>mupnp_controlpoint_getdiagnosticscope()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t mupnp_controlpoint_getdiagnosticscope </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -814,6 +927,79 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if successful; otherwise false </dd></dl>
+
+</div>
+</div>
+<a id="aceac66efc8f5bca76f55f9db7c249653" name="aceac66efc8f5bca76f55f9db7c249653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceac66efc8f5bca76f55f9db7c249653">&#9670;&#160;</a></span>mupnp_controlpoint_trace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_controlpoint_trace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>event</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>outcome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>reason</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>status</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a022c7ba83ed0ecb0cdc714d31b6f13fc" name="a022c7ba83ed0ecb0cdc714d31b6f13fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a022c7ba83ed0ecb0cdc714d31b6f13fc">&#9670;&#160;</a></span>mupnp_controlpoint_tracescpd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_controlpoint_tracescpd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="device_8h.html#a65c75151ea2d517a2b378c4a37f127e3">mUpnpDevice</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmUpnpDiscoveryTrace.html">mUpnpDiscoveryTrace</a></td>          <td class="paramname"><span class="paramname"><em>ids</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

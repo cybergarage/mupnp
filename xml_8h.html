@@ -580,7 +580,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aaada4cedc3a6f1b7dace6571165d98b3">mupnp_xml_node_getchildnodebyname</a>(node, name)</div>
-<div class="ttc" id="axml_8h_html_aaada4cedc3a6f1b7dace6571165d98b3"><div class="ttname"><a href="#aaada4cedc3a6f1b7dace6571165d98b3">mupnp_xml_node_getchildnodebyname</a></div><div class="ttdeci">mUpnpXmlNode * mupnp_xml_node_getchildnodebyname(mUpnpXmlNode *node, const char *name)</div><div class="ttdef"><b>Definition</b> xml_node.c:240</div></div>
+<div class="ttc" id="axml_8h_html_aaada4cedc3a6f1b7dace6571165d98b3"><div class="ttname"><a href="#aaada4cedc3a6f1b7dace6571165d98b3">mupnp_xml_node_getchildnodebyname</a></div><div class="ttdeci">mUpnpXmlNode * mupnp_xml_node_getchildnodebyname(mUpnpXmlNode *node, const char *name)</div><div class="ttdef"><b>Definition</b> xml_node.c:252</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -627,7 +627,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="string_8h.html#a119c63fc50766fbb0583e6ff44cac017">mupnp_str2int</a>(<a class="code hl_function" href="#a6f202591df140c494e7a48abae79ea99">mupnp_xml_node_getchildnodevalue</a>(node, name))</div>
 <div class="ttc" id="astring_8h_html_a119c63fc50766fbb0583e6ff44cac017"><div class="ttname"><a href="string_8h.html#a119c63fc50766fbb0583e6ff44cac017">mupnp_str2int</a></div><div class="ttdeci">#define mupnp_str2int(value)</div><div class="ttdoc">Convert string to integer (NULL-safe)</div><div class="ttdef"><b>Definition</b> string.h:385</div></div>
-<div class="ttc" id="axml_8h_html_a6f202591df140c494e7a48abae79ea99"><div class="ttname"><a href="#a6f202591df140c494e7a48abae79ea99">mupnp_xml_node_getchildnodevalue</a></div><div class="ttdeci">const char * mupnp_xml_node_getchildnodevalue(mUpnpXmlNode *node, const char *name)</div><div class="ttdef"><b>Definition</b> xml_node.c:252</div></div>
+<div class="ttc" id="axml_8h_html_a6f202591df140c494e7a48abae79ea99"><div class="ttname"><a href="#a6f202591df140c494e7a48abae79ea99">mupnp_xml_node_getchildnodevalue</a></div><div class="ttdeci">const char * mupnp_xml_node_getchildnodevalue(mUpnpXmlNode *node, const char *name)</div><div class="ttdef"><b>Definition</b> xml_node.c:264</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -799,7 +799,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((<a class="code hl_function" href="#a18b68e8fabac6ea52b36352117100813">mupnp_xml_node_getchildnodes</a>(node) != NULL) ? <a class="code hl_define" href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a> : <span class="keyword">false</span>)</div>
 <div class="ttc" id="atypedef_8h_html_a41f9c5fb8b08eb5dc3edce4dcb37fee7"><div class="ttname"><a href="typedef_8h.html#a41f9c5fb8b08eb5dc3edce4dcb37fee7">true</a></div><div class="ttdeci">#define true</div><div class="ttdef"><b>Definition</b> typedef.h:66</div></div>
-<div class="ttc" id="axml_8h_html_a18b68e8fabac6ea52b36352117100813"><div class="ttname"><a href="#a18b68e8fabac6ea52b36352117100813">mupnp_xml_node_getchildnodes</a></div><div class="ttdeci">mUpnpXmlNode * mupnp_xml_node_getchildnodes(mUpnpXmlNode *node)</div><div class="ttdef"><b>Definition</b> xml_node.c:228</div></div>
+<div class="ttc" id="axml_8h_html_a18b68e8fabac6ea52b36352117100813"><div class="ttname"><a href="#a18b68e8fabac6ea52b36352117100813">mupnp_xml_node_getchildnodes</a></div><div class="ttdeci">mUpnpXmlNode * mupnp_xml_node_getchildnodes(mUpnpXmlNode *node)</div><div class="ttdef"><b>Definition</b> xml_node.c:240</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1170,7 +1170,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="list_8c.html#a579e25386f2e6d3a763a0943b7745b36">mupnp_list_clear</a>((<a class="code hl_struct" href="struct__mUpnpList.html">mUpnpList</a>*)(nodeList), (<a class="code hl_typedef" href="list_8h.html#a067b9d8a69c3d6a30dc960dfcc6fc95e">MUPNP_LIST_DESTRUCTORFUNC</a>)<a class="code hl_function" href="#aed706038d9de2a3829ba75f964b213b8">mupnp_xml_node_delete</a>)</div>
-<div class="ttc" id="axml_8h_html_aed706038d9de2a3829ba75f964b213b8"><div class="ttname"><a href="#aed706038d9de2a3829ba75f964b213b8">mupnp_xml_node_delete</a></div><div class="ttdeci">void mupnp_xml_node_delete(mUpnpXmlNode *node)</div><div class="ttdef"><b>Definition</b> xml_node.c:60</div></div>
+<div class="ttc" id="axml_8h_html_aed706038d9de2a3829ba75f964b213b8"><div class="ttname"><a href="#aed706038d9de2a3829ba75f964b213b8">mupnp_xml_node_delete</a></div><div class="ttdeci">void mupnp_xml_node_delete(mUpnpXmlNode *node)</div><div class="ttdef"><b>Definition</b> xml_node.c:62</div></div>
 </div><!-- fragment -->
 </div>
 </div>

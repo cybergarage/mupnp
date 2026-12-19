@@ -3,6 +3,8 @@ var struct__mUpnpControlPoint =
     [ "deviceList", "struct__mUpnpControlPoint.html#a7638855a69b0a6bc5ab15b43ee7621ae", null ],
     [ "deviceListener", "struct__mUpnpControlPoint.html#af3b87b9d8c2a72732dd1d6dc537e2e9d", null ],
     [ "deviceRootNodeList", "struct__mUpnpControlPoint.html#a023291dee87610a78e80c369ebdc14f5", null ],
+    [ "diagnosticScan", "struct__mUpnpControlPoint.html#abd49dcfd06e22d782e3a7e2ab6f5fc8e", null ],
+    [ "diagnosticScope", "struct__mUpnpControlPoint.html#a825a3da0b8388b1b3e92dc27e663cecc", null ],
     [ "discoveryEpoch", "struct__mUpnpControlPoint.html#ac42f2c596cb3bbf061b99a22e5024922", null ],
     [ "eventListeners", "struct__mUpnpControlPoint.html#a1b4bb5bef390e6b50601be316c60f402", null ],
     [ "expCond", "struct__mUpnpControlPoint.html#a45a48ddc445235c0153aef8c9cdb0ac9", null ],

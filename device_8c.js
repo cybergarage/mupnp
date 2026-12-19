@@ -47,6 +47,7 @@ var device_8c =
     [ "mupnp_device_optstreq", "device_8c.html#a504e9158f8d19f390afab9a761f44ad2", null ],
     [ "mupnp_device_parsedescription", "device_8c.html#a1cfd480edf457d8b980743f1110887d4", null ],
     [ "mupnp_device_parsedescriptionurl", "device_8c.html#af155e0f6bbcfe9d77d969185d8b9736f", null ],
+    [ "mupnp_device_parsedescriptionurlwithstatus", "device_8c.html#a402934223764488f70e283ffc74d329a", null ],
     [ "mupnp_device_postsearchresponse", "device_8c.html#acb869c095d2c30dcbc4ccc500fb769e8", null ],
     [ "mupnp_device_setactionlistener", "device_8c.html#ae6e0dbb589b5c06aeb99d9635a22eab0", null ],
     [ "mupnp_device_setdevicenode", "device_8c.html#ad4571d489b92296bb482403e7d3a1a38", null ],

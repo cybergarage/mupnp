@@ -67,12 +67,21 @@ $(function(){initNavTree('log_8h.html',''); initResizable(true); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
 <a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">log.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<table class="memberdecls">
+<div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:acc21c0a19963ec7e1e317eeddb9ff375" id="r_acc21c0a19963ec7e1e317eeddb9ff375"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc21c0a19963ec7e1e317eeddb9ff375">MAX_LOG_STRING</a>&#160;&#160;&#160;2048</td></tr>
@@ -113,33 +122,52 @@ Macros</h2></td></tr>
 <tr class="separator:aee979e2b76fe3dabc6e562879a7b8b5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af54f8c5aa91ef207a79710546cb0beb4" id="r_af54f8c5aa91ef207a79710546cb0beb4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af54f8c5aa91ef207a79710546cb0beb4">SEV_ALL</a>&#160;&#160;&#160;(<a class="el" href="#a8dfdab21c3d8bc957494766588872a71">SEV_ERROR</a> | <a class="el" href="#a64b1d584b5e9e8bcccab22bcab06f4b9">SEV_WARNING</a> | <a class="el" href="#a18dfe01e9f73ad56aa93dc03506f4c55">SEV_INFO</a> | <a class="el" href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a> | <a class="el" href="#a5b727c05fadfb31a7eb0d7f05fdc5484">SEV_DEBUG_L2</a> | <a class="el" href="#a0a59f01f7aa83089ad38be860f8a6d10">SEV_DEBUG_L3</a> | <a class="el" href="#a3bd5da9ddb0e66d6494af0de21315f39">SEV_DEBUG_L4</a> | <a class="el" href="#a4e049a7403a1f076b3a19e3d24ebd9cd">SEV_DEBUG_L5</a>)</td></tr>
 <tr class="separator:af54f8c5aa91ef207a79710546cb0beb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a878718528aad24b0082ced4e0be527e5" id="r_a878718528aad24b0082ced4e0be527e5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a878718528aad24b0082ced4e0be527e5">mupnp_log_error</a>(format...)</td></tr>
-<tr class="separator:a878718528aad24b0082ced4e0be527e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab54ad10ac42c4448748d6b0fdaba05f2" id="r_ab54ad10ac42c4448748d6b0fdaba05f2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab54ad10ac42c4448748d6b0fdaba05f2">mupnp_log_warning</a>(format...)</td></tr>
-<tr class="separator:ab54ad10ac42c4448748d6b0fdaba05f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:affa459c5d5a9df9afc423ef187f55b0d" id="r_affa459c5d5a9df9afc423ef187f55b0d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affa459c5d5a9df9afc423ef187f55b0d">mupnp_log_info</a>(format...)</td></tr>
-<tr class="separator:affa459c5d5a9df9afc423ef187f55b0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad9015a81bba8e4eb9cf86ddc040a9391" id="r_ad9015a81bba8e4eb9cf86ddc040a9391"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9015a81bba8e4eb9cf86ddc040a9391">mupnp_log_debug</a>(format...)</td></tr>
-<tr class="separator:ad9015a81bba8e4eb9cf86ddc040a9391"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7195a2f35b4e62d76d61dcca3284769d" id="r_a7195a2f35b4e62d76d61dcca3284769d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7195a2f35b4e62d76d61dcca3284769d">mupnp_log_debug_l4</a>(format...)</td></tr>
-<tr class="separator:a7195a2f35b4e62d76d61dcca3284769d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f8414eeb35b1557483d02a80e443cd6" id="r_a4f8414eeb35b1557483d02a80e443cd6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f8414eeb35b1557483d02a80e443cd6">mupnp_log_debug_l5</a>(format...)</td></tr>
-<tr class="separator:a4f8414eeb35b1557483d02a80e443cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adf23c97b7bad2cc5ced282d19a731dbd" id="r_adf23c97b7bad2cc5ced282d19a731dbd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf23c97b7bad2cc5ced282d19a731dbd">mupnp_log_debug_s</a>(format...)</td></tr>
-<tr class="separator:adf23c97b7bad2cc5ced282d19a731dbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abcd1c7e367c8289b3ba13dcfc68c998d" id="r_abcd1c7e367c8289b3ba13dcfc68c998d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcd1c7e367c8289b3ba13dcfc68c998d">mupnp_log_debug_a</a>(format...)</td></tr>
-<tr class="separator:abcd1c7e367c8289b3ba13dcfc68c998d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fa89063f6efd128f846fa56e0189552" id="r_a1fa89063f6efd128f846fa56e0189552"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(severity, ...)</td></tr>
+<tr class="separator:a1fa89063f6efd128f846fa56e0189552"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1407d9b2841cdb53ca57a6f5d807c8a" id="r_af1407d9b2841cdb53ca57a6f5d807c8a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1407d9b2841cdb53ca57a6f5d807c8a">mupnp_log_error</a>(...)</td></tr>
+<tr class="separator:af1407d9b2841cdb53ca57a6f5d807c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cc944355e003cb9a86eeb7706f1d4a7" id="r_a8cc944355e003cb9a86eeb7706f1d4a7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cc944355e003cb9a86eeb7706f1d4a7">mupnp_log_warning</a>(...)</td></tr>
+<tr class="separator:a8cc944355e003cb9a86eeb7706f1d4a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac63c557d895d823b6233abacd0374c2a" id="r_ac63c557d895d823b6233abacd0374c2a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac63c557d895d823b6233abacd0374c2a">mupnp_log_info</a>(...)</td></tr>
+<tr class="separator:ac63c557d895d823b6233abacd0374c2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b3c03bb2330b699d344fd586a878bc1" id="r_a3b3c03bb2330b699d344fd586a878bc1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b3c03bb2330b699d344fd586a878bc1">mupnp_log_debug</a>(...)</td></tr>
+<tr class="separator:a3b3c03bb2330b699d344fd586a878bc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70cf83b45e4c0b597563e0ddb3d4480c" id="r_a70cf83b45e4c0b597563e0ddb3d4480c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70cf83b45e4c0b597563e0ddb3d4480c">mupnp_log_debug_s</a>(...)</td></tr>
+<tr class="separator:a70cf83b45e4c0b597563e0ddb3d4480c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab55bf1727d0e032b0fd6c7b2ab0f8a5a" id="r_ab55bf1727d0e032b0fd6c7b2ab0f8a5a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab55bf1727d0e032b0fd6c7b2ab0f8a5a">mupnp_log_debug_a</a>(...)</td></tr>
+<tr class="separator:ab55bf1727d0e032b0fd6c7b2ab0f8a5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c08f62795cf3e4508792a60b531ac14" id="r_a0c08f62795cf3e4508792a60b531ac14"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c08f62795cf3e4508792a60b531ac14">mupnp_log_debug_l4</a>(...)</td></tr>
+<tr class="separator:a0c08f62795cf3e4508792a60b531ac14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5698a6cf3fb6679e51513a8e775c7b17" id="r_a5698a6cf3fb6679e51513a8e775c7b17"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5698a6cf3fb6679e51513a8e775c7b17">mupnp_log_debug_l5</a>(...)</td></tr>
+<tr class="separator:a5698a6cf3fb6679e51513a8e775c7b17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ab218d28a9eb2651874988a36450eabde" id="r_ab218d28a9eb2651874988a36450eabde"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab218d28a9eb2651874988a36450eabde">mUpnpLogJSONLHandler</a>) (const char *line, size_t size, void *context)</td></tr>
+<tr class="separator:ab218d28a9eb2651874988a36450eabde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a633faa6e2f15d009c259332b35164065" id="r_a633faa6e2f15d009c259332b35164065"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a633faa6e2f15d009c259332b35164065">mUpnpLogContextRelease</a>) (void *context)</td></tr>
+<tr class="separator:a633faa6e2f15d009c259332b35164065"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3b7cd2fe8361b8b08bf0c36449535741" id="r_a3b7cd2fe8361b8b08bf0c36449535741"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a> (int severity, const char *file, int lineN, const char *function, const char *format,...)</td></tr>
 <tr class="separator:a3b7cd2fe8361b8b08bf0c36449535741"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa07698ddba414fc45cbe20d82c70d35" id="r_aaa07698ddba414fc45cbe20d82c70d35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa07698ddba414fc45cbe20d82c70d35">mupnp_log_set_separator</a> (char *s)</td></tr>
-<tr class="separator:aaa07698ddba414fc45cbe20d82c70d35"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a70e38982cdcd040ee2e921ebbe04510a" id="r_a70e38982cdcd040ee2e921ebbe04510a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70e38982cdcd040ee2e921ebbe04510a">mupnp_log_add_target</a> (char *target, int severityMask)</td></tr>
-<tr class="separator:a70e38982cdcd040ee2e921ebbe04510a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39d4d44871a0fe9e26b780a39f113be3" id="r_a39d4d44871a0fe9e26b780a39f113be3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39d4d44871a0fe9e26b780a39f113be3">mupnp_log_set_separator</a> (const char *s)</td></tr>
+<tr class="separator:a39d4d44871a0fe9e26b780a39f113be3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e40b098662def46a8feee3e3b42357e" id="r_a8e40b098662def46a8feee3e3b42357e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e40b098662def46a8feee3e3b42357e">mupnp_log_add_target</a> (const char *target, int severityMask)</td></tr>
+<tr class="separator:a8e40b098662def46a8feee3e3b42357e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83f46c163fbb131b8efb84ad36de3d9a" id="r_a83f46c163fbb131b8efb84ad36de3d9a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83f46c163fbb131b8efb84ad36de3d9a">mupnp_log_clear_targets</a> (void)</td></tr>
 <tr class="separator:a83f46c163fbb131b8efb84ad36de3d9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36035714088f090cf01b7c76882ca96a" id="r_a36035714088f090cf01b7c76882ca96a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36035714088f090cf01b7c76882ca96a">mupnp_log_set_jsonl_handler</a> (<a class="el" href="#ab218d28a9eb2651874988a36450eabde">mUpnpLogJSONLHandler</a> handler, void *context, <a class="el" href="#a633faa6e2f15d009c259332b35164065">mUpnpLogContextRelease</a> release, int severityMask, int shareSafeOnly)</td></tr>
+<tr class="separator:a36035714088f090cf01b7c76882ca96a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6eae2dcdbb61883890f6da378a9d7825" id="r_a6eae2dcdbb61883890f6da378a9d7825"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6eae2dcdbb61883890f6da378a9d7825">mupnp_log_next_diagnostic_id</a> (void)</td></tr>
+<tr class="separator:a6eae2dcdbb61883890f6da378a9d7825"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb98e14d2e2a6b576ff089d96b68bdeb" id="r_adb98e14d2e2a6b576ff089d96b68bdeb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb98e14d2e2a6b576ff089d96b68bdeb">mupnp_log_discovery_enabled</a> (void)</td></tr>
+<tr class="separator:adb98e14d2e2a6b576ff089d96b68bdeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2f3f0ad946be67fee0d933bd67ad3d5" id="r_aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f3f0ad946be67fee0d933bd67ad3d5">mupnp_log_discovery_event</a> (int severity, const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *event)</td></tr>
+<tr class="separator:aa2f3f0ad946be67fee0d933bd67ad3d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0d12e189385878613f5541058f0c50a" id="r_ae0d12e189385878613f5541058f0c50a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0d12e189385878613f5541058f0c50a">mupnp_log_is_enabled</a> (int severity)</td></tr>
+<tr class="separator:ae0d12e189385878613f5541058f0c50a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="acc21c0a19963ec7e1e317eeddb9ff375" name="acc21c0a19963ec7e1e317eeddb9ff375"></a>
@@ -156,8 +184,34 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad9015a81bba8e4eb9cf86ddc040a9391" name="ad9015a81bba8e4eb9cf86ddc040a9391"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9015a81bba8e4eb9cf86ddc040a9391">&#9670;&#160;</a></span>mupnp_log_debug</h2>
+<a id="a1fa89063f6efd128f846fa56e0189552" name="a1fa89063f6efd128f846fa56e0189552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fa89063f6efd128f846fa56e0189552">&#9670;&#160;</a></span>MUPNP_LOG_AT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MUPNP_LOG_AT</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>severity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">  <span class="keywordflow">do</span> { \</div>
+<div class="line">  if (<a class="code hl_function" href="#ae0d12e189385878613f5541058f0c50a">mupnp_log_is_enabled</a>(severity)) \</div>
+<div class="line">    mupnp_log_print((severity), NULL, 0, NULL, __VA_ARGS__); \</div>
+<div class="line">} <span class="keywordflow">while</span> (0)</div>
+<div class="ttc" id="alog_8h_html_ae0d12e189385878613f5541058f0c50a"><div class="ttname"><a href="#ae0d12e189385878613f5541058f0c50a">mupnp_log_is_enabled</a></div><div class="ttdeci">int mupnp_log_is_enabled(int severity)</div><div class="ttdef"><b>Definition</b> log.c:140</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a3b3c03bb2330b699d344fd586a878bc1" name="a3b3c03bb2330b699d344fd586a878bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b3c03bb2330b699d344fd586a878bc1">&#9670;&#160;</a></span>mupnp_log_debug</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -165,16 +219,19 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_debug</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a1fa89063f6efd128f846fa56e0189552"><div class="ttname"><a href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a></div><div class="ttdeci">#define MUPNP_LOG_AT(severity,...)</div><div class="ttdef"><b>Definition</b> log.h:96</div></div>
+<div class="ttc" id="alog_8h_html_aff1956c487b962b6abc2a145856f5e6e"><div class="ttname"><a href="#aff1956c487b962b6abc2a145856f5e6e">SEV_DEBUG_L1</a></div><div class="ttdeci">#define SEV_DEBUG_L1</div><div class="ttdef"><b>Definition</b> log.h:36</div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<a id="abcd1c7e367c8289b3ba13dcfc68c998d" name="abcd1c7e367c8289b3ba13dcfc68c998d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abcd1c7e367c8289b3ba13dcfc68c998d">&#9670;&#160;</a></span>mupnp_log_debug_a</h2>
+<a id="ab55bf1727d0e032b0fd6c7b2ab0f8a5a" name="ab55bf1727d0e032b0fd6c7b2ab0f8a5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab55bf1727d0e032b0fd6c7b2ab0f8a5a">&#9670;&#160;</a></span>mupnp_log_debug_a</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -182,16 +239,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_debug_a</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a0a59f01f7aa83089ad38be860f8a6d10">SEV_DEBUG_L3</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a0a59f01f7aa83089ad38be860f8a6d10"><div class="ttname"><a href="#a0a59f01f7aa83089ad38be860f8a6d10">SEV_DEBUG_L3</a></div><div class="ttdeci">#define SEV_DEBUG_L3</div><div class="ttdef"><b>Definition</b> log.h:42</div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<a id="a7195a2f35b4e62d76d61dcca3284769d" name="a7195a2f35b4e62d76d61dcca3284769d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7195a2f35b4e62d76d61dcca3284769d">&#9670;&#160;</a></span>mupnp_log_debug_l4</h2>
+<a id="a0c08f62795cf3e4508792a60b531ac14" name="a0c08f62795cf3e4508792a60b531ac14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c08f62795cf3e4508792a60b531ac14">&#9670;&#160;</a></span>mupnp_log_debug_l4</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -199,16 +258,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_debug_l4</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a3bd5da9ddb0e66d6494af0de21315f39">SEV_DEBUG_L4</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a3bd5da9ddb0e66d6494af0de21315f39"><div class="ttname"><a href="#a3bd5da9ddb0e66d6494af0de21315f39">SEV_DEBUG_L4</a></div><div class="ttdeci">#define SEV_DEBUG_L4</div><div class="ttdef"><b>Definition</b> log.h:47</div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<a id="a4f8414eeb35b1557483d02a80e443cd6" name="a4f8414eeb35b1557483d02a80e443cd6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f8414eeb35b1557483d02a80e443cd6">&#9670;&#160;</a></span>mupnp_log_debug_l5</h2>
+<a id="a5698a6cf3fb6679e51513a8e775c7b17" name="a5698a6cf3fb6679e51513a8e775c7b17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5698a6cf3fb6679e51513a8e775c7b17">&#9670;&#160;</a></span>mupnp_log_debug_l5</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -216,16 +277,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_debug_l5</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a4e049a7403a1f076b3a19e3d24ebd9cd">SEV_DEBUG_L5</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a4e049a7403a1f076b3a19e3d24ebd9cd"><div class="ttname"><a href="#a4e049a7403a1f076b3a19e3d24ebd9cd">SEV_DEBUG_L5</a></div><div class="ttdeci">#define SEV_DEBUG_L5</div><div class="ttdef"><b>Definition</b> log.h:52</div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<a id="adf23c97b7bad2cc5ced282d19a731dbd" name="adf23c97b7bad2cc5ced282d19a731dbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf23c97b7bad2cc5ced282d19a731dbd">&#9670;&#160;</a></span>mupnp_log_debug_s</h2>
+<a id="a70cf83b45e4c0b597563e0ddb3d4480c" name="a70cf83b45e4c0b597563e0ddb3d4480c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70cf83b45e4c0b597563e0ddb3d4480c">&#9670;&#160;</a></span>mupnp_log_debug_s</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -233,16 +296,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_debug_s</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a5b727c05fadfb31a7eb0d7f05fdc5484">SEV_DEBUG_L2</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a5b727c05fadfb31a7eb0d7f05fdc5484"><div class="ttname"><a href="#a5b727c05fadfb31a7eb0d7f05fdc5484">SEV_DEBUG_L2</a></div><div class="ttdeci">#define SEV_DEBUG_L2</div><div class="ttdef"><b>Definition</b> log.h:39</div></div>
+</div><!-- fragment -->
 </div>
 </div>
-<a id="a878718528aad24b0082ced4e0be527e5" name="a878718528aad24b0082ced4e0be527e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a878718528aad24b0082ced4e0be527e5">&#9670;&#160;</a></span>mupnp_log_error</h2>
+<a id="af1407d9b2841cdb53ca57a6f5d807c8a" name="af1407d9b2841cdb53ca57a6f5d807c8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1407d9b2841cdb53ca57a6f5d807c8a">&#9670;&#160;</a></span>mupnp_log_error</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -250,19 +315,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_error</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a>(<a class="code hl_define" href="#a8dfdab21c3d8bc957494766588872a71">SEV_ERROR</a>, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)</div>
-<div class="ttc" id="alog_8h_html_a3b7cd2fe8361b8b08bf0c36449535741"><div class="ttname"><a href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a></div><div class="ttdeci">void mupnp_log_print(int severity, const char *file, int lineN, const char *function, const char *format,...)</div><div class="ttdef"><b>Definition</b> log.c:193</div></div>
-<div class="ttc" id="alog_8h_html_a8dfdab21c3d8bc957494766588872a71"><div class="ttname"><a href="#a8dfdab21c3d8bc957494766588872a71">SEV_ERROR</a></div><div class="ttdeci">#define SEV_ERROR</div><div class="ttdef"><b>Definition</b> log.h:24</div></div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a8dfdab21c3d8bc957494766588872a71">SEV_ERROR</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a8dfdab21c3d8bc957494766588872a71"><div class="ttname"><a href="#a8dfdab21c3d8bc957494766588872a71">SEV_ERROR</a></div><div class="ttdeci">#define SEV_ERROR</div><div class="ttdef"><b>Definition</b> log.h:27</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="affa459c5d5a9df9afc423ef187f55b0d" name="affa459c5d5a9df9afc423ef187f55b0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#affa459c5d5a9df9afc423ef187f55b0d">&#9670;&#160;</a></span>mupnp_log_info</h2>
+<a id="ac63c557d895d823b6233abacd0374c2a" name="ac63c557d895d823b6233abacd0374c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac63c557d895d823b6233abacd0374c2a">&#9670;&#160;</a></span>mupnp_log_info</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -270,18 +334,18 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_info</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a>(<a class="code hl_define" href="#a18dfe01e9f73ad56aa93dc03506f4c55">SEV_INFO</a>, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)</div>
-<div class="ttc" id="alog_8h_html_a18dfe01e9f73ad56aa93dc03506f4c55"><div class="ttname"><a href="#a18dfe01e9f73ad56aa93dc03506f4c55">SEV_INFO</a></div><div class="ttdeci">#define SEV_INFO</div><div class="ttdef"><b>Definition</b> log.h:30</div></div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a18dfe01e9f73ad56aa93dc03506f4c55">SEV_INFO</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a18dfe01e9f73ad56aa93dc03506f4c55"><div class="ttname"><a href="#a18dfe01e9f73ad56aa93dc03506f4c55">SEV_INFO</a></div><div class="ttdeci">#define SEV_INFO</div><div class="ttdef"><b>Definition</b> log.h:33</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ab54ad10ac42c4448748d6b0fdaba05f2" name="ab54ad10ac42c4448748d6b0fdaba05f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab54ad10ac42c4448748d6b0fdaba05f2">&#9670;&#160;</a></span>mupnp_log_warning</h2>
+<a id="a8cc944355e003cb9a86eeb7706f1d4a7" name="a8cc944355e003cb9a86eeb7706f1d4a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cc944355e003cb9a86eeb7706f1d4a7">&#9670;&#160;</a></span>mupnp_log_warning</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -289,13 +353,13 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">#define mupnp_log_warning</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>format...</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a3b7cd2fe8361b8b08bf0c36449535741">mupnp_log_print</a>(<a class="code hl_define" href="#a64b1d584b5e9e8bcccab22bcab06f4b9">SEV_WARNING</a>, __FILE__, __LINE__, __PRETTY_FUNCTION__, format)</div>
-<div class="ttc" id="alog_8h_html_a64b1d584b5e9e8bcccab22bcab06f4b9"><div class="ttname"><a href="#a64b1d584b5e9e8bcccab22bcab06f4b9">SEV_WARNING</a></div><div class="ttdeci">#define SEV_WARNING</div><div class="ttdef"><b>Definition</b> log.h:27</div></div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1fa89063f6efd128f846fa56e0189552">MUPNP_LOG_AT</a>(<a class="code hl_define" href="#a64b1d584b5e9e8bcccab22bcab06f4b9">SEV_WARNING</a>, __VA_ARGS__)</div>
+<div class="ttc" id="alog_8h_html_a64b1d584b5e9e8bcccab22bcab06f4b9"><div class="ttname"><a href="#a64b1d584b5e9e8bcccab22bcab06f4b9">SEV_WARNING</a></div><div class="ttdeci">#define SEV_WARNING</div><div class="ttdef"><b>Definition</b> log.h:30</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -551,9 +615,38 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a633faa6e2f15d009c259332b35164065" name="a633faa6e2f15d009c259332b35164065"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633faa6e2f15d009c259332b35164065">&#9670;&#160;</a></span>mUpnpLogContextRelease</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* mUpnpLogContextRelease) (void *context)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab218d28a9eb2651874988a36450eabde" name="ab218d28a9eb2651874988a36450eabde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab218d28a9eb2651874988a36450eabde">&#9670;&#160;</a></span>mUpnpLogJSONLHandler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* mUpnpLogJSONLHandler) (const char *line, size_t size, void *context)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a70e38982cdcd040ee2e921ebbe04510a" name="a70e38982cdcd040ee2e921ebbe04510a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a70e38982cdcd040ee2e921ebbe04510a">&#9670;&#160;</a></span>mupnp_log_add_target()</h2>
+<a id="a8e40b098662def46a8feee3e3b42357e" name="a8e40b098662def46a8feee3e3b42357e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e40b098662def46a8feee3e3b42357e">&#9670;&#160;</a></span>mupnp_log_add_target()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -561,22 +654,15 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">int mupnp_log_add_target </td>
           <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mask</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>severityMask</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Add new logging target </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">target</td><td>String identifying the logging target (Currently stdout|stderr|FILENAME) </td></tr>
-    <tr><td class="paramname">mask</td><td>Bitmask defining what messages are to be printed into this target </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -594,7 +680,78 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Clear target list </p>
+
+</div>
+</div>
+<a id="adb98e14d2e2a6b576ff089d96b68bdeb" name="adb98e14d2e2a6b576ff089d96b68bdeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb98e14d2e2a6b576ff089d96b68bdeb">&#9670;&#160;</a></span>mupnp_log_discovery_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mupnp_log_discovery_enabled </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa2f3f0ad946be67fee0d933bd67ad3d5" name="aa2f3f0ad946be67fee0d933bd67ad3d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2f3f0ad946be67fee0d933bd67ad3d5">&#9670;&#160;</a></span>mupnp_log_discovery_event()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_log_discovery_event </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>severity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structmUpnpLogDiscoveryEvent.html">mUpnpLogDiscoveryEvent</a> *</td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae0d12e189385878613f5541058f0c50a" name="ae0d12e189385878613f5541058f0c50a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d12e189385878613f5541058f0c50a">&#9670;&#160;</a></span>mupnp_log_is_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mupnp_log_is_enabled </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>severity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6eae2dcdbb61883890f6da378a9d7825" name="a6eae2dcdbb61883890f6da378a9d7825"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6eae2dcdbb61883890f6da378a9d7825">&#9670;&#160;</a></span>mupnp_log_next_diagnostic_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t mupnp_log_next_diagnostic_id </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -636,22 +793,47 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Multiplex log messages into different targets (streams), should be used via convenience macros </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">severity</td><td>Message severity </td></tr>
-    <tr><td class="paramname">file</td><td>File name where the function is called </td></tr>
-    <tr><td class="paramname">line_n</td><td>Line number where the function is called </td></tr>
-    <tr><td class="paramname">function</td><td>Function name where this function is called </td></tr>
-    <tr><td class="paramname">format</td><td>Format string for the actual log message </td></tr>
-    <tr><td class="paramname">...</td><td>Possible parameters for the format string </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
-<a id="aaa07698ddba414fc45cbe20d82c70d35" name="aaa07698ddba414fc45cbe20d82c70d35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa07698ddba414fc45cbe20d82c70d35">&#9670;&#160;</a></span>mupnp_log_set_separator()</h2>
+<a id="a36035714088f090cf01b7c76882ca96a" name="a36035714088f090cf01b7c76882ca96a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36035714088f090cf01b7c76882ca96a">&#9670;&#160;</a></span>mupnp_log_set_jsonl_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mupnp_log_set_jsonl_handler </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab218d28a9eb2651874988a36450eabde">mUpnpLogJSONLHandler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a633faa6e2f15d009c259332b35164065">mUpnpLogContextRelease</a></td>          <td class="paramname"><span class="paramname"><em>release</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>severityMask</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>shareSafeOnly</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a39d4d44871a0fe9e26b780a39f113be3" name="a39d4d44871a0fe9e26b780a39f113be3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39d4d44871a0fe9e26b780a39f113be3">&#9670;&#160;</a></span>mupnp_log_set_separator()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -659,17 +841,11 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void mupnp_log_set_separator </td>
           <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Set log item separator </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>String to use as a log item separator </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>

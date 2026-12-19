@@ -25,19 +25,19 @@
 var NAVTREE =
 [
   [ "mUPnP for C", "index.html", [
-    [ "Building the Library and Samples", "index.html#autotoc_md214", [
-      [ "Unix", "index.html#autotoc_md215", null ],
-      [ "Homebrew (macOS, Linux)", "index.html#autotoc_md216", null ],
-      [ "macOS", "index.html#autotoc_md217", null ],
-      [ "ESP32 (ESP-IDF)", "index.html#autotoc_md218", null ],
-      [ "Windows", "index.html#autotoc_md219", null ]
+    [ "Building the Library and Samples", "index.html#autotoc_md215", [
+      [ "Unix", "index.html#autotoc_md216", null ],
+      [ "Homebrew (macOS, Linux)", "index.html#autotoc_md217", null ],
+      [ "macOS", "index.html#autotoc_md218", null ],
+      [ "ESP32 (ESP-IDF)", "index.html#autotoc_md219", null ],
+      [ "Windows", "index.html#autotoc_md220", null ]
     ] ],
-    [ "References", "index.html#autotoc_md220", [
-      [ "mUPnP for C", "index.html#autotoc_md221", null ],
-      [ "mUPnP for Objective-C", "index.html#autotoc_md222", null ]
+    [ "References", "index.html#autotoc_md221", [
+      [ "mUPnP for C", "index.html#autotoc_md222", null ],
+      [ "mUPnP for Objective-C", "index.html#autotoc_md223", null ]
     ] ],
-    [ "Examples", "index.html#autotoc_md223", null ],
-    [ "Adoption and Usage", "index.html#autotoc_md224", null ],
+    [ "Examples", "index.html#autotoc_md224", null ],
+    [ "Adoption and Usage", "index.html#autotoc_md225", null ],
     [ "Adoption evidence", "md_doc_2adoption.html", [
       [ "Nokia 770 — Media Streamer", "md_doc_2adoption.html#autotoc_md10", null ],
       [ "Panasonic", "md_doc_2adoption.html#autotoc_md11", null ],
@@ -126,155 +126,157 @@ var NAVTREE =
         [ "3.4 Control", "md_doc_2mupnpobjcproguide.html#autotoc_md80", null ],
         [ "3.5 Descriptions", "md_doc_2mupnpobjcproguide.html#autotoc_md81", null ]
       ] ],
-      [ "Swift framework consumers", "md_doc_2mupnpobjcproguide.html#autotoc_md82", null ]
+      [ "Swift framework consumers", "md_doc_2mupnpobjcproguide.html#autotoc_md82", [
+        [ "Runtime JSONL logging and share-safe discovery", "md_doc_2mupnpobjcproguide.html#autotoc_md83", null ]
+      ] ]
     ] ],
     [ "Signal-free native POSIX shutdown", "md_doc_2posix-shutdown.html", null ],
     [ "Release preparation and publication", "md_doc_2releasing.html", null ],
     [ "修正結果（2026-10-05）", "md_doc_2security-audit-2026-10-05.html", [
-      [ "修正と検証の対応", "md_doc_2security-audit-2026-10-05.html#autotoc_md86", null ],
-      [ "検証コマンドと結果", "md_doc_2security-audit-2026-10-05.html#autotoc_md87", null ],
-      [ "PRのCI指摘への対応", "md_doc_2security-audit-2026-10-05.html#autotoc_md88", null ],
-      [ "マージ後の寿命管理の追補", "md_doc_2security-audit-2026-10-05.html#autotoc_md89", null ],
-      [ "互換性と検証範囲", "md_doc_2security-audit-2026-10-05.html#autotoc_md90", null ],
-      [ "Security Review: mupnp", "md_doc_2security-audit-2026-10-05.html#autotoc_md92", [
-        [ "Scope", "md_doc_2security-audit-2026-10-05.html#autotoc_md93", [
-          [ "Scan Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md94", null ]
+      [ "修正と検証の対応", "md_doc_2security-audit-2026-10-05.html#autotoc_md87", null ],
+      [ "検証コマンドと結果", "md_doc_2security-audit-2026-10-05.html#autotoc_md88", null ],
+      [ "PRのCI指摘への対応", "md_doc_2security-audit-2026-10-05.html#autotoc_md89", null ],
+      [ "マージ後の寿命管理の追補", "md_doc_2security-audit-2026-10-05.html#autotoc_md90", null ],
+      [ "互換性と検証範囲", "md_doc_2security-audit-2026-10-05.html#autotoc_md91", null ],
+      [ "Security Review: mupnp", "md_doc_2security-audit-2026-10-05.html#autotoc_md93", [
+        [ "Scope", "md_doc_2security-audit-2026-10-05.html#autotoc_md94", [
+          [ "Scan Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md95", null ]
         ] ],
-        [ "Threat Model", "md_doc_2security-audit-2026-10-05.html#autotoc_md95", [
-          [ "Assets", "md_doc_2security-audit-2026-10-05.html#autotoc_md96", null ],
-          [ "Trust Boundaries", "md_doc_2security-audit-2026-10-05.html#autotoc_md97", null ],
-          [ "Attacker Capabilities", "md_doc_2security-audit-2026-10-05.html#autotoc_md98", null ],
-          [ "Security Objectives", "md_doc_2security-audit-2026-10-05.html#autotoc_md99", null ],
-          [ "Assumptions", "md_doc_2security-audit-2026-10-05.html#autotoc_md100", null ]
+        [ "Threat Model", "md_doc_2security-audit-2026-10-05.html#autotoc_md96", [
+          [ "Assets", "md_doc_2security-audit-2026-10-05.html#autotoc_md97", null ],
+          [ "Trust Boundaries", "md_doc_2security-audit-2026-10-05.html#autotoc_md98", null ],
+          [ "Attacker Capabilities", "md_doc_2security-audit-2026-10-05.html#autotoc_md99", null ],
+          [ "Security Objectives", "md_doc_2security-audit-2026-10-05.html#autotoc_md100", null ],
+          [ "Assumptions", "md_doc_2security-audit-2026-10-05.html#autotoc_md101", null ]
         ] ],
-        [ "Findings", "md_doc_2security-audit-2026-10-05.html#autotoc_md101", [
-          [ "Confidence Scale", "md_doc_2security-audit-2026-10-05.html#autotoc_md102", null ],
-          [ "[1] HTTP read errors become negative heap offsets", "md_doc_2security-audit-2026-10-05.html#autotoc_md103", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md104", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md105", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md106", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md107", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md108", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md109", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md110", null ]
+        [ "Findings", "md_doc_2security-audit-2026-10-05.html#autotoc_md102", [
+          [ "Confidence Scale", "md_doc_2security-audit-2026-10-05.html#autotoc_md103", null ],
+          [ "[1] HTTP read errors become negative heap offsets", "md_doc_2security-audit-2026-10-05.html#autotoc_md104", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md105", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md106", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md107", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md108", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md109", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md110", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md111", null ]
           ] ],
-          [ "[2] Truncated HTTP body produces an infinite CPU loop", "md_doc_2security-audit-2026-10-05.html#autotoc_md111", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md112", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md113", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md114", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md115", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md116", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md117", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md118", null ]
+          [ "[2] Truncated HTTP body produces an infinite CPU loop", "md_doc_2security-audit-2026-10-05.html#autotoc_md112", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md113", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md114", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md115", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md116", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md117", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md118", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md119", null ]
           ] ],
-          [ "[3] Objective-C device wrappers retain pointers freed by SSDP removal", "md_doc_2security-audit-2026-10-05.html#autotoc_md119", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md120", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md121", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md122", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md123", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md124", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md125", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md126", null ]
+          [ "[3] Objective-C device wrappers retain pointers freed by SSDP removal", "md_doc_2security-audit-2026-10-05.html#autotoc_md120", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md121", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md122", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md123", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md124", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md125", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md126", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md127", null ]
           ] ],
-          [ "[4] POSIX worker shutdown frees live thread and server state", "md_doc_2security-audit-2026-10-05.html#autotoc_md127", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md128", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md129", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md130", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md131", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md132", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md133", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md134", null ]
+          [ "[4] POSIX worker shutdown frees live thread and server state", "md_doc_2security-audit-2026-10-05.html#autotoc_md128", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md129", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md130", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md131", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md132", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md133", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md134", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md135", null ]
           ] ],
-          [ "[5] Libxml2 parsing uses a byte length larger than its input copy", "md_doc_2security-audit-2026-10-05.html#autotoc_md135", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md136", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md137", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md138", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md139", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md140", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md141", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md142", null ]
+          [ "[5] Libxml2 parsing uses a byte length larger than its input copy", "md_doc_2security-audit-2026-10-05.html#autotoc_md136", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md137", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md138", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md139", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md140", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md141", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md142", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md143", null ]
           ] ],
-          [ "[6] Native HTTPS accepts unverified peer certificates", "md_doc_2security-audit-2026-10-05.html#autotoc_md143", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md144", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md145", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md146", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md147", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md148", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md149", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md150", null ]
+          [ "[6] Native HTTPS accepts unverified peer certificates", "md_doc_2security-audit-2026-10-05.html#autotoc_md144", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md145", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md146", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md147", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md148", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md149", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md150", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md151", null ]
           ] ],
-          [ "[7] Action wrappers leave a dangling Objective-C callback target", "md_doc_2security-audit-2026-10-05.html#autotoc_md151", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md152", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md153", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md154", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md155", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md156", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md157", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md158", null ]
+          [ "[7] Action wrappers leave a dangling Objective-C callback target", "md_doc_2security-audit-2026-10-05.html#autotoc_md152", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md153", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md154", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md155", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md156", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md157", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md158", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md159", null ]
           ] ],
-          [ "[8] Deep XML input can exhaust the stack during tree cleanup", "md_doc_2security-audit-2026-10-05.html#autotoc_md159", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md160", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md161", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md162", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md163", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md164", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md165", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md166", null ]
+          [ "[8] Deep XML input can exhaust the stack during tree cleanup", "md_doc_2security-audit-2026-10-05.html#autotoc_md160", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md161", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md162", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md163", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md164", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md165", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md166", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md167", null ]
           ] ],
-          [ "[9] Unbounded M-SEARCH MX blocks the SSDP worker", "md_doc_2security-audit-2026-10-05.html#autotoc_md167", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md168", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md169", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md170", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md171", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md172", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md173", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md174", null ]
+          [ "[9] Unbounded M-SEARCH MX blocks the SSDP worker", "md_doc_2security-audit-2026-10-05.html#autotoc_md168", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md169", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md170", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md171", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md172", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md173", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md174", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md175", null ]
           ] ],
-          [ "[10] Test presentation handler sends uninitialized stack contents", "md_doc_2security-audit-2026-10-05.html#autotoc_md175", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md176", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md177", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md178", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md179", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md180", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md181", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md182", null ]
+          [ "[10] Test presentation handler sends uninitialized stack contents", "md_doc_2security-audit-2026-10-05.html#autotoc_md176", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md177", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md178", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md179", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md180", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md181", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md182", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md183", null ]
           ] ],
-          [ "[11] Media directory dump follows container cycles without a bound", "md_doc_2security-audit-2026-10-05.html#autotoc_md183", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md184", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md185", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md186", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md187", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md188", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md189", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md190", null ]
+          [ "[11] Media directory dump follows container cycles without a bound", "md_doc_2security-audit-2026-10-05.html#autotoc_md184", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md185", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md186", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md187", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md188", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md189", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md190", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md191", null ]
           ] ],
-          [ "[12] Malformed SSDP packets leak tokenizers without bound", "md_doc_2security-audit-2026-10-05.html#autotoc_md191", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md192", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md193", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md194", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md195", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md196", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md197", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md198", null ]
+          [ "[12] Malformed SSDP packets leak tokenizers without bound", "md_doc_2security-audit-2026-10-05.html#autotoc_md192", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md193", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md194", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md195", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md196", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md197", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md198", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md199", null ]
           ] ],
-          [ "[13] A zero-length UDP packet permanently stops SSDP reception", "md_doc_2security-audit-2026-10-05.html#autotoc_md199", [
-            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md200", null ],
-            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md201", null ],
-            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md202", null ],
-            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md203", null ],
-            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md204", null ],
-            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md205", null ],
-            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md206", null ]
+          [ "[13] A zero-length UDP packet permanently stops SSDP reception", "md_doc_2security-audit-2026-10-05.html#autotoc_md200", [
+            [ "Summary", "md_doc_2security-audit-2026-10-05.html#autotoc_md201", null ],
+            [ "Root Cause", "md_doc_2security-audit-2026-10-05.html#autotoc_md202", null ],
+            [ "Validation", "md_doc_2security-audit-2026-10-05.html#autotoc_md203", null ],
+            [ "Dataflow", "md_doc_2security-audit-2026-10-05.html#autotoc_md204", null ],
+            [ "Reachability", "md_doc_2security-audit-2026-10-05.html#autotoc_md205", null ],
+            [ "Severity", "md_doc_2security-audit-2026-10-05.html#autotoc_md206", null ],
+            [ "Remediation", "md_doc_2security-audit-2026-10-05.html#autotoc_md207", null ]
           ] ]
         ] ],
-        [ "Reviewed Surfaces", "md_doc_2security-audit-2026-10-05.html#autotoc_md207", null ],
-        [ "Open Questions And Follow Up", "md_doc_2security-audit-2026-10-05.html#autotoc_md208", null ]
+        [ "Reviewed Surfaces", "md_doc_2security-audit-2026-10-05.html#autotoc_md208", null ],
+        [ "Open Questions And Follow Up", "md_doc_2security-audit-2026-10-05.html#autotoc_md209", null ]
       ] ]
     ] ],
     [ "StateVariable startup stall investigation", "md_doc_2statevariable-startup-diagnostics.html", [
-      [ "Finding (2026-10-08)", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md210", null ],
-      [ "Minimal change and regression", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md211", null ],
-      [ "Compare a developer host with CI", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md212", null ]
+      [ "Finding (2026-10-08)", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md211", null ],
+      [ "Minimal change and regression", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md212", null ],
+      [ "Compare a developer host with CI", "md_doc_2statevariable-startup-diagnostics.html#autotoc_md213", null ]
     ] ],
     [ "Todo List", "todo.html", null ],
     [ "Deprecated List", "deprecated.html", null ],
@@ -307,21 +309,21 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "CGUpnpAction_8h.html",
-"control_8h.html#a305193197315d0ab821d7165841297d0",
-"device_8c.html#a799d4419f2ed12397a95cbdac4f85b47",
-"dictionary_8h.html#a5d25fd57ee34ac143c3e6bc5c992f682",
-"http_8c.html#aea3aebeb23cb383daa075b9754ff489d",
-"http_8h.html#ac388d937d029732f5fde2399f4ceb640",
-"icon_8h.html#accc27217de1adf200ec4e01d42f2f0fd",
-"interfaceCGUpnpStateVariable.html#abe5e011694b2cd1c01e34129873d2a5a",
-"md_doc_2security-audit-2026-10-05.html#autotoc_md125",
-"service_8c.html#a74bb4e9d30e04484cc0ac483ecf1d464",
-"socket_8h.html#a0e50ba8186652cf29a781c8a2d7296bb",
-"ssdp__server_8h.html#a4094421803db3a0dfc097ed2d42360f1",
-"string_8h.html#afa7b1c246043c92627a7e10ed0a8fb81",
-"struct__mUpnpService.html#a149b49e98114a542deb44cd959864b48",
-"upnp_8h.html#ad7baf976e33075122e04e75a7bc6f443",
-"xml_8h.html#a625157c341dd41c7792dc91a1690f862"
+"control_8h.html#a26117a0f938d8556bbec718316ec5718",
+"device_8c.html#a54477e4310f783bc6854d6081cf7e2d6",
+"dictionary_8c.html#ad5cf237cc7036ee5fda8cbc3cc5645f4",
+"http_8c.html#a924268b99bb7070e313aadb4400d235f",
+"http_8h.html#ab52c81120776ef73bfe854fa67fd0068",
+"icon_8h.html#a2d2e896bd518a4b1c16807e1f8bc0845",
+"interfaceCGUpnpStandard.html#ae2712b37924111eabc6e4ed6d76edcc8",
+"md_doc_2mupnpcproguide.html#autotoc_md66",
+"query__request_8c.html#a433f8edc07533efdf28c5c8e1cd29843",
+"soap__response_8c.html#a943f9a8dff2d7ca2c58aed7f394b5ad3",
+"ssdp__response__server__list_8c.html#a00748f44d1481bb11a54ecf5b3789de9",
+"string_8h.html#a5e41942cb1e227fd344990c229fda62a",
+"struct__mUpnpList.html",
+"thread_8c.html#a894f4d99477634c1d9c7dfa582893cce",
+"url_8h.html#adf5190a889baa1be6f36203bf18e0845"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

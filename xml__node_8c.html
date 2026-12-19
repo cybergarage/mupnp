@@ -72,6 +72,7 @@ $(function(){initNavTree('xml__node_8c.html',''); initResizable(true); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="list__internal_8h.html">../util/list_internal.h</a>&quot;</code><br />
 <code>#include &lt;<a class="el" href="xml_8h.html">mupnp/xml/xml.h</a>&gt;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
@@ -98,6 +99,8 @@ Functions</h2></td></tr>
 <tr class="separator:a6f202591df140c494e7a48abae79ea99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbe109b5b3afbcafa82469264a6dad5e" id="r_afbe109b5b3afbcafa82469264a6dad5e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbe109b5b3afbcafa82469264a6dad5e">mupnp_xml_node_removeattribute</a> (<a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *node, const char *name)</td></tr>
 <tr class="separator:afbe109b5b3afbcafa82469264a6dad5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a273293089c5f6db470b659ec6973d501" id="r_a273293089c5f6db470b659ec6973d501"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a273293089c5f6db470b659ec6973d501">mupnp_xml_node_copychild</a> (<a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *parent, <a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *source)</td></tr>
+<tr class="separator:a273293089c5f6db470b659ec6973d501"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a58cd9269ca5baac57cccd56ce89c4e72" id="r_a58cd9269ca5baac57cccd56ce89c4e72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58cd9269ca5baac57cccd56ce89c4e72">mupnp_xml_node_copy</a> (<a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *dstNode, <a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *srcNode)</td></tr>
 <tr class="separator:a58cd9269ca5baac57cccd56ce89c4e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0293cf4913d0f82134a016e2e1aeb58d" id="r_a0293cf4913d0f82134a016e2e1aeb58d"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0293cf4913d0f82134a016e2e1aeb58d">mupnp_xml_node_attribute_tostring</a> (<a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *node, <a class="el" href="string_8h.html#a9e33fc9f8bbbbb98274975569b3dae59">mUpnpString</a> *str)</td></tr>
@@ -177,6 +180,35 @@ Functions</h2></td></tr>
           <td class="paramtype"><a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *</td>          <td class="paramname"><span class="paramname"><em>srcNode</em></span>&#160;)</td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a273293089c5f6db470b659ec6973d501" name="a273293089c5f6db470b659ec6973d501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a273293089c5f6db470b659ec6973d501">&#9670;&#160;</a></span>mupnp_xml_node_copychild()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> mupnp_xml_node_copychild </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="xml_8h.html#aa8957c38a2ac808286b78a5b595ccdbd">mUpnpXmlNode</a> *</td>          <td class="paramname"><span class="paramname"><em>source</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>

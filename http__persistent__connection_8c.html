@@ -81,6 +81,7 @@ $(function(){initNavTree('http__persistent__connection_8c.html',''); initResizab
 <code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="mutex_8h.html">mupnp/util/mutex.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="time_8h.html">mupnp/util/time.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="list__internal_8h.html">../util/list_internal.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
@@ -107,10 +108,18 @@ Functions</h2></td></tr>
 <tr class="separator:ae93af9a38c57e1f2e716d026f9af55bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a05a87a36389b986d9c1a6fbfea1810" id="r_a2a05a87a36389b986d9c1a6fbfea1810"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a05a87a36389b986d9c1a6fbfea1810">mupnp_http_persistentconnection_new</a> (void)</td></tr>
 <tr class="separator:a2a05a87a36389b986d9c1a6fbfea1810"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71bbb3b61ff893b3f0ec245fcec66d6f" id="r_a71bbb3b61ff893b3f0ec245fcec66d6f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71bbb3b61ff893b3f0ec245fcec66d6f">mupnp_http_persistentconnection_delete_data</a> (void *data)</td></tr>
+<tr class="separator:a71bbb3b61ff893b3f0ec245fcec66d6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9b77f3dbb13ec97b5793173e3f8792e" id="r_aa9b77f3dbb13ec97b5793173e3f8792e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9b77f3dbb13ec97b5793173e3f8792e">mupnp_http_persistentconnection_delete</a> (<a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> *node)</td></tr>
 <tr class="separator:aa9b77f3dbb13ec97b5793173e3f8792e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c10213625cd273b3086b46a1222b5dc" id="r_a4c10213625cd273b3086b46a1222b5dc"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c10213625cd273b3086b46a1222b5dc">mupnp_http_persistentconnection_get</a> (char *host, int port)</td></tr>
 <tr class="separator:a4c10213625cd273b3086b46a1222b5dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84e509ff918d64d2628958a14ebfe359" id="r_a84e509ff918d64d2628958a14ebfe359"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84e509ff918d64d2628958a14ebfe359">mupnp_http_persistentconnection_find</a> (const char *host, int port)</td></tr>
+<tr class="separator:a84e509ff918d64d2628958a14ebfe359"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fd7bff40c6a16ff56a6027b7baf55e7" id="r_a1fd7bff40c6a16ff56a6027b7baf55e7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fd7bff40c6a16ff56a6027b7baf55e7">mupnp_http_persistentconnection_evict_oldest_if_full</a> (void)</td></tr>
+<tr class="separator:a1fd7bff40c6a16ff56a6027b7baf55e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86aa9fc159491de83e23ba91802e1ae8" id="r_a86aa9fc159491de83e23ba91802e1ae8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86aa9fc159491de83e23ba91802e1ae8">mupnp_http_persistentconnection_new_for_host</a> (const char *host, int port)</td></tr>
+<tr class="separator:a86aa9fc159491de83e23ba91802e1ae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d53863bab02219c7eb311b54e94d3af" id="r_a4d53863bab02219c7eb311b54e94d3af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d53863bab02219c7eb311b54e94d3af">mupnp_http_persistentconnection_put</a> (char *host, int port, void *data)</td></tr>
 <tr class="separator:a4d53863bab02219c7eb311b54e94d3af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed192d7041ab5e196af62c6825ec9894" id="r_aed192d7041ab5e196af62c6825ec9894"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed192d7041ab5e196af62c6825ec9894">mupnp_http_persistentconnection_clear</a> (void)</td></tr>
@@ -221,6 +230,85 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a71bbb3b61ff893b3f0ec245fcec66d6f" name="a71bbb3b61ff893b3f0ec245fcec66d6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71bbb3b61ff893b3f0ec245fcec66d6f">&#9670;&#160;</a></span>mupnp_http_persistentconnection_delete_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_http_persistentconnection_delete_data </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fd7bff40c6a16ff56a6027b7baf55e7" name="a1fd7bff40c6a16ff56a6027b7baf55e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd7bff40c6a16ff56a6027b7baf55e7">&#9670;&#160;</a></span>mupnp_http_persistentconnection_evict_oldest_if_full()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_http_persistentconnection_evict_oldest_if_full </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a84e509ff918d64d2628958a14ebfe359" name="a84e509ff918d64d2628958a14ebfe359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84e509ff918d64d2628958a14ebfe359">&#9670;&#160;</a></span>mupnp_http_persistentconnection_find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> * mupnp_http_persistentconnection_find </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a4c10213625cd273b3086b46a1222b5dc" name="a4c10213625cd273b3086b46a1222b5dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c10213625cd273b3086b46a1222b5dc">&#9670;&#160;</a></span>mupnp_http_persistentconnection_get()</h2>
 
@@ -292,6 +380,35 @@ Variables</h2></td></tr>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a86aa9fc159491de83e23ba91802e1ae8" name="a86aa9fc159491de83e23ba91802e1ae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86aa9fc159491de83e23ba91802e1ae8">&#9670;&#160;</a></span>mupnp_http_persistentconnection_new_for_host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="#ae2f1ce262abaa6ac0d53cc57f51a2793">mUpnpHttpPersistentConnection</a> * mupnp_http_persistentconnection_new_for_host </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>

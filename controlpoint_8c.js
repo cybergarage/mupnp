@@ -1,14 +1,19 @@
 var controlpoint_8c =
 [
     [ "_mUpnpControlPointFetch", "struct__mUpnpControlPointFetch.html", "struct__mUpnpControlPointFetch" ],
+    [ "mUpnpDiscoveryTrace", "structmUpnpDiscoveryTrace.html", "structmUpnpDiscoveryTrace" ],
     [ "mUpnpControlPointFetch", "controlpoint_8c.html#a4e52c6bf5f3a205711608a91fc45146d", null ],
     [ "mupnp_controlpoint_adddevicebyssdppacket", "controlpoint_8c.html#a95e28779f64cd90a8867daeb97deaf3e", null ],
-    [ "mupnp_controlpoint_createdevicefromssdkpacket", "controlpoint_8c.html#ae9758afcf832f27d8e5b6743333840ce", null ],
+    [ "mupnp_controlpoint_begindiagnosticscan", "controlpoint_8c.html#a098f1e0d964ffe26389b8b4a7ad8b20e", null ],
+    [ "mupnp_controlpoint_createdevicefromssdkpacket", "controlpoint_8c.html#a821b1266a12f8d48be28155dd47f973c", null ],
     [ "mupnp_controlpoint_delete", "controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74", null ],
+    [ "mupnp_controlpoint_description_outcome", "controlpoint_8c.html#a5b08c9317a6c36e7849c7ea730b95d2f", null ],
+    [ "mupnp_controlpoint_enddiagnosticscan", "controlpoint_8c.html#a8e154c79d0fd4ccbeb3f5f82eebc250f", null ],
     [ "mupnp_controlpoint_fetchdevice", "controlpoint_8c.html#a4a302ad9c1c6616c92b82b1cc9ee32cf", null ],
     [ "mupnp_controlpoint_getdevicebyexacttype", "controlpoint_8c.html#abf20acd68e20cd6fdf03ad58e0cdfca1", null ],
     [ "mupnp_controlpoint_getdevicebytype", "controlpoint_8c.html#a7ddec7238d44130fef116206df5f511f", null ],
     [ "mupnp_controlpoint_getdevicebyudn", "controlpoint_8c.html#a907d7de7c81c90182c6604bb76f061e6", null ],
+    [ "mupnp_controlpoint_getdiagnosticscope", "controlpoint_8c.html#a331a75f53969ba6e9173d2fe1e8b16ae", null ],
     [ "mupnp_controlpoint_geteventsubcallbackurl", "controlpoint_8c.html#a509891b7a83e66f9f5f7f8812d0bbf10", null ],
     [ "mupnp_controlpoint_ipchanged", "controlpoint_8c.html#a973f672681b7a76c822919a2ecfcdd88", null ],
     [ "mupnp_controlpoint_isrunning", "controlpoint_8c.html#aef4c7d1c09e6e94e3d356872af44c7b2", null ],
@@ -25,5 +30,7 @@ var controlpoint_8c =
     [ "mupnp_controlpoint_ssdpresponselistner", "controlpoint_8c.html#af8bea15a05f59f544c6116bce93fb6de", null ],
     [ "mupnp_controlpoint_start", "controlpoint_8c.html#a528c2288f76436f5d1ba619b45b2d357", null ],
     [ "mupnp_controlpoint_stop", "controlpoint_8c.html#a6d399f550fe9dee6a72ba9b35c9407ef", null ],
+    [ "mupnp_controlpoint_trace", "controlpoint_8c.html#aceac66efc8f5bca76f55f9db7c249653", null ],
+    [ "mupnp_controlpoint_tracescpd", "controlpoint_8c.html#a022c7ba83ed0ecb0cdc714d31b6f13fc", null ],
     [ "mupnp_controlpoint_unlock", "controlpoint_8c.html#a5db8fb59ae361ca9bdebb17b98a18d9f", null ]
 ];

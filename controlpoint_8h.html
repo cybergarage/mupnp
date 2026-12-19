@@ -75,7 +75,8 @@ $(function(){initNavTree('controlpoint_8h.html',''); initResizable(true); });
   <div class="headertitle"><div class="title">controlpoint.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="interface_8h.html">mupnp/net/interface.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="interface_8h.html">mupnp/net/interface.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cond_8h.html">mupnp/util/cond.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="mutex_8h.html">mupnp/util/mutex.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="string_8h.html">mupnp/util/string.h</a>&gt;</code><br />
@@ -188,6 +189,12 @@ Functions</h2></td></tr>
 <tr class="memitem:aa5ebe8ac088296517392651ed4937e51" id="r_aa5ebe8ac088296517392651ed4937e51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5ebe8ac088296517392651ed4937e51">mupnp_controlpoint_new</a> (void)</td></tr>
 <tr class="memdesc:aa5ebe8ac088296517392651ed4937e51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new control point instance.  <br /></td></tr>
 <tr class="separator:aa5ebe8ac088296517392651ed4937e51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a331a75f53969ba6e9173d2fe1e8b16ae" id="r_a331a75f53969ba6e9173d2fe1e8b16ae"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331a75f53969ba6e9173d2fe1e8b16ae">mupnp_controlpoint_getdiagnosticscope</a> (const <a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:a331a75f53969ba6e9173d2fe1e8b16ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a098f1e0d964ffe26389b8b4a7ad8b20e" id="r_a098f1e0d964ffe26389b8b4a7ad8b20e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a098f1e0d964ffe26389b8b4a7ad8b20e">mupnp_controlpoint_begindiagnosticscan</a> (<a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
+<tr class="separator:a098f1e0d964ffe26389b8b4a7ad8b20e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e154c79d0fd4ccbeb3f5f82eebc250f" id="r_a8e154c79d0fd4ccbeb3f5f82eebc250f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e154c79d0fd4ccbeb3f5f82eebc250f">mupnp_controlpoint_enddiagnosticscan</a> (<a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, uint64_t scan)</td></tr>
+<tr class="separator:a8e154c79d0fd4ccbeb3f5f82eebc250f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0db66e08ee43e7328b689e8152fd8fc3" id="r_a0db66e08ee43e7328b689e8152fd8fc3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0db66e08ee43e7328b689e8152fd8fc3">mupnp_controlpoint_setretaindeviceonscpdfailure</a> (<a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> retain)</td></tr>
 <tr class="separator:a0db66e08ee43e7328b689e8152fd8fc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13ca075e0efce9811bcd2621036b5e74" id="r_a13ca075e0efce9811bcd2621036b5e74"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a> (<a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint)</td></tr>
@@ -272,7 +279,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="device_8h.html#abd45906727f474effcfd5f1fc0b80419">mupnp_devicelist_add</a>(ctrlPoint-&gt;deviceList, dev)</div>
-<div class="ttc" id="adevice_8h_html_abd45906727f474effcfd5f1fc0b80419"><div class="ttname"><a href="device_8h.html#abd45906727f474effcfd5f1fc0b80419">mupnp_devicelist_add</a></div><div class="ttdeci">#define mupnp_devicelist_add(devList, dev)</div><div class="ttdef"><b>Definition</b> device.h:1478</div></div>
+<div class="ttc" id="adevice_8h_html_abd45906727f474effcfd5f1fc0b80419"><div class="ttname"><a href="device_8h.html#abd45906727f474effcfd5f1fc0b80419">mupnp_devicelist_add</a></div><div class="ttdeci">#define mupnp_devicelist_add(devList, dev)</div><div class="ttdef"><b>Definition</b> device.h:1480</div></div>
 </div><!-- fragment --><p>Add a device to the control point's list of devices. Do not call this from user applications.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -303,7 +310,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_function" href="eventlistener__list_8c.html#a3956d3027abd0c45e3e2d34788def779">mupnp_eventlistenerlist_add</a>(ctrlPoint-&gt;eventListeners, listener))</div>
-<div class="ttc" id="aeventlistener__list_8c_html_a3956d3027abd0c45e3e2d34788def779"><div class="ttname"><a href="eventlistener__list_8c.html#a3956d3027abd0c45e3e2d34788def779">mupnp_eventlistenerlist_add</a></div><div class="ttdeci">void mupnp_eventlistenerlist_add(mUpnpEventListenerList *eventListenerList, MUPNP_EVENT_LISTENER listener)</div><div class="ttdef"><b>Definition</b> eventlistener_list.c:89</div></div>
+<div class="ttc" id="aeventlistener__list_8c_html_a3956d3027abd0c45e3e2d34788def779"><div class="ttname"><a href="eventlistener__list_8c.html#a3956d3027abd0c45e3e2d34788def779">mupnp_eventlistenerlist_add</a></div><div class="ttdeci">void mupnp_eventlistenerlist_add(mUpnpEventListenerList *eventListenerList, MUPNP_EVENT_LISTENER listener)</div><div class="ttdef"><b>Definition</b> eventlistener_list.c:91</div></div>
 </div><!-- fragment --><p>Set an event listener for the control point. Use this function to get event notifications to user-space applications.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -334,7 +341,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="device_8h.html#ae9f0db9bfd23f7a838e3e597519ace1f">mupnp_devicelist_get</a>(ctrlPoint-&gt;deviceList, index)</div>
-<div class="ttc" id="adevice_8h_html_ae9f0db9bfd23f7a838e3e597519ace1f"><div class="ttname"><a href="device_8h.html#ae9f0db9bfd23f7a838e3e597519ace1f">mupnp_devicelist_get</a></div><div class="ttdeci">#define mupnp_devicelist_get(devList, index)</div><div class="ttdef"><b>Definition</b> device.h:1469</div></div>
+<div class="ttc" id="adevice_8h_html_ae9f0db9bfd23f7a838e3e597519ace1f"><div class="ttname"><a href="device_8h.html#ae9f0db9bfd23f7a838e3e597519ace1f">mupnp_devicelist_get</a></div><div class="ttdeci">#define mupnp_devicelist_get(devList, index)</div><div class="ttdef"><b>Definition</b> device.h:1471</div></div>
 </div><!-- fragment --><p>Get the head of the control point's list of devices (use for iteration)</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -388,7 +395,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="device_8h.html#af224d2b79ca2211dfd898e65bd1c868c">mupnp_devicelist_gets</a>(ctrlPoint-&gt;deviceList)</div>
-<div class="ttc" id="adevice_8h_html_af224d2b79ca2211dfd898e65bd1c868c"><div class="ttname"><a href="device_8h.html#af224d2b79ca2211dfd898e65bd1c868c">mupnp_devicelist_gets</a></div><div class="ttdeci">#define mupnp_devicelist_gets(devList)</div><div class="ttdef"><b>Definition</b> device.h:1460</div></div>
+<div class="ttc" id="adevice_8h_html_af224d2b79ca2211dfd898e65bd1c868c"><div class="ttname"><a href="device_8h.html#af224d2b79ca2211dfd898e65bd1c868c">mupnp_devicelist_gets</a></div><div class="ttdeci">#define mupnp_devicelist_gets(devList)</div><div class="ttdef"><b>Definition</b> device.h:1462</div></div>
 </div><!-- fragment --><p>Get the head of the control point's list of devices (use for iteration)</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -569,7 +576,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="device_8h.html#ac7388d98693086667ad759c1dd7ecc95">mupnp_devicelist_size</a>(ctrlPoint-&gt;deviceList)</div>
-<div class="ttc" id="adevice_8h_html_ac7388d98693086667ad759c1dd7ecc95"><div class="ttname"><a href="device_8h.html#ac7388d98693086667ad759c1dd7ecc95">mupnp_devicelist_size</a></div><div class="ttdeci">#define mupnp_devicelist_size(devList)</div><div class="ttdef"><b>Definition</b> device.h:1452</div></div>
+<div class="ttc" id="adevice_8h_html_ac7388d98693086667ad759c1dd7ecc95"><div class="ttname"><a href="device_8h.html#ac7388d98693086667ad759c1dd7ecc95">mupnp_devicelist_size</a></div><div class="ttdeci">#define mupnp_devicelist_size(devList)</div><div class="ttdef"><b>Definition</b> device.h:1454</div></div>
 </div><!-- fragment --><p>Get the number of devices known by the control point</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -809,7 +816,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_function" href="eventlistener__list_8c.html#af4af838056b4342aa5a28b522c9ad8a8">mupnp_eventlistenerlist_remove</a>(ctrlPoint-&gt;eventListeners, listener))</div>
-<div class="ttc" id="aeventlistener__list_8c_html_af4af838056b4342aa5a28b522c9ad8a8"><div class="ttname"><a href="eventlistener__list_8c.html#af4af838056b4342aa5a28b522c9ad8a8">mupnp_eventlistenerlist_remove</a></div><div class="ttdeci">void mupnp_eventlistenerlist_remove(mUpnpEventListenerList *eventListenerList, MUPNP_EVENT_LISTENER listener)</div><div class="ttdef"><b>Definition</b> eventlistener_list.c:60</div></div>
+<div class="ttc" id="aeventlistener__list_8c_html_af4af838056b4342aa5a28b522c9ad8a8"><div class="ttname"><a href="eventlistener__list_8c.html#af4af838056b4342aa5a28b522c9ad8a8">mupnp_eventlistenerlist_remove</a></div><div class="ttdeci">void mupnp_eventlistenerlist_remove(mUpnpEventListenerList *eventListenerList, MUPNP_EVENT_LISTENER listener)</div><div class="ttdef"><b>Definition</b> eventlistener_list.c:62</div></div>
 </div><!-- fragment --><p>Remove an event listener from the control point.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1260,6 +1267,23 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a098f1e0d964ffe26389b8b4a7ad8b20e" name="a098f1e0d964ffe26389b8b4a7ad8b20e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a098f1e0d964ffe26389b8b4a7ad8b20e">&#9670;&#160;</a></span>mupnp_controlpoint_begindiagnosticscan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t mupnp_controlpoint_begindiagnosticscan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a13ca075e0efce9811bcd2621036b5e74" name="a13ca075e0efce9811bcd2621036b5e74"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a13ca075e0efce9811bcd2621036b5e74">&#9670;&#160;</a></span>mupnp_controlpoint_delete()</h2>
 
@@ -1305,6 +1329,27 @@ Thread-safe: Must not be called concurrently with other operations on the same c
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a8e154c79d0fd4ccbeb3f5f82eebc250f" name="a8e154c79d0fd4ccbeb3f5f82eebc250f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e154c79d0fd4ccbeb3f5f82eebc250f">&#9670;&#160;</a></span>mupnp_controlpoint_enddiagnosticscan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mupnp_controlpoint_enddiagnosticscan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>scan</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1386,10 +1431,10 @@ If multiple devices match, only the first one found is returned.</dd></dl>
 <div class="line"> </div>
 <div class="line"><a class="code hl_function" href="controlpoint_8c.html#a5db8fb59ae361ca9bdebb17b98a18d9f">mupnp_controlpoint_unlock</a>(ctrlPoint);</div>
 <div class="line"><span class="comment">// dev pointer is now invalid</span></div>
-<div class="ttc" id="acontrolpoint_8c_html_a5db8fb59ae361ca9bdebb17b98a18d9f"><div class="ttname"><a href="controlpoint_8c.html#a5db8fb59ae361ca9bdebb17b98a18d9f">mupnp_controlpoint_unlock</a></div><div class="ttdeci">bool mupnp_controlpoint_unlock(mUpnpControlPoint *ctrlPoint)</div><div class="ttdef"><b>Definition</b> controlpoint.c:443</div></div>
-<div class="ttc" id="acontrolpoint_8c_html_a81eab44f23b1acb3ec9b87858d1bfbb5"><div class="ttname"><a href="controlpoint_8c.html#a81eab44f23b1acb3ec9b87858d1bfbb5">mupnp_controlpoint_lock</a></div><div class="ttdeci">bool mupnp_controlpoint_lock(mUpnpControlPoint *ctrlPoint)</div><div class="ttdef"><b>Definition</b> controlpoint.c:427</div></div>
-<div class="ttc" id="acontrolpoint_8c_html_abf20acd68e20cd6fdf03ad58e0cdfca1"><div class="ttname"><a href="controlpoint_8c.html#abf20acd68e20cd6fdf03ad58e0cdfca1">mupnp_controlpoint_getdevicebyexacttype</a></div><div class="ttdeci">mUpnpDevice * mupnp_controlpoint_getdevicebyexacttype(mUpnpControlPoint *ctrlPoint, const char *exacttype)</div><div class="ttdoc">Find a device by exact type string including version.</div><div class="ttdef"><b>Definition</b> controlpoint.c:467</div></div>
-<div class="ttc" id="adevice_8h_html_a20e4d5d4a3f62539fd02f14ab5e9298b"><div class="ttname"><a href="device_8h.html#a20e4d5d4a3f62539fd02f14ab5e9298b">mupnp_device_getfriendlyname</a></div><div class="ttdeci">#define mupnp_device_getfriendlyname(dev)</div><div class="ttdef"><b>Definition</b> device.h:492</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a5db8fb59ae361ca9bdebb17b98a18d9f"><div class="ttname"><a href="controlpoint_8c.html#a5db8fb59ae361ca9bdebb17b98a18d9f">mupnp_controlpoint_unlock</a></div><div class="ttdeci">bool mupnp_controlpoint_unlock(mUpnpControlPoint *ctrlPoint)</div><div class="ttdef"><b>Definition</b> controlpoint.c:445</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a81eab44f23b1acb3ec9b87858d1bfbb5"><div class="ttname"><a href="controlpoint_8c.html#a81eab44f23b1acb3ec9b87858d1bfbb5">mupnp_controlpoint_lock</a></div><div class="ttdeci">bool mupnp_controlpoint_lock(mUpnpControlPoint *ctrlPoint)</div><div class="ttdef"><b>Definition</b> controlpoint.c:429</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_abf20acd68e20cd6fdf03ad58e0cdfca1"><div class="ttname"><a href="controlpoint_8c.html#abf20acd68e20cd6fdf03ad58e0cdfca1">mupnp_controlpoint_getdevicebyexacttype</a></div><div class="ttdeci">mUpnpDevice * mupnp_controlpoint_getdevicebyexacttype(mUpnpControlPoint *ctrlPoint, const char *exacttype)</div><div class="ttdoc">Find a device by exact type string including version.</div><div class="ttdef"><b>Definition</b> controlpoint.c:469</div></div>
+<div class="ttc" id="adevice_8h_html_a20e4d5d4a3f62539fd02f14ab5e9298b"><div class="ttname"><a href="device_8h.html#a20e4d5d4a3f62539fd02f14ab5e9298b">mupnp_device_getfriendlyname</a></div><div class="ttdeci">#define mupnp_device_getfriendlyname(dev)</div><div class="ttdef"><b>Definition</b> device.h:494</div></div>
 <div class="ttc" id="astruct__mUpnpDevice_html"><div class="ttname"><a href="struct__mUpnpDevice.html">_mUpnpDevice</a></div><div class="ttdoc">The generic UPnP device structure.</div><div class="ttdef"><b>Definition</b> device.h:122</div></div>
 </div><!-- fragment --><p>Find a device from the control point by the exact type of the device. This function searches for devices, whose <em>complete type string</em> matches the given string, including version number. For example: "urn:schemas-upnp-org:device:FooDevice:1". If you need to disregard the version, use <a class="el" href="controlpoint_8c.html#a7ddec7238d44130fef116206df5f511f">mupnp_controlpoint_getdevicebytype</a></p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -1501,6 +1546,23 @@ The UDN persists across device restarts if properly implemented by the device ma
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a331a75f53969ba6e9173d2fe1e8b16ae" name="a331a75f53969ba6e9173d2fe1e8b16ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331a75f53969ba6e9173d2fe1e8b16ae">&#9670;&#160;</a></span>mupnp_controlpoint_getdiagnosticscope()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t mupnp_controlpoint_getdiagnosticscope </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>ctrlPoint</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1721,12 +1783,12 @@ Thread-safe: This function can be called concurrently from multiple threads.</dd
 <div class="line"> </div>
 <div class="line"><span class="comment">// Perform M-SEARCH to discover devices</span></div>
 <div class="line"><a class="code hl_function" href="controlpoint_8c.html#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a>(ctrlPoint, <span class="stringliteral">&quot;ssdp:all&quot;</span>);</div>
-<div class="ttc" id="acontrolpoint_8c_html_a13ca075e0efce9811bcd2621036b5e74"><div class="ttname"><a href="controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a></div><div class="ttdeci">void mupnp_controlpoint_delete(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Destroy a control point and free all associated resources.</div><div class="ttdef"><b>Definition</b> controlpoint.c:136</div></div>
-<div class="ttc" id="acontrolpoint_8c_html_a3d38299a5e04b7c42a4715d58cd13677"><div class="ttname"><a href="controlpoint_8c.html#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a></div><div class="ttdeci">bool mupnp_controlpoint_search(mUpnpControlPoint *ctrlPoint, const char *target)</div><div class="ttdoc">Send an M-SEARCH multicast message to discover UPnP devices.</div><div class="ttdef"><b>Definition</b> controlpoint.c:920</div></div>
-<div class="ttc" id="acontrolpoint_8c_html_a528c2288f76436f5d1ba619b45b2d357"><div class="ttname"><a href="controlpoint_8c.html#a528c2288f76436f5d1ba619b45b2d357">mupnp_controlpoint_start</a></div><div class="ttdeci">bool mupnp_controlpoint_start(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Activate the control point and start network listeners.</div><div class="ttdef"><b>Definition</b> controlpoint.c:178</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a13ca075e0efce9811bcd2621036b5e74"><div class="ttname"><a href="controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a></div><div class="ttdeci">void mupnp_controlpoint_delete(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Destroy a control point and free all associated resources.</div><div class="ttdef"><b>Definition</b> controlpoint.c:138</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a3d38299a5e04b7c42a4715d58cd13677"><div class="ttname"><a href="controlpoint_8c.html#a3d38299a5e04b7c42a4715d58cd13677">mupnp_controlpoint_search</a></div><div class="ttdeci">bool mupnp_controlpoint_search(mUpnpControlPoint *ctrlPoint, const char *target)</div><div class="ttdoc">Send an M-SEARCH multicast message to discover UPnP devices.</div><div class="ttdef"><b>Definition</b> controlpoint.c:1036</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a528c2288f76436f5d1ba619b45b2d357"><div class="ttname"><a href="controlpoint_8c.html#a528c2288f76436f5d1ba619b45b2d357">mupnp_controlpoint_start</a></div><div class="ttdeci">bool mupnp_controlpoint_start(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Activate the control point and start network listeners.</div><div class="ttdef"><b>Definition</b> controlpoint.c:180</div></div>
 <div class="ttc" id="acontrolpoint_8c_html_aa5ebe8ac088296517392651ed4937e51"><div class="ttname"><a href="controlpoint_8c.html#aa5ebe8ac088296517392651ed4937e51">mupnp_controlpoint_new</a></div><div class="ttdeci">mUpnpControlPoint * mupnp_controlpoint_new(void)</div><div class="ttdoc">Create a new control point instance.</div><div class="ttdef"><b>Definition</b> controlpoint.c:78</div></div>
-<div class="ttc" id="acontrolpoint_8h_html_af3e636fd8b3f20ef225fc717da2142a8"><div class="ttname"><a href="#af3e636fd8b3f20ef225fc717da2142a8">mupnp_controlpoint_setdevicelistener</a></div><div class="ttdeci">#define mupnp_controlpoint_setdevicelistener(ctrlPoint, func)</div><div class="ttdef"><b>Definition</b> controlpoint.h:541</div></div>
-<div class="ttc" id="astruct__mUpnpControlPoint_html"><div class="ttname"><a href="struct__mUpnpControlPoint.html">_mUpnpControlPoint</a></div><div class="ttdef"><b>Definition</b> controlpoint.h:87</div></div>
+<div class="ttc" id="acontrolpoint_8h_html_af3e636fd8b3f20ef225fc717da2142a8"><div class="ttname"><a href="#af3e636fd8b3f20ef225fc717da2142a8">mupnp_controlpoint_setdevicelistener</a></div><div class="ttdeci">#define mupnp_controlpoint_setdevicelistener(ctrlPoint, func)</div><div class="ttdef"><b>Definition</b> controlpoint.h:549</div></div>
+<div class="ttc" id="astruct__mUpnpControlPoint_html"><div class="ttname"><a href="struct__mUpnpControlPoint.html">_mUpnpControlPoint</a></div><div class="ttdef"><b>Definition</b> controlpoint.h:89</div></div>
 </div><!-- fragment --><p>Create a new control point. Does not start any threads.</p>
 <dl class="section return"><dt>Returns</dt><dd>A newly-created mUpnpControlPoint </dd></dl>
 
@@ -2225,9 +2287,9 @@ The initial event notification (containing all evented state variables) should a
 <div class="line">    }</div>
 <div class="line">}</div>
 <div class="line"><a class="code hl_function" href="controlpoint_8c.html#a5db8fb59ae361ca9bdebb17b98a18d9f">mupnp_controlpoint_unlock</a>(ctrlPoint);</div>
-<div class="ttc" id="acontrolpoint_8c_html_a7ddec7238d44130fef116206df5f511f"><div class="ttname"><a href="controlpoint_8c.html#a7ddec7238d44130fef116206df5f511f">mupnp_controlpoint_getdevicebytype</a></div><div class="ttdeci">mUpnpDevice * mupnp_controlpoint_getdevicebytype(mUpnpControlPoint *ctrlPoint, const char *type)</div><div class="ttdoc">Find a device by type, ignoring version number.</div><div class="ttdef"><b>Definition</b> controlpoint.c:509</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a7ddec7238d44130fef116206df5f511f"><div class="ttname"><a href="controlpoint_8c.html#a7ddec7238d44130fef116206df5f511f">mupnp_controlpoint_getdevicebytype</a></div><div class="ttdeci">mUpnpDevice * mupnp_controlpoint_getdevicebytype(mUpnpControlPoint *ctrlPoint, const char *type)</div><div class="ttdoc">Find a device by type, ignoring version number.</div><div class="ttdef"><b>Definition</b> controlpoint.c:511</div></div>
 <div class="ttc" id="acontrolpoint__event_8c_html_a979f3f14289782f79d890b282ddc5fa3"><div class="ttname"><a href="controlpoint__event_8c.html#a979f3f14289782f79d890b282ddc5fa3">mupnp_controlpoint_subscribe</a></div><div class="ttdeci">bool mupnp_controlpoint_subscribe(mUpnpControlPoint *ctrlPoint, mUpnpService *service, long timeout)</div><div class="ttdoc">Subscribe to a UPnP service's event notifications.</div><div class="ttdef"><b>Definition</b> controlpoint_event.c:241</div></div>
-<div class="ttc" id="adevice_8c_html_aa84dbe688f21fce60b8b35cca3b82bf7"><div class="ttname"><a href="device_8c.html#aa84dbe688f21fce60b8b35cca3b82bf7">mupnp_device_getservicebytype</a></div><div class="ttdeci">mUpnpService * mupnp_device_getservicebytype(mUpnpDevice *dev, const char *type)</div><div class="ttdef"><b>Definition</b> device.c:1902</div></div>
+<div class="ttc" id="adevice_8c_html_aa84dbe688f21fce60b8b35cca3b82bf7"><div class="ttname"><a href="device_8c.html#aa84dbe688f21fce60b8b35cca3b82bf7">mupnp_device_getservicebytype</a></div><div class="ttdeci">mUpnpService * mupnp_device_getservicebytype(mUpnpDevice *dev, const char *type)</div><div class="ttdef"><b>Definition</b> device.c:1916</div></div>
 <div class="ttc" id="aservice_8h_html_a309e341d949578274801e14e41895c40"><div class="ttname"><a href="service_8h.html#a309e341d949578274801e14e41895c40">mupnp_service_getsubscriptionsid</a></div><div class="ttdeci">#define mupnp_service_getsubscriptionsid(service)</div><div class="ttdef"><b>Definition</b> service.h:735</div></div>
 <div class="ttc" id="astruct__mUpnpService_html"><div class="ttname"><a href="struct__mUpnpService.html">_mUpnpService</a></div><div class="ttdef"><b>Definition</b> service.h:65</div></div>
 </div><!-- fragment --> 

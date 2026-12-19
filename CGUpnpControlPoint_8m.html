@@ -74,6 +74,9 @@ $(function(){initNavTree('CGUpnpControlPoint_8m.html',''); initResizable(true); 
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="control_8h.html">mupnp/control/control.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="controlpoint_8h.html">mupnp/controlpoint.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="log_8h.html">mupnp/util/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="version_8h.html">mupnp/version.h</a>&gt;</code><br />
+<code>#include &lt;Block.h&gt;</code><br />
 <code>import &quot;<a class="el" href="CGUpnpControlPoint_8h.html">CGUpnpControlPoint.h</a>&quot;</code><br />
 <code>import &quot;<a class="el" href="CGUpnpDevice_8h.html">CGUpnpDevice.h</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -88,6 +91,10 @@ Macros</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a6446d74a6d583282254d4b1e8d94c374" id="r_a6446d74a6d583282254d4b1e8d94c374"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6446d74a6d583282254d4b1e8d94c374">cg_upnp_control_point_device_listener</a> (<a class="el" href="controlpoint_8h.html#a4fd9c99783214a28c444ff995a95052c">mUpnpControlPoint</a> *ctrlPoint, const char *udn, <a class="el" href="controlpoint_8h.html#a4775fb3ec6882f565b2d25deadcd8d05">mUpnpDeviceStatus</a> status)</td></tr>
 <tr class="separator:a6446d74a6d583282254d4b1e8d94c374"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af19f5f3a3279756d452f864160a59618" id="r_af19f5f3a3279756d452f864160a59618"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af19f5f3a3279756d452f864160a59618">mupnp_objc_diagnostic_line</a> (const char *line, size_t size, void *context)</td></tr>
+<tr class="separator:af19f5f3a3279756d452f864160a59618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56a4a7d3dbfa86815dad11b1e7bc28b7" id="r_a56a4a7d3dbfa86815dad11b1e7bc28b7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56a4a7d3dbfa86815dad11b1e7bc28b7">mupnp_objc_diagnostic_release</a> (void *context)</td></tr>
+<tr class="separator:a56a4a7d3dbfa86815dad11b1e7bc28b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a6966820cff8c250cda782419ec6dd4c6" name="a6966820cff8c250cda782419ec6dd4c6"></a>
@@ -105,7 +112,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a>(cp)</div>
-<div class="ttc" id="acontrolpoint_8c_html_a13ca075e0efce9811bcd2621036b5e74"><div class="ttname"><a href="controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a></div><div class="ttdeci">void mupnp_controlpoint_delete(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Destroy a control point and free all associated resources.</div><div class="ttdef"><b>Definition</b> controlpoint.c:136</div></div>
+<div class="ttc" id="acontrolpoint_8c_html_a13ca075e0efce9811bcd2621036b5e74"><div class="ttname"><a href="controlpoint_8c.html#a13ca075e0efce9811bcd2621036b5e74">mupnp_controlpoint_delete</a></div><div class="ttdeci">void mupnp_controlpoint_delete(mUpnpControlPoint *ctrlPoint)</div><div class="ttdoc">Destroy a control point and free all associated resources.</div><div class="ttdef"><b>Definition</b> controlpoint.c:138</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -152,6 +159,65 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="controlpoint_8h.html#a4775fb3ec6882f565b2d25deadcd8d05">mUpnpDeviceStatus</a></td>          <td class="paramname"><span class="paramname"><em>status</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af19f5f3a3279756d452f864160a59618" name="af19f5f3a3279756d452f864160a59618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af19f5f3a3279756d452f864160a59618">&#9670;&#160;</a></span>mupnp_objc_diagnostic_line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_objc_diagnostic_line </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a56a4a7d3dbfa86815dad11b1e7bc28b7" name="a56a4a7d3dbfa86815dad11b1e7bc28b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56a4a7d3dbfa86815dad11b1e7bc28b7">&#9670;&#160;</a></span>mupnp_objc_diagnostic_release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mupnp_objc_diagnostic_release </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
