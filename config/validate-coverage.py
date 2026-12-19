@@ -154,25 +154,26 @@ def validated_counts(record, number, source_root):
         raise ValueError(f"line {number}: {error}") from error
 
 
-def validate(report, source_root):
+def validate(stream, source_root):
     source_root = Path(source_root).resolve()
     totals = (0, 0, 0, 0, 0)
-    with Path(report).open(encoding="utf-8") as stream:
-        for record, number in parse_records(stream):
-            counts = validated_counts(record, number, source_root)
-            totals = tuple(total + count for total, count in zip(totals, counts))
+    for record, number in parse_records(stream):
+        counts = validated_counts(record, number, source_root)
+        totals = tuple(total + count for total, count in zip(totals, counts))
     if not totals[0] or not totals[1] or not totals[3] or not totals[4]:
         raise ValueError("report lacks exercised real repository production lines/functions")
     return totals
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("report", type=Path)
-    parser.add_argument("--source-root", type=Path, required=True)
-    args = parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Read the LCOV report from stdin.")
+    parser.parse_args()
+    # The caller supplies report contents, not paths. Anchor the source tree
+    # to this tool's checkout instead of trusting a separate CLI parameter.
+    source_root = Path(__file__).resolve().parents[1]
     try:
-        records, files, lines, hits, functions = validate(args.report, args.source_root)
+        sys.stdin.reconfigure(encoding="utf-8", errors="strict")
+        records, files, lines, hits, functions = validate(sys.stdin, source_root)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Coverage validation failed: {error}\n")
     print(f"Validated {records} LCOV records; production: {files} files, {hits}/{lines} hit lines, {functions} function definitions")
