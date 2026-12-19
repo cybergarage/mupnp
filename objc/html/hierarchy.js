@@ -9,6 +9,7 @@ var hierarchy =
       [ "CGUpnpDevice", "interfaceCGUpnpDevice.html", null ],
       [ "CGUpnpIcon", "interfaceCGUpnpIcon.html", null ],
       [ "CGUpnpService", "interfaceCGUpnpService.html", null ],
+      [ "CGUpnpStandard", "interfaceCGUpnpStandard.html", null ],
       [ "CGUpnpStateVariable", "interfaceCGUpnpStateVariable.html", null ]
     ] ],
     [ "<NSObject>", null, [

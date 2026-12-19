@@ -13,6 +13,8 @@ var dir_988eac69b1c9819caa610211db33d710 =
     [ "CGUpnpIcon.m", "CGUpnpIcon_8m.html", null ],
     [ "CGUpnpService.h", "CGUpnpService_8h.html", "CGUpnpService_8h" ],
     [ "CGUpnpService.m", "CGUpnpService_8m.html", "CGUpnpService_8m" ],
+    [ "CGUpnpStandard.h", "CGUpnpStandard_8h.html", "CGUpnpStandard_8h" ],
+    [ "CGUpnpStandard.m", "CGUpnpStandard_8m.html", "CGUpnpStandard_8m" ],
     [ "CGUpnpStateVariable.h", "CGUpnpStateVariable_8h.html", "CGUpnpStateVariable_8h" ],
     [ "CGUpnpStateVariable.m", "CGUpnpStateVariable_8m.html", null ]
 ];

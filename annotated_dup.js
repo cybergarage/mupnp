@@ -56,6 +56,7 @@ var annotated_dup =
     [ "<CGUpnpDeviceDelegate>", "protocolCGUpnpDeviceDelegate-p.html", "protocolCGUpnpDeviceDelegate-p" ],
     [ "CGUpnpIcon", "interfaceCGUpnpIcon.html", "interfaceCGUpnpIcon" ],
     [ "CGUpnpService", "interfaceCGUpnpService.html", "interfaceCGUpnpService" ],
+    [ "CGUpnpStandard", "interfaceCGUpnpStandard.html", "interfaceCGUpnpStandard" ],
     [ "CGUpnpStateVariable", "interfaceCGUpnpStateVariable.html", "interfaceCGUpnpStateVariable" ],
     [ "FdList", "structFdList.html", "structFdList" ],
     [ "mUPnP4ObjCTests", "interfacemUPnP4ObjCTests.html", null ],

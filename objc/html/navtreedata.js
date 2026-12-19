@@ -268,7 +268,7 @@ var NAVTREE =
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Data Fields", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "Properties", "functions_prop.html", null ]
@@ -290,7 +290,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "CGUpnpAction_8h.html",
-"md_doc_2mupnpcproguide.html#autotoc_md51"
+"interfaceCGUpnpStandard.html#a64d5f8eb2399cd5e67034a5776c014c6",
+"md_doc_2security-audit-2026-10-05.html#autotoc_md193"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
