@@ -91,6 +91,8 @@ mUpnpControlPoint* mupnp_controlpoint_new(void)
     ctrlPoint->pendingFetches = NULL;
     ctrlPoint->fetchCond = mupnp_cond_new();
     ctrlPoint->discoveryEpoch = 0;
+    ctrlPoint->diagnosticScope = mupnp_log_next_diagnostic_id();
+    ctrlPoint->diagnosticScan = 0;
     ctrlPoint->retainDeviceOnSCPDFailure = false;
     ctrlPoint->stopping = false;
     ctrlPoint->deviceRootNodeList = mupnp_xml_nodelist_new();
@@ -675,7 +677,66 @@ void mupnp_controlpoint_setretaindeviceonscpdfailure(mUpnpControlPoint* ctrlPoin
   mupnp_controlpoint_unlock(ctrlPoint);
 }
 
-static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacket* ssdpPkt, bool retainPartial)
+uint64_t mupnp_controlpoint_getdiagnosticscope(mUpnpControlPoint* ctrlPoint)
+{
+  return ctrlPoint ? ctrlPoint->diagnosticScope : 0;
+}
+
+uint64_t mupnp_controlpoint_begindiagnosticscan(mUpnpControlPoint* ctrlPoint)
+{
+  if (!ctrlPoint)
+    return 0;
+  uint64_t scan = mupnp_log_next_diagnostic_id();
+  mupnp_controlpoint_lock(ctrlPoint);
+  ctrlPoint->diagnosticScan = scan;
+  mupnp_controlpoint_unlock(ctrlPoint);
+  return scan;
+}
+
+void mupnp_controlpoint_enddiagnosticscan(mUpnpControlPoint* ctrlPoint, uint64_t scan)
+{
+  if (!ctrlPoint || !scan)
+    return;
+  mupnp_controlpoint_lock(ctrlPoint);
+  if (ctrlPoint->diagnosticScan == scan)
+    ctrlPoint->diagnosticScan = 0;
+  mupnp_controlpoint_unlock(ctrlPoint);
+}
+
+typedef struct {
+  uint64_t scope, scan, candidate;
+} mUpnpDiscoveryTrace;
+
+static void mupnp_controlpoint_trace(mUpnpDiscoveryTrace id, const char* event, const char* outcome, const char* reason, int status)
+{
+  if (id.candidate)
+    mupnp_log_discovery_event(SEV_INFO, id.scope, id.scan, id.candidate, event, outcome, reason, status);
+}
+
+#ifndef MUPNP_OPTIMIZED_CP_MODE
+static void mupnp_controlpoint_tracescpd(mUpnpDevice* dev, mUpnpDiscoveryTrace ids)
+{
+  if (!ids.candidate)
+    return;
+  for (mUpnpService* service = mupnp_device_getservices(dev); service; service = mupnp_service_next(service)) {
+    const char* outcome;
+    mUpnpScpdFetchResult result = mupnp_service_getscpdfetchresult(service);
+    switch (result.outcome) {
+    case MUPNP_SCPD_FETCH_UNAVAILABLE_URL: outcome = "unavailable_url"; break;
+    case MUPNP_SCPD_FETCH_TRANSPORT_FAILURE: outcome = "transport_failure"; break;
+    case MUPNP_SCPD_FETCH_HTTP_FAILURE: outcome = "http_failure"; break;
+    case MUPNP_SCPD_FETCH_PARSE_FAILURE: outcome = "parse_failure"; break;
+    case MUPNP_SCPD_FETCH_PARSED: outcome = "parsed"; break;
+    default: continue;
+    }
+    mupnp_controlpoint_trace(ids, "service_description", outcome, NULL, result.httpStatus);
+  }
+  for (mUpnpDevice* child = mupnp_device_getdevices(dev); child; child = mupnp_device_next(child))
+    mupnp_controlpoint_tracescpd(child, ids);
+}
+#endif
+
+static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacket* ssdpPkt, bool retainPartial, mUpnpDiscoveryTrace ids, const char** failure)
 {
 #ifdef MUPNP_OPTIMIZED_CP_MODE
   (void)retainPartial;
@@ -695,7 +756,13 @@ static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacke
 
   url = mupnp_net_url_new();
   mupnp_net_url_set(url, location);
-  parseSuccess = mupnp_device_parsedescriptionurl(dev, url);
+  int httpStatus = 0;
+  bool http = mupnp_net_url_ishttpprotocol(url);
+  parseSuccess = mupnp_device_parsedescriptionurlwithstatus(dev, url, ids.candidate ? &httpStatus : NULL);
+  const char* outcome = !http ? "unavailable_url" : !httpStatus ? "transport_failure"
+      : (httpStatus < 200 || httpStatus >= 300) ? "http_failure"
+      : parseSuccess ? "parsed" : "parse_failure";
+  mupnp_controlpoint_trace(ids, "device_description", outcome, NULL, httpStatus);
   if (parseSuccess) {
     mupnp_device_sethttpport(dev, mupnp_net_url_getport(url));
   }
@@ -709,7 +776,10 @@ static mUpnpDevice* mupnp_controlpoint_createdevicefromssdkpacket(mUpnpSSDPPacke
   mupnp_device_setssdppacket(dev, ssdpPkt);
 
 #ifndef MUPNP_OPTIMIZED_CP_MODE
-  if (!mupnp_controlpoint_loaddevicescpds(dev, retainPartial)) {
+  bool scpdSuccess = mupnp_controlpoint_loaddevicescpds(dev, retainPartial);
+  mupnp_controlpoint_tracescpd(dev, ids);
+  if (!scpdSuccess) {
+    *failure = "scpd_failed";
     mupnp_device_delete(dev);
     return NULL;
   }
@@ -736,17 +806,27 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   MUPNP_DEVICE_LISTENER listener;
   mUpnpDeviceStatus status = mUpnpDeviceStatusInvalid;
   bool publish = false;
+  const char* terminal = "skipped";
+  const char* reason = "description_failed";
+  mUpnpDiscoveryTrace ids = { ctrlPoint->diagnosticScope, 0, mupnp_log_discovery_enabled() ? mupnp_log_next_diagnostic_id() : 0 };
+  mupnp_controlpoint_lock(ctrlPoint);
+  ids.scan = ctrlPoint->diagnosticScan;
+  mupnp_controlpoint_unlock(ctrlPoint);
+  mupnp_controlpoint_trace(ids, "ssdp_ingress", "received", NULL, 0);
 
   mupnp_usn_getudn(mupnp_ssdp_packet_getusn(ssdpPkt), fetch.udn, sizeof(fetch.udn));
   /* The packet and this reservation belong to the synchronous caller, which
      cannot return until fetching and publication have both finished. */
   fetch.location = mupnp_ssdp_packet_getlocation(ssdpPkt);
-  if (mupnp_strlen(fetch.udn) <= 0 || mupnp_strlen(fetch.location) <= 0)
+  if (mupnp_strlen(fetch.udn) <= 0 || mupnp_strlen(fetch.location) <= 0) {
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "incomplete_advertisement", 0);
     return;
+  }
 
   mupnp_controlpoint_lock(ctrlPoint);
   if (ctrlPoint->stopping) {
     mupnp_controlpoint_unlock(ctrlPoint);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "stopping", 0);
     return;
   }
   dev = mupnp_controlpoint_getdevicebyudn(ctrlPoint, fetch.udn);
@@ -761,6 +841,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
     mupnp_mutex_unlock(ctrlPoint->expMutex);
     listener = mupnp_controlpoint_getdevicelistener(ctrlPoint);
     mupnp_controlpoint_unlock(ctrlPoint);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "existing", NULL, 0);
     if (listener != NULL)
       listener(ctrlPoint, fetch.udn, status);
     return;
@@ -771,6 +852,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   for (pending = ctrlPoint->pendingFetches; pending != NULL; pending = pending->next) {
     if (mupnp_streq(pending->location, fetch.location)) {
       mupnp_controlpoint_unlock(ctrlPoint);
+      mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "duplicate_pending", 0);
       return;
     }
     if (mupnp_streq(pending->udn, fetch.udn) || mupnp_streq(pending->rootUdn, fetch.rootUdn))
@@ -779,6 +861,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   cachedLocation = mupnp_string_new();
   if (cachedLocation == NULL) {
     mupnp_controlpoint_unlock(ctrlPoint);
+    mupnp_controlpoint_trace(ids, "candidate_terminal", "skipped", "allocation_failed", 0);
     return;
   }
   if (dev != NULL)
@@ -791,9 +874,10 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
 
   /* Never retain a borrowed cached device across network I/O. The candidate
      owns its XML, embedded devices, services and copied SSDP data. */
-  candidate = mupnp_controlpoint_createdevicefromssdkpacket(ssdpPkt, retainPartial);
+  candidate = mupnp_controlpoint_createdevicefromssdkpacket(ssdpPkt, retainPartial, ids, &reason);
   if (candidate != NULL && !mupnp_streq(mupnp_device_getudn(candidate), fetch.udn)
       && mupnp_device_getdevicebyudn(candidate, fetch.udn) == NULL) {
+    reason = "identity_mismatch";
     mupnp_device_delete(candidate);
     candidate = NULL;
   }
@@ -808,11 +892,15 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
       /* Another announcement published this root while HTTP was in flight.
          Do not overwrite the newer cache with an older response. */
       publish = false;
+      reason = "superseded";
     }
     else if (dev != NULL) {
       /* Failed alternate LOCATIONs leave the cache and subscriptions intact. */
-      if (candidate != NULL)
+      if (candidate != NULL) {
         mupnp_device_updatefromdevice(dev, candidate, ssdpPkt);
+        terminal = "updated";
+        reason = NULL;
+      }
       status = mUpnpDeviceStatusUpdated;
     }
     else if (candidate != NULL) {
@@ -823,14 +911,19 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
         mupnp_controlpoint_adddevice(ctrlPoint, candidate);
         candidate = NULL;
         status = mUpnpDeviceStatusAdded;
+        terminal = "registered";
+        reason = NULL;
       }
       else {
         /* The root was added by another target while we fetched. Retain its
            newer description rather than replace it with this response. */
         publish = false;
+        reason = "duplicate_root";
       }
     }
   }
+  else
+    reason = ctrlPoint->stopping ? "stopping" : "superseded";
   mupnp_string_delete(cachedLocation);
   if (candidate != NULL)
     mupnp_device_delete(candidate);
@@ -848,6 +941,7 @@ static void mupnp_controlpoint_fetchdevice(mUpnpControlPoint* ctrlPoint, mUpnpSS
   mupnp_cond_signal(ctrlPoint->fetchCond);
   listener = mupnp_controlpoint_getdevicelistener(ctrlPoint);
   mupnp_controlpoint_unlock(ctrlPoint);
+  mupnp_controlpoint_trace(ids, "candidate_terminal", terminal, reason, 0);
   if (publish && listener != NULL)
     listener(ctrlPoint, fetch.udn, status);
 }

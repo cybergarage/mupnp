@@ -147,3 +147,28 @@ a separate limitation. Failed XML reparse can invalidate child wrappers;
 do not keep child wrappers across reparsing their native owner. Async SOAP,
 NSError reporting and broader GENA/lifecycle changes remain separate work.
 No network discovery or physical control was exercised by the Swift imports.
+
+### Runtime JSONL logging and share-safe discovery
+
+Logging is off without a registered target. Build-time `CLOG_DEBUG*` flags no
+longer control logging. Choose severity masks at runtime. Existing C
+`mupnp_log_add_target` still accepts stdout, stderr, or a file path; it
+deduplicates targets and clearing closes only owned files. Ordinary JSONL may
+contain app-provided data and is not suitable for sharing. Its messages escape
+quotes, newlines, control bytes and invalid UTF-8. The old separator is ignored.
+
+The C `mupnp_log_set_jsonl_handler` registers one process-wide callback that
+can be replaced or cleared. Both built-in streams and the custom callback use
+the same dispatch and JSON framing. The callback runs outside the logger lock;
+it must copy or enqueue without waiting, and must not synchronously operate on
+the emitting control point. A release hook runs after all in-flight calls
+finish. The ObjC `CGUpnpControlPoint.setJSONLDiagnosticHandler` opts in only to
+the fixed, share-safe discovery fields, never ordinary text logs. The native
+version is available from `diagnosticLibraryVersion`.
+
+A controller has an opaque `diagnosticScope`. Begin/compare-clear a scan
+with `beginDiagnosticScan` /`endDiagnosticScan`. Each admitted candidate
+keeps its starting scope and scan id through delayed HTTP and terminal
+outcomes. Zero scan means no explicit scope began. There are no extra
+requests; incomplete transports have no HTTP status, and records contain
+no IPs, URLs, payloads, names, or identifiers from devices.

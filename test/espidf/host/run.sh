@@ -10,6 +10,7 @@ ${CC:-cc} -std=gnu11 -Wall -Wextra -Werror -g -pthread -DESP_PLATFORM $flags \
   "$root/test/espidf/host/thread_lifecycle_test.c" \
   "$root/src/mupnp/util/thread.c" "$root/src/mupnp/util/time.c" \
   "$root/src/mupnp/util/cond.c" "$root/src/mupnp/util/mutex.c" \
-  "$root/src/mupnp/util/list.c" -Wl,--wrap=pthread_create -Wl,--wrap=malloc -Wl,--wrap=free \
+  "$root/src/mupnp/util/list.c" "$root/src/mupnp/util/log.c" \
+  -Wl,--wrap=pthread_create -Wl,--wrap=malloc -Wl,--wrap=free \
   -o "$build/thread_lifecycle_test"
 "$build/thread_lifecycle_test"

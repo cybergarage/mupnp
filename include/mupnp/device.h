@@ -343,6 +343,8 @@ bool mupnp_device_parsedescription(mUpnpDevice* dev, const char* desciption, siz
  * \return true, if the buffer was successfully parsed; otherwise false
  */
 bool mupnp_device_parsedescriptionurl(mUpnpDevice* dev, mUpnpNetURL* url);
+/* Same request/parse path; zero status means no complete HTTP response. */
+bool mupnp_device_parsedescriptionurlwithstatus(mUpnpDevice* dev, mUpnpNetURL* url, int* httpStatus);
 
 #if defined(MUPNP_USE_CFILE)
 /**
