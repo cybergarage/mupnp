@@ -18,6 +18,10 @@
 #include <mupnp/util/log.h>
 #include <mupnp/util/mutex.h>
 
+#if defined(WIN32) || defined(WINCE)
+#include <windows.h>
+#endif
+
 #if defined(WIN32)
 #define snprintf _snprintf
 #define vsnprintf _vsnprintf
@@ -224,14 +228,44 @@ void mupnp_log_set_separator(char* separator)
   (void)separator;
 }
 
+static int mupnp_log_utc_time(struct tm* utc)
+{
+#if defined(WIN32) || defined(WINCE)
+  SYSTEMTIME systemTime;
+  GetSystemTime(&systemTime);
+  memset(utc, 0, sizeof(*utc));
+  utc->tm_year = systemTime.wYear - 1900;
+  utc->tm_mon = systemTime.wMonth - 1;
+  utc->tm_mday = systemTime.wDay;
+  utc->tm_hour = systemTime.wHour;
+  utc->tm_min = systemTime.wMinute;
+  utc->tm_sec = systemTime.wSecond;
+  return 1;
+#else
+  time_t now = time(NULL);
+  if (now == (time_t)-1)
+    return 0;
+#if defined(BTRON) || defined(ITRON) || defined(TENGINE)
+  /* Legacy runtimes may only provide ISO C gmtime. Copy within the
+   * logger lock so formatting never reads its shared object. */
+  mupnp_log_lock();
+  const struct tm* value = gmtime(&now);
+  int ok = value != NULL;
+  if (ok)
+    *utc = *value;
+  mupnp_log_unlock();
+  return ok;
+#else
+  return gmtime_r(&now, utc) != NULL;
+#endif
+#endif
+}
+
 static void mupnp_log_utc_timestamp(char output[21])
 {
-  time_t now = time(NULL);
-  mupnp_log_lock();
-  struct tm* tm = gmtime(&now);
-  if (!tm || !strftime(output, 21, "%Y-%m-%dT%H:%M:%SZ", tm))
+  struct tm utc;
+  if (!mupnp_log_utc_time(&utc) || !strftime(output, 21, "%Y-%m-%dT%H:%M:%SZ", &utc))
     memcpy(output, "1970-01-01T00:00:00Z", 21);
-  mupnp_log_unlock();
 }
 
 static void mupnp_log_emit_line(int severity, int safe, const char* line)
@@ -288,8 +322,8 @@ static size_t mupnp_log_utf8_width(const unsigned char* bytes, size_t remaining)
   return width;
 }
 
-/* Input bounded to MAX_LOG_STRING-1; output requires 6x that plus NUL. */
-static void mupnp_log_escape_message(char* output, const unsigned char* bytes, size_t count)
+/* Writes at most six bytes per input byte and returns the next output byte. */
+static char* mupnp_log_escape_message(char* output, const unsigned char* bytes, size_t count)
 {
   static const char hex[] = "0123456789abcdef";
   const unsigned char* end = bytes + count;
@@ -320,7 +354,7 @@ static void mupnp_log_escape_message(char* output, const unsigned char* bytes, s
     }
     ++bytes;
   }
-  *output = '\0';
+  return output;
 }
 
 void mupnp_log_print(int severity, const char* file, int lineN, const char* function, const char* format, ...)
@@ -330,8 +364,7 @@ void mupnp_log_print(int severity, const char* file, int lineN, const char* func
     return;
   if (!mupnp_log_is_enabled(severity))
     return;
-  char message[MAX_LOG_STRING], timestamp[21], escaped[MAX_LOG_STRING * 6];
-  char json[sizeof(escaped) + 128];
+  char message[MAX_LOG_STRING], timestamp[21];
   va_list args;
   va_start(args, format);
   message[0] = '\0';
@@ -341,11 +374,22 @@ void mupnp_log_print(int severity, const char* file, int lineN, const char* func
   size_t count = produced < 0 ? strlen(message) : (size_t)produced;
   if (count >= sizeof(message))
     count = sizeof(message) - 1;
-  mupnp_log_escape_message(escaped, (const unsigned char*)message, count);
+  /* Bound the allocation by the truncated input and worst-case JSON escape.
+   * Keep the expanded output off the stack on embedded workers. */
+  const size_t maxEscaped = count * 6;
+  const size_t capacity = maxEscaped + 128;
+  char* json = malloc(capacity);
+  if (!json)
+    return;
   mupnp_log_utc_timestamp(timestamp);
-  snprintf(json, sizeof(json), "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"event\":\"message\",\"message\":\"%s\"}\n",
-      timestamp, severity, escaped);
-  mupnp_log_emit_line(severity, 0, json);
+  int prefix = snprintf(json, capacity, "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"event\":\"message\",\"message\":\"",
+      timestamp, severity);
+  if (prefix >= 0 && (size_t)prefix <= capacity - maxEscaped - sizeof("\"}\n")) {
+    char* end = mupnp_log_escape_message(json + prefix, (const unsigned char*)message, count);
+    memcpy(end, "\"}\n", sizeof("\"}\n"));
+    mupnp_log_emit_line(severity, 0, json);
+  }
+  free(json);
 }
 
 static int mupnp_log_is_allowed_literal(const char* value, const char* const* allowed)
