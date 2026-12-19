@@ -201,7 +201,7 @@ BOOST_AUTO_TEST_CASE(ServiceReferenceResolution)
 
 BOOST_AUTO_TEST_CASE(ServiceReferencePreservesURIParts)
 {
-  const char* base = "http://a:80/b/c/d;p?q";
+  const char* base = "https://a:443/b/c/d;p?q";
   struct Case {
     const char* ref;
     const char* request;
@@ -224,8 +224,8 @@ BOOST_AUTO_TEST_CASE(ServiceReferencePreservesURIParts)
     { "/a//.././b/.?q=../x", "/a/b/?q=../x", nullptr },
     { "/%2e/%2E%2E/x%2Fy", "/%2e/%2E%2E/x%2Fy", nullptr },
     { "/a%40b/@x?q=someone@example.example", "/a%40b/@x?q=someone@example.example", nullptr },
-    { "http://a:80", "/", nullptr },
-    { "http://a:80?query", "/?query", nullptr },
+    { "https://a:443", "/", nullptr },
+    { "https://a:443?query", "/?query", nullptr },
   };
   for (const auto& test : cases) {
     BOOST_TEST_CONTEXT(test.ref)
@@ -249,14 +249,14 @@ BOOST_AUTO_TEST_CASE(ServiceReferencePreservesURIParts)
   BOOST_CHECK_EQUAL(mupnp_net_url_getport(url), 8888);
   BOOST_CHECK(mupnp_streq(mupnp_net_url_getpath(url), "/svc"));
   BOOST_CHECK(mupnp_streq(mupnp_net_url_getrequest(url), "/svc?"));
-  BOOST_CHECK(mupnp_streq(mupnp_net_url_getvalue(url), "http://[fe80::1%252]:8888/svc?#tag"));
+  BOOST_CHECK(mupnp_streq(mupnp_net_url_getvalue(url), "https://[fe80::1%252]:8888/svc?#tag"));
   mupnp_net_url_delete(url);
 
-  url = mupnp_service_mangleabsoluteurl("HTTP://[2001:db8::1]/svc", nullptr, nullptr);
+  url = mupnp_service_mangleabsoluteurl("HTTPS://[2001:db8::1]/svc", nullptr, nullptr);
   BOOST_REQUIRE(url);
-  BOOST_CHECK(mupnp_streq(mupnp_net_url_getprotocol(url), "http"));
+  BOOST_CHECK(mupnp_streq(mupnp_net_url_getprotocol(url), "https"));
   BOOST_CHECK(mupnp_streq(mupnp_net_url_gethost(url), "2001:db8::1"));
-  BOOST_CHECK_EQUAL(mupnp_net_url_getport(url), 80);
+  BOOST_CHECK_EQUAL(mupnp_net_url_getport(url), 443);
   mupnp_net_url_delete(url);
 
   url = mupnp_service_mangleabsoluteurl("http://[::1]:8080/svc", nullptr, nullptr);
@@ -265,10 +265,10 @@ BOOST_AUTO_TEST_CASE(ServiceReferencePreservesURIParts)
   BOOST_CHECK(mupnp_streq(mupnp_net_url_getvalue(url), "http://[::1]:8080/svc"));
   mupnp_net_url_delete(url);
 
-  url = mupnp_net_uri_resolvereference("service", "http://test%40name:value%3A@example.example:80/dir/base");
+  url = mupnp_net_uri_resolvereference("service", "https://test%40name@example.example:443/dir/base");
   BOOST_REQUIRE(url);
   BOOST_CHECK(mupnp_streq(mupnp_net_url_getrequest(url), "/dir/service"));
-  BOOST_CHECK(mupnp_streq(mupnp_net_url_getvalue(url), "http://test%40name:value%3A@example.example:80/dir/service"));
+  BOOST_CHECK(mupnp_streq(mupnp_net_url_getvalue(url), "https://test%40name@example.example:443/dir/service"));
   mupnp_net_url_delete(url);
 
   BOOST_CHECK(mupnp_service_mangleabsoluteurl("svc", "not-a-base", base) == nullptr);

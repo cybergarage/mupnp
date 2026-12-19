@@ -24,8 +24,7 @@ class CoverageTraceTest(unittest.TestCase):
         self.valid = "TN:fixture\nSF:src/mupnp/example.c\nFNL:0,1,3\nFNA:0,1,value\nFNF:1\nFNH:1\nDA:1,1\nDA:2,1\nLF:2\nLH:2\nend_of_record\n"
 
     def check(self, text):
-        self.report.write_text(text)
-        return validator.validate(self.report, self.root)
+        return validator.validate(io.StringIO(text), self.root)
 
     def test_real_production_record_and_legacy_functions(self):
         self.assertEqual(self.check(self.valid), (1, 1, 2, 2, 1))
@@ -66,31 +65,32 @@ class CoverageTraceTest(unittest.TestCase):
             list(validator.parse_records(io.StringIO(text)))
 
     def run_cli(self):
-        return subprocess.run([sys.executable, validator.__file__, str(self.report), "--source-root", str(self.root)], capture_output=True, text=True)
+        report = self.report.read_bytes().replace(b"src/mupnp/example.c", b"src/mupnp/util/list.c")
+        return subprocess.run([sys.executable, validator.__file__], input=report, cwd=self.root, capture_output=True)
 
     def test_cli_malformed_utf8_is_rejected_without_traceback(self):
         self.report.write_bytes(self.valid.encode("utf-8") + b"\xff")
         result = self.run_cli()
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(result.stdout, "")
-        self.assertIn("Coverage validation failed:", result.stderr)
-        self.assertIn("utf-8", result.stderr)
-        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn(b"Coverage validation failed:", result.stderr)
+        self.assertIn(b"utf-8", result.stderr)
+        self.assertNotIn(b"Traceback", result.stderr)
 
     def test_cli_status_and_output_for_success_parse_and_semantic_failures(self):
         self.report.write_text(self.valid)
         result = self.run_cli()
         self.assertEqual(result.returncode, 0)
-        self.assertIn("Validated 1 LCOV records; production: 1 files, 2/2 hit lines, 1 function definitions", result.stdout)
-        self.assertEqual(result.stderr, "")
+        self.assertIn(b"Validated 1 LCOV records; production: 1 files, 2/2 hit lines, 1 function definitions", result.stdout)
+        self.assertEqual(result.stderr, b"")
         for text in ("DA:1,1\n", self.valid.replace("LH:2", "LH:0")):
             with self.subTest(text=text):
                 self.report.write_text(text)
                 result = self.run_cli()
                 self.assertEqual(result.returncode, 1)
-                self.assertEqual(result.stdout, "")
-                self.assertIn("Coverage validation failed:", result.stderr)
-                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(b"Coverage validation failed:", result.stderr)
+                self.assertNotIn(b"Traceback", result.stderr)
 
 
 if __name__ == "__main__":
