@@ -114,16 +114,19 @@ int main(void)
   FILE* log = fopen("platform-smoke.log", "r");
   char line[MAX_LOG_STRING];
   assert(log && fgets(line, sizeof(line), log));
-  int year, month, day, hour, minute, second, severity;
-  int end = 0;
-  assert(sscanf(line, "{\"schema_version\":1,\"timestamp\":\"%4d-%2d-%2dT%2d:%2d:%2dZ\","
-                      "\"severity\":%d,\"event\":\"message\",\"message\":\"platform smoke marker\\n\"}%n",
-             &year, &month, &day, &hour, &minute, &second, &severity, &end)
-      == 7);
-  assert(end > 0 && line[end] == '\n' && line[end + 1] == '\0');
+  int year, month, day, hour, minute, second;
+  assert(sscanf(line, "{\"schema_version\":1,\"timestamp\":\"%4d-%2d-%2dT%2d:%2d:%2d",
+             &year, &month, &day, &hour, &minute, &second)
+      == 6);
   assert(year >= 2020 && month >= 1 && month <= 12 && day >= 1 && day <= 31);
   assert(hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59 && second >= 0 && second <= 60);
-  assert(severity == SEV_INFO && fgetc(log) == EOF);
+  char expected[MAX_LOG_STRING];
+  assert(snprintf(expected, sizeof(expected),
+             "{\"schema_version\":1,\"timestamp\":\"%04d-%02d-%02dT%02d:%02d:%02dZ\","
+             "\"severity\":%d,\"event\":\"message\",\"message\":\"platform smoke marker\\u000a\"}\n",
+             year, month, day, hour, minute, second, SEV_INFO)
+      > 0);
+  assert(strcmp(line, expected) == 0 && fgetc(log) == EOF);
   fclose(log);
   remove("platform-smoke.log");
 #endif
