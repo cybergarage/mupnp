@@ -130,6 +130,7 @@ typedef struct _mUpnpControlPoint {
   unsigned diagnosticSendsSucceeded;
   unsigned diagnosticSendsFailed;
   unsigned diagnosticResponsesObserved;
+  struct _mUpnpControlPointWorkQueue* discoveryWorkQueue;
 } mUpnpControlPoint;
 
 typedef void (*MUPNP_DEVICE_LISTENER)(mUpnpControlPoint* ctrlPoint, const char* udn, mUpnpDeviceStatus status);

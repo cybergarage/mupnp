@@ -88,6 +88,7 @@ typedef struct {
   int httpStatus;
 } mUpnpLogDiscoveryEvent;
 void mupnp_log_discovery_event(int severity, const mUpnpLogDiscoveryEvent* event);
+void mupnp_log_discovery_event_with_origin(int severity, const mUpnpLogDiscoveryEvent* event, const char* origin);
 
 /* End-of-scan transport counters, independent of candidate logging. */
 typedef enum {
