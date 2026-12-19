@@ -66,22 +66,35 @@ struct FetchServer {
         const int noSignal = 1;
         setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, sizeof(noSignal));
 #endif
+        // Read the request before releasing the response. Closing a TCP
+        // connection with unread request bytes can reset the client and
+        // discard its response, notably when this fixture is already released.
+        timeval timeout { 1, 0 };
+        setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        std::array<char, 4096> request {};
+        std::string headers;
+        while (headers.size() < request.size() && headers.find("\r\n\r\n") == std::string::npos) {
+          auto n = recv(client, request.data(), request.size() - headers.size(), 0);
+          if (n <= 0)
+            break;
+          headers.append(request.data(), static_cast<std::size_t>(n));
+        }
+        if (headers.find("\r\n\r\n") == std::string::npos) {
+          close(client);
+          continue;
+        }
         requests++;
         {
           std::unique_lock<std::mutex> lock(mutex);
           cond.wait(lock, [this] { return released || stopped; });
         }
-        std::array<char, 4096> request {};
         std::string body(description);
         body.replace(body.find("uuid:fetch-root"), std::strlen("uuid:fetch-root"), rootUdn);
         if (rootUdn != "uuid:fetch-root")
           body.replace(body.find("uuid:fetch-child"), std::strlen("uuid:fetch-child"), rootUdn + "-child");
         std::string status = "200 OK";
         if (scpdFixture) {
-          timeval timeout { 1, 0 };
-          setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-          auto n = recv(client, request.data(), request.size(), 0);
-          auto methodLine = n > 0 ? std::string(request.data(), static_cast<std::size_t>(n)) : std::string();
+          const auto methodLine = headers.substr(0, headers.find("\r\n"));
           if (methodLine.find("GET /incomplete-scpd.xml ") == 0) {
             close(client);
             continue;
@@ -108,8 +121,6 @@ struct FetchServer {
                 "<eventSubURL>?subscribe=1</eventSubURL></service>"
                 "</serviceList>");
           }
-        } else {
-          recv(client, request.data(), request.size(), MSG_DONTWAIT);
         }
         std::string response = "HTTP/1.1 " + status + "\r\nContent-Type: text/xml\r\nConnection: close\r\nContent-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
 #ifdef MSG_NOSIGNAL
