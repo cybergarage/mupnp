@@ -18,7 +18,9 @@
 		213AF7ED195986C1009E7963 /* CGUpnpAction.h in Headers */ = {isa = PBXBuildFile; fileRef = 213AF7E0195986C1009E7963 /* CGUpnpAction.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		213AF7EE195986C1009E7963 /* CGUpnpAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 213AF7E1195986C1009E7963 /* CGUpnpAction.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		213AF7EF195986C1009E7963 /* CGUpnpControlPoint.h in Headers */ = {isa = PBXBuildFile; fileRef = 213AF7E2195986C1009E7963 /* CGUpnpControlPoint.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		53AE00010110101000119991 /* CGUpnpStandard.h in Headers */ = {isa = PBXBuildFile; fileRef = 53AE00010110101000119993 /* CGUpnpStandard.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		213AF7F0195986C1009E7963 /* CGUpnpControlPoint.m in Sources */ = {isa = PBXBuildFile; fileRef = 213AF7E3195986C1009E7963 /* CGUpnpControlPoint.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		53AE00010110101000119992 /* CGUpnpStandard.m in Sources */ = {isa = PBXBuildFile; fileRef = 53AE00010110101000119994 /* CGUpnpStandard.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		213AF7F1195986C1009E7963 /* CGUpnpDevice.h in Headers */ = {isa = PBXBuildFile; fileRef = 213AF7E4195986C1009E7963 /* CGUpnpDevice.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		213AF7F2195986C1009E7963 /* CGUpnpDevice.m in Sources */ = {isa = PBXBuildFile; fileRef = 213AF7E5195986C1009E7963 /* CGUpnpDevice.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		213AF7F3195986C1009E7963 /* CGUpnpIcon.h in Headers */ = {isa = PBXBuildFile; fileRef = 213AF7E6195986C1009E7963 /* CGUpnpIcon.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -75,7 +77,9 @@
 		213AF7E0195986C1009E7963 /* CGUpnpAction.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CGUpnpAction.h; sourceTree = "<group>"; };
 		213AF7E1195986C1009E7963 /* CGUpnpAction.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CGUpnpAction.m; sourceTree = "<group>"; };
 		213AF7E2195986C1009E7963 /* CGUpnpControlPoint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CGUpnpControlPoint.h; sourceTree = "<group>"; };
+		53AE00010110101000119993 /* CGUpnpStandard.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CGUpnpStandard.h; sourceTree = "<group>"; };
 		213AF7E3195986C1009E7963 /* CGUpnpControlPoint.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CGUpnpControlPoint.m; sourceTree = "<group>"; };
+		53AE00010110101000119994 /* CGUpnpStandard.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CGUpnpStandard.m; sourceTree = "<group>"; };
 		213AF7E4195986C1009E7963 /* CGUpnpDevice.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CGUpnpDevice.h; sourceTree = "<group>"; };
 		213AF7E5195986C1009E7963 /* CGUpnpDevice.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CGUpnpDevice.m; sourceTree = "<group>"; };
 		213AF7E6195986C1009E7963 /* CGUpnpIcon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CGUpnpIcon.h; sourceTree = "<group>"; };
@@ -196,7 +200,9 @@
 				213AF7E0195986C1009E7963 /* CGUpnpAction.h */,
 				213AF7E1195986C1009E7963 /* CGUpnpAction.m */,
 				213AF7E2195986C1009E7963 /* CGUpnpControlPoint.h */,
+				53AE00010110101000119993 /* CGUpnpStandard.h */,
 				213AF7E3195986C1009E7963 /* CGUpnpControlPoint.m */,
+				53AE00010110101000119994 /* CGUpnpStandard.m */,
 				213AF7E4195986C1009E7963 /* CGUpnpDevice.h */,
                 640000000000000000000003 /* CGUpnpAvRenderer.h */,
                 640000000000000000000004 /* CGUpnpAvRenderer.m */,
@@ -230,6 +236,7 @@
 			files = (
 				213AF7F3195986C1009E7963 /* CGUpnpIcon.h in Headers */,
 				213AF7EF195986C1009E7963 /* CGUpnpControlPoint.h in Headers */,
+				53AE00010110101000119991 /* CGUpnpStandard.h in Headers */,
 				213AF7F9195986C1009E7963 /* CGUpnp.h in Headers */,
 				213AF7F1195986C1009E7963 /* CGUpnpDevice.h in Headers */,
                 640000000000000000000001 /* CGUpnpAvRenderer.h in Headers */,
@@ -356,6 +363,7 @@
 				213AF7EE195986C1009E7963 /* CGUpnpAction.m in Sources */,
 				213AF7F4195986C1009E7963 /* CGUpnpIcon.m in Sources */,
 				213AF7F0195986C1009E7963 /* CGUpnpControlPoint.m in Sources */,
+				53AE00010110101000119992 /* CGUpnpStandard.m in Sources */,
 				213AF7F6195986C1009E7963 /* CGUpnpService.m in Sources */,
 				213AF7F2195986C1009E7963 /* CGUpnpDevice.m in Sources */,
                 640000000000000000000002 /* CGUpnpAvRenderer.m in Sources */,

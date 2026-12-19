@@ -1,0 +1,115 @@
+/* Standard UPnP wire vocabulary for Objective-C / Swift. BSD-style; see COPYING. */
+#import <Foundation/Foundation.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+/// Exact, case-sensitive protocol vocabulary. A constant never implies device support.
+@interface CGUpnpStandard : NSObject
+- (instancetype)init NS_UNAVAILABLE;
+@property (class, nonatomic, readonly) NSString* searchAll;
+@property (class, nonatomic, readonly) NSString* rootDevice;
+@property (class, nonatomic, readonly) NSString* standardDevicePrefix;
+@property (class, nonatomic, readonly) NSString* standardServicePrefix;
+@property (class, nonatomic, readonly) NSString* internetGatewayDeviceV1;
+@property (class, nonatomic, readonly) NSString* internetGatewayDeviceV2;
+@property (class, nonatomic, readonly) NSString* wanDeviceV1;
+@property (class, nonatomic, readonly) NSString* wanDeviceV2;
+@property (class, nonatomic, readonly) NSString* wanConnectionDeviceV1;
+@property (class, nonatomic, readonly) NSString* wanConnectionDeviceV2;
+@property (class, nonatomic, readonly) NSString* wanCommonInterfaceConfigV1;
+@property (class, nonatomic, readonly) NSString* wanIPConnectionV1;
+@property (class, nonatomic, readonly) NSString* wanIPConnectionV2;
+@property (class, nonatomic, readonly) NSString* wanPPPConnectionV1;
+@property (class, nonatomic, readonly) NSString* mediaServerV1;
+@property (class, nonatomic, readonly) NSString* mediaRendererV1;
+@property (class, nonatomic, readonly) NSString* avTransportV1;
+@property (class, nonatomic, readonly) NSString* renderingControlV1;
+@property (class, nonatomic, readonly) NSString* contentDirectoryV1;
+@property (class, nonatomic, readonly) NSString* contentDirectoryPrefix;
+@property (class, nonatomic, readonly) NSString* browse;
+@property (class, nonatomic, readonly) NSString* browseDirectChildren;
+@property (class, nonatomic, readonly) NSString* browseMetadata;
+@property (class, nonatomic, readonly) NSString* objectID;
+@property (class, nonatomic, readonly) NSString* browseFlag;
+@property (class, nonatomic, readonly) NSString* filter;
+@property (class, nonatomic, readonly) NSString* startingIndex;
+@property (class, nonatomic, readonly) NSString* requestedCount;
+@property (class, nonatomic, readonly) NSString* sortCriteria;
+@property (class, nonatomic, readonly) NSString* result;
+@property (class, nonatomic, readonly) NSString* numberReturned;
+@property (class, nonatomic, readonly) NSString* totalMatches;
+@property (class, nonatomic, readonly) NSString* updateID;
+@property (class, nonatomic, readonly) NSString* getSortCapabilities;
+@property (class, nonatomic, readonly) NSString* sortCaps;
+@property (class, nonatomic, readonly) NSString* sortCapabilities;
+@property (class, nonatomic, readonly) NSString* getTransportInfo;
+@property (class, nonatomic, readonly) NSString* currentTransportState;
+@property (class, nonatomic, readonly) NSString* getVolume;
+@property (class, nonatomic, readonly) NSString* setVolume;
+@property (class, nonatomic, readonly) NSString* currentVolume;
+@property (class, nonatomic, readonly) NSString* desiredVolume;
+@property (class, nonatomic, readonly) NSString* instanceID;
+@property (class, nonatomic, readonly) NSString* channel;
+@property (class, nonatomic, readonly) NSString* master;
+@property (class, nonatomic, readonly) NSString* play;
+@property (class, nonatomic, readonly) NSString* pause;
+@property (class, nonatomic, readonly) NSString* stop;
+@property (class, nonatomic, readonly) NSString* speed;
+@property (class, nonatomic, readonly) NSString* getCommonLinkProperties;
+@property (class, nonatomic, readonly) NSString* newWANAccessType;
+@property (class, nonatomic, readonly) NSString* newLayer1UpstreamMaxBitRate;
+@property (class, nonatomic, readonly) NSString* newLayer1DownstreamMaxBitRate;
+@property (class, nonatomic, readonly) NSString* newPhysicalLinkStatus;
+@property (class, nonatomic, readonly) NSString* getTotalBytesSent;
+@property (class, nonatomic, readonly) NSString* newTotalBytesSent;
+@property (class, nonatomic, readonly) NSString* getTotalBytesReceived;
+@property (class, nonatomic, readonly) NSString* newTotalBytesReceived;
+@property (class, nonatomic, readonly) NSString* getTotalPacketsSent;
+@property (class, nonatomic, readonly) NSString* newTotalPacketsSent;
+@property (class, nonatomic, readonly) NSString* getTotalPacketsReceived;
+@property (class, nonatomic, readonly) NSString* newTotalPacketsReceived;
+@property (class, nonatomic, readonly) NSString* getStatusInfo;
+@property (class, nonatomic, readonly) NSString* newConnectionStatus;
+@property (class, nonatomic, readonly) NSString* newLastConnectionError;
+@property (class, nonatomic, readonly) NSString* newUptime;
+@property (class, nonatomic, readonly) NSString* getExternalIPAddress;
+@property (class, nonatomic, readonly) NSString* newExternalIPAddress;
+@property (class, nonatomic, readonly) NSString* getConnectionTypeInfo;
+@property (class, nonatomic, readonly) NSString* newConnectionType;
+@property (class, nonatomic, readonly) NSString* newPossibleConnectionTypes;
+@property (class, nonatomic, readonly) NSString* allProperties;
+@property (class, nonatomic, readonly) NSString* rootObjectID;
+@property (class, nonatomic, readonly) NSString* didlNamespace;
+@property (class, nonatomic, readonly) NSString* dublinCoreNamespace;
+@property (class, nonatomic, readonly) NSString* upnpMetadataNamespace;
+@property (class, nonatomic, readonly) NSString* didlLite;
+@property (class, nonatomic, readonly) NSString* item;
+@property (class, nonatomic, readonly) NSString* container;
+@property (class, nonatomic, readonly) NSString* resource;
+@property (class, nonatomic, readonly) NSString* title;
+@property (class, nonatomic, readonly) NSString* objectClass;
+@property (class, nonatomic, readonly) NSString* parentID;
+@property (class, nonatomic, readonly) NSString* idAttribute;
+@property (class, nonatomic, readonly) NSString* protocolInfo;
+@property (class, nonatomic, readonly) NSString* date;
+@property (class, nonatomic, readonly) NSString* albumArtURI;
+@property (class, nonatomic, readonly) NSString* restricted;
+@property (class, nonatomic, readonly) NSString* childCount;
+@property (class, nonatomic, readonly) NSString* descriptionElement;
+@property (class, nonatomic, readonly) NSString* creator;
+@property (class, nonatomic, readonly) NSString* protection;
+@property (class, nonatomic, readonly) NSString* volume;
+@property (class, nonatomic, readonly) NSString* transportState;
+@property (class, nonatomic, readonly) NSString* playing;
+@property (class, nonatomic, readonly) NSString* stopped;
+@property (class, nonatomic, readonly) NSString* defaultInstanceID;
+@property (class, nonatomic, readonly) NSString* mediaServer;
+@property (class, nonatomic, readonly) NSString* mediaRenderer;
+@property (class, nonatomic, readonly) NSString* videoItemClass;
+@property (class, nonatomic, readonly) NSString* audioItemClass;
+@property (class, nonatomic, readonly) NSString* imageItemClass;
+@property (class, nonatomic, readonly) NSInteger noSuchObject;
+@property (class, nonatomic, readonly) NSInteger unsupportedOrInvalidSortCriteria;
+@end
+
+NS_ASSUME_NONNULL_END
