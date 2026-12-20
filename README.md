@@ -109,6 +109,21 @@ and [WANCommonInterfaceConfig:1 specification](https://upnp.org/specs/gw/UPnP-gw
 These constants do not perform network requests, enable renderer actions, or
 claim that any device implements the corresponding service.
 
+### Books
+
+These books use mUPnP for C to explain SSDP discovery, SOAP control, GENA eventing, and the implementation of UPnP control points and devices.
+
+<table>
+  <tr>
+    <td align="center"><a href="https://www.amazon.com/dp/B0HGYNLBB5"><img src="doc/img/books/mupnp-en.png" alt="Cover of Building UPnP Systems in C" width="220"></a></td>
+    <td align="center"><a href="https://www.amazon.co.jp/dp/B0HB2H55KH"><img src="doc/img/books/mupnp-ja.png" alt="『UPnP実践プログラミング』の表紙" width="220"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Building UPnP Systems in C</strong><br><a href="https://www.amazon.com/dp/B0HGYNLBB5">View the English edition on Amazon</a></td>
+    <td align="center"><strong>UPnP実践プログラミング</strong><br><a href="https://www.amazon.co.jp/dp/B0HB2H55KH">Amazonで日本語版を見る</a></td>
+  </tr>
+</table>
+
 ## Examples
 
 - UPnP control point examples
