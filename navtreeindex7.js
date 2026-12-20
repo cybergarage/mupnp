@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"interfaceCGUpnpStandard.html#a785db2e569460a2c587999549111e564":[18,0,58,19],
 "interfaceCGUpnpStandard.html#a7b56e34b4eeaef5ce6f214cbaec446c3":[18,0,58,29],
 "interfaceCGUpnpStandard.html#a7d0dc317981052a2d038fc3aa060f013":[18,0,58,69],
 "interfaceCGUpnpStandard.html#a80a0465a404197f034b9086809cb9130":[18,0,58,21],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "md_doc_2adoption.html#autotoc_md12":[4,2],
 "md_doc_2adoption.html#autotoc_md13":[4,3],
 "md_doc_2adoption.html#autotoc_md14":[4,4],
-"md_doc_2adoption.html#autotoc_md15":[4,5],
-"md_doc_2adoption.html#autotoc_md16":[4,6]
+"md_doc_2adoption.html#autotoc_md15":[4,5]
 };

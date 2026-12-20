@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"struct__mUpnpDevice.html#a6136d38ea8b0f527cc24f29d687bed8a":[18,0,11,3],
 "struct__mUpnpDevice.html#a617fb0eaffd613c044d7168566579ef8":[18,0,11,9],
 "struct__mUpnpDevice.html#a656ef258e6760655aefaa2cbebae3262":[18,0,11,18],
 "struct__mUpnpDevice.html#a7373249222c97b2fbe41dd685680fced":[18,0,11,12],
@@ -248,6 +249,5 @@ var NAVTREEINDEX13 =
 "structmUpnpLogSsdpTransportSummary.html#ac50c25a83718587148ee31b75d8730e5":[18,0,65,0],
 "structmUpnpLogSsdpTransportSummary.html#af033fd2e89b08c93397c9181609ee27c":[18,0,65,7],
 "structmUpnpScpdFetchResult.html":[18,0,66],
-"structmUpnpScpdFetchResult.html#a52c6a8e0c96edf992e6eb78f5116a005":[18,0,66,1],
-"structmUpnpScpdFetchResult.html#a7a0921473caca3613908e6b4e86063db":[18,0,66,0]
+"structmUpnpScpdFetchResult.html#a52c6a8e0c96edf992e6eb78f5116a005":[18,0,66,1]
 };

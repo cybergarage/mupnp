@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"md_doc_2adoption.html#autotoc_md16":[4,6],
 "md_doc_2adoption.html#autotoc_md17":[4,7],
 "md_doc_2adoption.html#autotoc_md18":[4,8],
 "md_doc_2adoption.html#autotoc_md19":[4,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "notify__request_8c.html":[19,0,2,0,1,1],
 "notify__request_8c.html#a027ee86a7d66dbe27affb19c4ac2023f":[19,0,2,0,1,1,7],
 "notify__request_8c.html#a35d925ceb30303b89bc9204ed027f89b":[19,0,2,0,1,1,2],
-"notify__request_8c.html#a508ac12c80c5e5a077a079c3fd46c29b":[19,0,2,0,1,1,8],
-"notify__request_8c.html#a84bc0ba1ffdf817965da9d0c91c43f57":[19,0,2,0,1,1,0]
+"notify__request_8c.html#a508ac12c80c5e5a077a079c3fd46c29b":[19,0,2,0,1,1,8]
 };

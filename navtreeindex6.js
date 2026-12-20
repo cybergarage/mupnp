@@ -74,8 +74,9 @@ var NAVTREEINDEX6 =
 "index.html#autotoc_md221":[1],
 "index.html#autotoc_md222":[1,0],
 "index.html#autotoc_md223":[1,1],
-"index.html#autotoc_md224":[2],
-"index.html#autotoc_md225":[3],
+"index.html#autotoc_md224":[1,2],
+"index.html#autotoc_md225":[2],
+"index.html#autotoc_md226":[3],
 "interfaceCGUpnpAction.html":[18,0,47],
 "interfaceCGUpnpAction.html#a00b84e0f87a1779d64d730aae84afd8a":[18,0,47,8],
 "interfaceCGUpnpAction.html#a2346d614e2444c496af06c7a36fb76c4":[18,0,47,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "interfaceCGUpnpStandard.html#a6e3c1693bac56fdcb94debbc2c3cd7e2":[18,0,58,60],
 "interfaceCGUpnpStandard.html#a708c1edd4a336ceff50e11e704207cf1":[18,0,58,55],
 "interfaceCGUpnpStandard.html#a73cc6433f5348916c64aa145f5f227a6":[18,0,58,42],
-"interfaceCGUpnpStandard.html#a777274b85d3b7bbbd4e61fcfaee781b5":[18,0,58,10],
-"interfaceCGUpnpStandard.html#a785db2e569460a2c587999549111e564":[18,0,58,19]
+"interfaceCGUpnpStandard.html#a777274b85d3b7bbbd4e61fcfaee781b5":[18,0,58,10]
 };

@@ -9,8 +9,9 @@ var index =
     ] ],
     [ "References", "index.html#autotoc_md212", [
       [ "mUPnP for C", "index.html#autotoc_md213", null ],
-      [ "mUPnP for Objective-C", "index.html#autotoc_md214", null ]
+      [ "mUPnP for Objective-C", "index.html#autotoc_md214", null ],
+      [ "Books", "index.html#autotoc_md215", null ]
     ] ],
-    [ "Examples", "index.html#autotoc_md215", null ],
-    [ "Adoption and Usage", "index.html#autotoc_md216", null ]
+    [ "Examples", "index.html#autotoc_md216", null ],
+    [ "Adoption and Usage", "index.html#autotoc_md217", null ]
 ];

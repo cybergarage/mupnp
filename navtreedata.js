@@ -34,10 +34,11 @@ var NAVTREE =
     ] ],
     [ "References", "index.html#autotoc_md221", [
       [ "mUPnP for C", "index.html#autotoc_md222", null ],
-      [ "mUPnP for Objective-C", "index.html#autotoc_md223", null ]
+      [ "mUPnP for Objective-C", "index.html#autotoc_md223", null ],
+      [ "Books", "index.html#autotoc_md224", null ]
     ] ],
-    [ "Examples", "index.html#autotoc_md224", null ],
-    [ "Adoption and Usage", "index.html#autotoc_md225", null ],
+    [ "Examples", "index.html#autotoc_md225", null ],
+    [ "Adoption and Usage", "index.html#autotoc_md226", null ],
     [ "Adoption evidence", "md_doc_2adoption.html", [
       [ "Nokia 770 — Media Streamer", "md_doc_2adoption.html#autotoc_md10", null ],
       [ "Panasonic", "md_doc_2adoption.html#autotoc_md11", null ],
@@ -315,16 +316,16 @@ var NAVTREEINDEX =
 "globals_func_t.html",
 "http_8h.html#a979872c9b8c73933880fe1c225cb6162",
 "http__server_8c.html#a7fe1d888ecc49eaf4766b7fc002f8d11",
-"interfaceCGUpnpStandard.html#a7b56e34b4eeaef5ce6f214cbaec446c3",
-"md_doc_2adoption.html#autotoc_md17",
-"notify__request_8c.html#aa5c6079bb376b5381660e5608eaec83f",
-"soap_8h.html#a67230b9d8a11e31b7eb917a310eba703",
-"ssdp_8h.html#ad33b6a87f5d8f6a21848fe90a89e7ba6",
-"statevariable_8h.html#ac97690994a5fcfad77d93c086af8906a",
-"struct__mUpnpDevice.html#a617fb0eaffd613c044d7168566579ef8",
-"structmUpnpSsdpSendCounters.html",
-"uri_8h.html#a18ac2c268cb9ad70bafae26ffe88b3e9",
-"xml__node_8c.html#aff2920d2c1a7f02a98b2466334f1ee5a"
+"interfaceCGUpnpStandard.html#a785db2e569460a2c587999549111e564",
+"md_doc_2adoption.html#autotoc_md16",
+"notify__request_8c.html#a84bc0ba1ffdf817965da9d0c91c43f57",
+"soap_8h.html#a62afba1924517745aaefaa9cc4bcc6ff",
+"ssdp_8h.html#ad311b51197403dd2977e8e050ff32335",
+"statevariable_8h.html#ac344af058244337fccd20f623ba18071",
+"struct__mUpnpDevice.html#a6136d38ea8b0f527cc24f29d687bed8a",
+"structmUpnpScpdFetchResult.html#a7a0921473caca3613908e6b4e86063db",
+"uri_8h.html#a184470f0bf0cb9bff7a257e37547b572",
+"xml__node_8c.html#afbe109b5b3afbcafa82469264a6dad5e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
